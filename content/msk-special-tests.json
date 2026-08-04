@@ -1,0 +1,166 @@
+{
+  "id": "msk-special-tests",
+  "title": "Special Tests — Extremities & Spine",
+  "topic": "Musculoskeletal",
+  "cards": [
+    {
+      "prompt": "Describe the Hawkins-Kennedy test: position, action, and what a positive result suggests.",
+      "answer": "Elevate the shoulder to 90 degrees of flexion with the elbow flexed to 90 degrees, then passively internally rotate the humerus. Pain is a positive test, suggesting subacromial impingement of the supraspinatus tendon.",
+      "keyPoints": [
+        { "label": "Shoulder flexed to 90 degrees", "terms": ["(flex\\w*|elevat\\w*|forward)[^.]{0,20}90"] },
+        { "label": "Elbow flexed to 90 degrees", "terms": ["elbow"] },
+        { "label": "Passive internal rotation", "terms": ["internal(ly)? rotat\\w*", "medial rotation"] },
+        { "label": "Pain is positive", "terms": ["pain"] },
+        { "label": "Subacromial impingement", "terms": ["impinge\\w*", "subacromial", "supraspinatus"] }
+      ]
+    },
+    {
+      "prompt": "Describe the Neer impingement test and what it implicates.",
+      "answer": "Stabilize the scapula and passively force the arm into full shoulder flexion with the arm internally rotated. Pain in the anterior or lateral shoulder is positive, implicating impingement of the supraspinatus and long head of biceps under the acromion.",
+      "keyPoints": [
+        { "label": "Stabilize the scapula", "terms": ["scapula\\w*", "stabiliz\\w*"] },
+        { "label": "Passive full flexion", "terms": ["flexion", "elevat\\w*", "overhead"] },
+        { "label": "Internally rotated arm", "terms": ["internal(ly)? rotat\\w*", "pronat\\w*"] },
+        { "label": "Pain = positive", "terms": ["pain"] },
+        { "label": "Impingement / supraspinatus / biceps", "terms": ["impinge\\w*", "supraspinatus", "biceps"] }
+      ]
+    },
+    {
+      "prompt": "What is the empty can (Jobe) test and what does it assess?",
+      "answer": "The arm is placed at 90 degrees of abduction in the scapular plane and fully internally rotated so the thumb points down, then the examiner applies downward resistance. Weakness or pain indicates supraspinatus pathology or a suprascapular nerve issue.",
+      "keyPoints": [
+        { "label": "90 degrees abduction", "terms": ["90", "abduct\\w*"] },
+        { "label": "Scapular plane", "terms": ["scapt?ion", "scapular plane", "30 degrees"] },
+        { "label": "Internal rotation, thumb down", "terms": ["thumb", "internal(ly)? rotat\\w*", "empty(ing)? the can"] },
+        { "label": "Resistance applied downward", "terms": ["resist\\w*", "downward", "push down"] },
+        { "label": "Supraspinatus", "terms": ["supraspinatus"] }
+      ]
+    },
+    {
+      "prompt": "Describe Speed's test and its positive finding.",
+      "answer": "With the elbow extended and the forearm supinated, the patient resists downward pressure while flexing the shoulder to about 90 degrees. Pain in the bicipital groove is positive for long head of biceps tendinopathy or a SLAP lesion.",
+      "keyPoints": [
+        { "label": "Elbow extended, forearm supinated", "terms": ["supinat\\w*", "extend\\w*"] },
+        { "label": "Resisted shoulder flexion", "terms": ["resist\\w*", "flexion", "forward"] },
+        { "label": "Pain in bicipital groove", "terms": ["bicip\\w*", "groove", "anterior"] },
+        { "label": "Long head of biceps / SLAP", "terms": ["long head", "biceps", "slap", "labr\\w*"] }
+      ]
+    },
+    {
+      "prompt": "Describe the anterior apprehension test of the shoulder.",
+      "answer": "In supine, the shoulder is abducted to 90 degrees and slowly externally rotated. A look or report of apprehension — not simply pain — is positive for anterior glenohumeral instability.",
+      "keyPoints": [
+        { "label": "Supine, 90 degrees abduction", "terms": ["supine", "90", "abduct\\w*"] },
+        { "label": "External rotation", "terms": ["external(ly)? rotat\\w*", "lateral rotation"] },
+        { "label": "Apprehension is the positive sign", "terms": ["apprehen\\w*", "fear", "guard\\w*"] },
+        { "label": "Anterior instability", "terms": ["anterior", "instab\\w*", "dislocat\\w*", "subluxat\\w*"] }
+      ]
+    },
+    {
+      "prompt": "Describe the Lachman test: position, force, and what it tests.",
+      "answer": "With the knee flexed 20 to 30 degrees, stabilize the femur and pull the tibia anteriorly. Increased anterior translation with a soft or absent end feel is positive for an anterior cruciate ligament tear. It is the most sensitive clinical test for the ACL.",
+      "keyPoints": [
+        { "label": "Knee flexed 20-30 degrees", "terms": ["20", "30", "slight flexion"] },
+        { "label": "Stabilize femur, translate tibia anteriorly", "terms": ["tibia", "anterior\\w*", "forward"] },
+        { "label": "Soft or absent end feel", "terms": ["end ?feel", "soft", "mush\\w*", "laxity"] },
+        { "label": "Tests the ACL", "terms": ["acl", "anterior cruciate"] }
+      ]
+    },
+    {
+      "prompt": "Describe the McMurray test and the positive finding.",
+      "answer": "In supine with the hip and knee fully flexed, the examiner rotates the tibia and extends the knee. External rotation with valgus stress tests the medial meniscus and internal rotation with varus stress tests the lateral meniscus. A click, catch, or pain is positive.",
+      "keyPoints": [
+        { "label": "Supine, hip and knee flexed", "terms": ["supine", "flex\\w*"] },
+        { "label": "Rotate tibia while extending knee", "terms": ["rotat\\w*", "extend\\w*", "extension"] },
+        { "label": "External rotation tests medial meniscus", "terms": ["external\\w*[^.]{0,30}medial", "medial menisc\\w*"] },
+        { "label": "Internal rotation tests lateral meniscus", "terms": ["internal\\w*[^.]{0,30}lateral", "lateral menisc\\w*"] },
+        { "label": "Click, catch, or pain is positive", "terms": ["click\\w*", "pop\\w*", "catch\\w*", "pain"] }
+      ]
+    },
+    {
+      "prompt": "Which ligament does the valgus stress test at 30 degrees of knee flexion assess, and why 30 degrees?",
+      "answer": "It assesses the medial collateral ligament. Thirty degrees of flexion unlocks the knee and relaxes the posterior capsule and cruciates, so the medial collateral ligament is isolated as the primary restraint to valgus force.",
+      "keyPoints": [
+        { "label": "Medial collateral ligament", "terms": ["mcl", "medial collateral"] },
+        { "label": "30 degrees unlocks the knee", "terms": ["30", "unlock\\w*", "flex\\w*"] },
+        { "label": "Relaxes posterior capsule/cruciates", "terms": ["capsul\\w*", "cruciate", "secondary"] },
+        { "label": "Isolates MCL as primary restraint", "terms": ["isolat\\w*", "primary restraint", "valgus"] }
+      ]
+    },
+    {
+      "prompt": "Describe the straight leg raise test and what a positive result indicates.",
+      "answer": "In supine, the examiner passively lifts the extended leg. Reproduction of radicular pain below the knee between 30 and 70 degrees is positive, indicating lumbar nerve root irritation, most often L5 or S1, from a disc herniation.",
+      "keyPoints": [
+        { "label": "Supine, passive raise of extended leg", "terms": ["supine", "passiv\\w*", "extend\\w*", "straight"] },
+        { "label": "Positive between 30 and 70 degrees", "terms": ["30", "70"] },
+        { "label": "Radicular pain below the knee", "terms": ["radicul\\w*", "below the knee", "shoot\\w*", "leg pain"] },
+        { "label": "Lumbar nerve root / disc, L5-S1", "terms": ["nerve root", "disc", "sciatic\\w*", "l5", "s1"] }
+      ]
+    },
+    {
+      "prompt": "Describe the Thomas test: setup and interpretation.",
+      "answer": "The patient lies supine at the edge of the table and pulls one knee to the chest to flatten the lumbar spine. If the opposite thigh rises off the table, the hip flexors are tight; if that knee also extends, the rectus femoris is tight.",
+      "keyPoints": [
+        { "label": "Supine, one knee pulled to chest", "terms": ["supine", "knee to chest", "hug"] },
+        { "label": "Flattens the lumbar spine / posterior tilt", "terms": ["lumbar", "flat\\w*", "posterior tilt"] },
+        { "label": "Opposite thigh rising = hip flexor tightness", "terms": ["thigh", "rise", "off the table", "iliopsoas", "hip flexor"] },
+        { "label": "Knee extending = rectus femoris tightness", "terms": ["rectus femoris", "knee extend\\w*"] }
+      ]
+    },
+    {
+      "prompt": "What does the Ober test assess and how is it performed?",
+      "answer": "It assesses tightness of the iliotibial band and tensor fasciae latae. In sidelying with the bottom hip and knee flexed, the examiner abducts and extends the top hip, then lowers it. Failure of the leg to adduct toward the table is positive.",
+      "keyPoints": [
+        { "label": "IT band / TFL tightness", "terms": ["iliotibial", "it band", "tensor fascia\\w*", "tfl"] },
+        { "label": "Sidelying, test leg up", "terms": ["side ?lying", "sidelying"] },
+        { "label": "Hip abducted and extended, then lowered", "terms": ["abduct\\w*", "extend\\w*", "lower\\w*"] },
+        { "label": "Failure to adduct is positive", "terms": ["adduct\\w*", "does not drop", "remains abducted"] }
+      ]
+    },
+    {
+      "prompt": "What does a positive FABER (Patrick) test suggest, and what does the acronym stand for?",
+      "answer": "FABER stands for flexion, abduction, and external rotation. The test leg is placed in a figure-four position and the knee is lowered toward the table. Anterior groin pain suggests hip joint pathology, while posterior pain suggests sacroiliac joint involvement.",
+      "keyPoints": [
+        { "label": "Flexion, abduction, external rotation", "terms": ["flexion", "abduction", "external rotation"] },
+        { "label": "Figure-four position", "terms": ["figure ?4", "figure four", "ankle on the"] },
+        { "label": "Anterior/groin pain = hip pathology", "terms": ["groin", "anterior", "hip joint"] },
+        { "label": "Posterior pain = SI joint", "terms": ["sacroiliac", "si joint", "posterior"] }
+      ]
+    },
+    {
+      "prompt": "Describe Finkelstein's test and the condition it identifies.",
+      "answer": "The patient makes a fist with the thumb tucked inside and the examiner deviates the wrist ulnarly. Sharp pain over the radial styloid is positive for de Quervain's tenosynovitis, involving the abductor pollicis longus and extensor pollicis brevis.",
+      "keyPoints": [
+        { "label": "Thumb tucked in a fist", "terms": ["thumb", "fist"] },
+        { "label": "Ulnar deviation of the wrist", "terms": ["ulnar\\w* deviat\\w*", "ulnar"] },
+        { "label": "Pain at the radial styloid", "terms": ["radial", "styloid", "pain"] },
+        { "label": "de Quervain's tenosynovitis", "terms": ["quervain\\w*", "tenosynovitis"] },
+        { "label": "APL and EPB tendons", "terms": ["abductor pollicis", "extensor pollicis", "apl", "epb"] }
+      ]
+    },
+    {
+      "prompt": "Describe Phalen's test and what it screens for.",
+      "answer": "The backs of the hands are pressed together to hold both wrists in full flexion for 60 seconds. Tingling or numbness in the thumb, index, middle, and lateral ring finger is positive for carpal tunnel syndrome, indicating median nerve compression.",
+      "keyPoints": [
+        { "label": "Sustained wrist flexion", "terms": ["wrist flex\\w*", "back\\w* of the hand", "flexion"] },
+        { "label": "Held about 60 seconds", "terms": ["60", "one minute", "1 minute"] },
+        { "label": "Tingling/numbness in median distribution", "terms": ["tingl\\w*", "numb\\w*", "paresthes\\w*"] },
+        { "label": "Median nerve / carpal tunnel", "terms": ["median", "carpal tunnel"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "Which test is considered the most sensitive clinical test for an anterior cruciate ligament tear?",
+      "choices": ["Anterior drawer test", "Lachman test", "Pivot shift test", "McMurray test"],
+      "correct": 1,
+      "explanation": "The Lachman is most sensitive; the pivot shift is more specific but harder to perform on a guarded patient."
+    },
+    {
+      "type": "mc",
+      "prompt": "A positive Trendelenburg sign on the right — pelvis drops on the left during right single-limb stance — implicates weakness of which muscle group?",
+      "choices": ["Left hip abductors", "Right hip abductors", "Right hip adductors", "Left quadriceps"],
+      "correct": 1,
+      "explanation": "The stance-limb hip abductors, chiefly gluteus medius, control the contralateral pelvis. Weakness on the stance side lets the opposite side drop."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "kinesiology",
+  "title": "MMT, ROM, Arthrokinematics & Gait",
+  "topic": "Kinesiology",
+  "cards": [
+    {
+      "prompt": "Describe the manual muscle testing grades from 0 through 5.",
+      "answer": "Zero is no palpable contraction. One, trace, is a palpable or visible contraction with no movement. Two, poor, is full range of motion in a gravity-eliminated position. Three, fair, is full range against gravity with no resistance. Four, good, is full range against gravity with moderate resistance. Five, normal, is full range against gravity with maximal resistance.",
+      "keyPoints": [
+        { "label": "0 — no contraction", "terms": ["0", "zero", "no contraction", "nothing"] },
+        { "label": "1 — trace, palpable contraction only", "terms": ["trace", "palpab\\w*", "flicker"] },
+        { "label": "2 — poor, full ROM gravity eliminated", "terms": ["gravity ?(is )?(eliminat\\w*|minimiz\\w*|reduc\\w*)", "poor"] },
+        { "label": "3 — fair, full ROM against gravity, no resistance", "terms": ["against gravity", "fair"] },
+        { "label": "4 — good, moderate resistance", "terms": ["moderate", "good", "some resistance"] },
+        { "label": "5 — normal, maximal resistance", "terms": ["maxim\\w*", "normal", "full resistance"] }
+      ]
+    },
+    {
+      "prompt": "Give the normal active range of motion values for the shoulder.",
+      "answer": "Flexion is zero to 180 degrees, extension zero to 60, abduction zero to 180, internal rotation zero to 70, and external rotation zero to 90 degrees.",
+      "keyPoints": [
+        { "label": "Flexion 180", "terms": ["flexion[^.]{0,20}180", "180"] },
+        { "label": "Extension about 60", "terms": ["extension[^.]{0,20}(60|50)", "60"] },
+        { "label": "Abduction 180", "terms": ["abduction"] },
+        { "label": "Internal rotation about 70", "terms": ["internal[^.]{0,25}(70|60)", "70"] },
+        { "label": "External rotation about 90", "terms": ["external[^.]{0,25}90", "90"] }
+      ]
+    },
+    {
+      "prompt": "Give the normal range of motion values for the hip, knee, and ankle.",
+      "answer": "Hip flexion is zero to 120 degrees, extension zero to 30, abduction zero to 45, adduction zero to 30, and internal and external rotation each zero to 45. Knee flexion is zero to 135. Ankle dorsiflexion is zero to 20 and plantarflexion zero to 50 degrees.",
+      "keyPoints": [
+        { "label": "Hip flexion about 120", "terms": ["120"] },
+        { "label": "Hip extension about 30", "terms": ["30"] },
+        { "label": "Hip abduction about 45", "terms": ["45"] },
+        { "label": "Knee flexion about 135", "terms": ["135", "140"] },
+        { "label": "Dorsiflexion about 20", "terms": ["20", "dorsiflex\\w*"] },
+        { "label": "Plantarflexion about 50", "terms": ["50", "plantar ?flex\\w*"] }
+      ]
+    },
+    {
+      "prompt": "State the convex-concave rule and give an example.",
+      "answer": "If a convex surface moves on a fixed concave surface, the roll and the glide occur in opposite directions. If a concave surface moves on a fixed convex surface, the roll and glide occur in the same direction. For example, to increase shoulder abduction the convex humeral head must glide inferiorly while the arm rolls superiorly.",
+      "keyPoints": [
+        { "label": "Convex on concave: roll and glide opposite", "terms": ["convex[^.]{0,60}opposite", "opposite direction"] },
+        { "label": "Concave on convex: roll and glide same direction", "terms": ["concave[^.]{0,60}same", "same direction"] },
+        { "label": "Example named", "terms": ["humer\\w*", "glenoid", "tibia", "femur", "example"] },
+        { "label": "Inferior glide for shoulder abduction", "terms": ["inferior", "caudal", "downward"] }
+      ]
+    },
+    {
+      "prompt": "Define open-packed and close-packed positions and give the close-packed position of the knee and the shoulder.",
+      "answer": "The close-packed position is where the joint surfaces are maximally congruent with the capsule and ligaments taut, giving the least joint play; it is the position of maximum stability. The open-packed or loose-packed position has minimal congruency and the most joint play, so it is used for mobilization. The knee is close-packed in full extension with external tibial rotation, and the glenohumeral joint is close-packed in full abduction with external rotation.",
+      "keyPoints": [
+        { "label": "Close-packed: maximum congruency, taut capsule", "terms": ["congruen\\w*", "taut", "tight", "maximum contact"] },
+        { "label": "Close-packed: least joint play, most stable", "terms": ["stabil\\w*", "least joint play", "no distraction"] },
+        { "label": "Open-packed: maximal joint play, used for mobilization", "terms": ["loose ?pack\\w*", "joint play", "mobiliz\\w*", "resting"] },
+        { "label": "Knee close-packed = full extension", "terms": ["full extension", "extend\\w*"] },
+        { "label": "Shoulder close-packed = abduction with external rotation", "terms": ["abduction", "external rotation"] }
+      ]
+    },
+    {
+      "prompt": "Name the normal physiological end feels and give an example of each.",
+      "answer": "Soft tissue approximation, such as knee flexion where the calf meets the thigh. Firm or tissue stretch, such as ankle dorsiflexion or hip internal rotation, limited by capsule and ligament. Hard or bone to bone, such as elbow extension.",
+      "keyPoints": [
+        { "label": "Soft — tissue approximation", "terms": ["soft", "approximation", "tissue meets"] },
+        { "label": "Firm — tissue or capsular stretch", "terms": ["firm", "capsular", "stretch", "elastic"] },
+        { "label": "Hard — bone to bone", "terms": ["hard", "bone", "bony"] },
+        { "label": "Gave examples", "terms": ["knee flexion", "elbow extension", "dorsiflexion", "example"] }
+      ]
+    },
+    {
+      "prompt": "Name the abnormal end feels and what each suggests.",
+      "answer": "An empty end feel means the patient stops the movement because of pain before any tissue resistance, suggesting serious pathology such as infection or a tumor. A springy block suggests an internal derangement such as a meniscal tear. Muscle spasm is a sudden hard stop with pain, indicating an acute injury or inflammation. A boggy end feel indicates joint effusion or edema.",
+      "keyPoints": [
+        { "label": "Empty — pain stops motion, serious pathology", "terms": ["empty"] },
+        { "label": "Springy block — internal derangement / meniscus", "terms": ["springy", "derange\\w*", "menisc\\w*", "rebound"] },
+        { "label": "Spasm — acute injury or inflammation", "terms": ["spasm", "guard\\w*"] },
+        { "label": "Boggy — effusion or edema", "terms": ["boggy", "effusion", "edema", "swelling"] }
+      ]
+    },
+    {
+      "prompt": "Name the phases of the gait cycle using Rancho Los Amigos terminology.",
+      "answer": "Stance phase has initial contact, loading response, midstance, terminal stance, and pre-swing. Swing phase has initial swing, mid swing, and terminal swing.",
+      "keyPoints": [
+        { "label": "Initial contact", "terms": ["initial contact", "heel strike"] },
+        { "label": "Loading response", "terms": ["loading response", "foot flat"] },
+        { "label": "Midstance", "terms": ["mid ?stance"] },
+        { "label": "Terminal stance", "terms": ["terminal stance", "heel off"] },
+        { "label": "Pre-swing", "terms": ["pre ?swing", "toe off"] },
+        { "label": "Initial, mid, and terminal swing", "terms": ["initial swing", "mid ?swing", "terminal swing"] }
+      ]
+    },
+    {
+      "prompt": "What percentage of the gait cycle is stance versus swing, and how much is double limb support?",
+      "answer": "Stance is about 60 percent of the cycle and swing is about 40 percent. Double limb support accounts for roughly 20 to 25 percent, split into two periods, and it disappears in running. Double limb support time increases as walking speed decreases.",
+      "keyPoints": [
+        { "label": "Stance about 60 percent", "terms": ["60"] },
+        { "label": "Swing about 40 percent", "terms": ["40"] },
+        { "label": "Double limb support 20-25 percent", "terms": ["20", "25", "double (limb )?support"] },
+        { "label": "Disappears in running / decreases with speed", "terms": ["running", "speed", "faster", "slower"] }
+      ]
+    },
+    {
+      "prompt": "Name the four rotator cuff muscles and the primary action of each.",
+      "answer": "Supraspinatus abducts and helps initiate abduction. Infraspinatus externally rotates. Teres minor externally rotates. Subscapularis internally rotates. Together they depress and compress the humeral head to stabilize it in the glenoid.",
+      "keyPoints": [
+        { "label": "Supraspinatus — abduction", "terms": ["supraspinatus"] },
+        { "label": "Infraspinatus — external rotation", "terms": ["infraspinatus"] },
+        { "label": "Teres minor — external rotation", "terms": ["teres minor"] },
+        { "label": "Subscapularis — internal rotation", "terms": ["subscapularis"] },
+        { "label": "Dynamic stabilization / humeral head depression", "terms": ["stabiliz\\w*", "depress\\w*", "compress\\w*", "center\\w*"] }
+      ]
+    },
+    {
+      "prompt": "Describe the capsular pattern of the shoulder, hip, and knee.",
+      "answer": "At the glenohumeral joint external rotation is limited most, then abduction, then internal rotation. At the hip, internal rotation is limited most, followed by flexion and abduction. At the knee, flexion is limited more than extension.",
+      "keyPoints": [
+        { "label": "Shoulder: external rotation most limited", "terms": ["external rotation"] },
+        { "label": "Shoulder order: ER, then abduction, then IR", "terms": ["abduction", "internal rotation"] },
+        { "label": "Hip: internal rotation most limited", "terms": ["hip[^.]{0,40}internal", "internal rotation"] },
+        { "label": "Knee: flexion limited more than extension", "terms": ["flexion[^.]{0,40}extension", "knee"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "A patient can complete full available range of hip abduction in sidelying but cannot hold against any resistance. What is the muscle grade?",
+      "choices": ["2/5", "3/5", "3+/5", "4/5"],
+      "correct": 1,
+      "explanation": "Sidelying is the against-gravity position for hip abduction. Full range against gravity with no resistance tolerated is a grade 3, fair."
+    },
+    {
+      "type": "mc",
+      "prompt": "Excessive knee flexion at initial contact most commonly reflects which impairment?",
+      "choices": ["Weak hip abductors", "Knee flexion contracture or hamstring tightness", "Weak dorsiflexors", "Excessive plantarflexor spasticity"],
+      "correct": 1,
+      "explanation": "The knee should be near full extension at initial contact. A flexion contracture or tight hamstrings prevent it. Weak dorsiflexors instead cause foot slap or a steppage pattern."
+    }
+  ]
+}

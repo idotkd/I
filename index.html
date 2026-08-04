@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<title>PT Study — say it out loud</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>" />
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" data-nav="home" type="button">
+    <span class="brand-mark" aria-hidden="true">🗣️</span>
+    <span>PT Study</span>
+  </button>
+  <nav class="topnav">
+    <button type="button" data-nav="home">Decks</button>
+    <button type="button" data-nav="stats">Progress</button>
+    <button type="button" data-nav="import">Add content</button>
+    <button type="button" data-nav="settings">Settings</button>
+  </nav>
+</header>
+
+<main id="view" class="view"></main>
+
+<div id="mic-orb" class="mic-orb" hidden>
+  <div class="orb-ring"></div>
+  <span class="orb-label">Listening…</span>
+</div>
+
+<template id="tpl-home">
+  <section class="stack">
+    <div class="hero">
+      <h1>Study out loud.</h1>
+      <p>Pick a deck. The app asks, you answer <strong>by speaking</strong>, and it tells you which key points you hit and which you missed.</p>
+      <div id="support-warning" class="warning" hidden></div>
+    </div>
+
+    <div class="row-between">
+      <h2>Decks</h2>
+      <label class="inline-field">
+        <span>Cards per session</span>
+        <input id="session-length" type="number" min="5" max="60" step="5" />
+      </label>
+    </div>
+    <div id="deck-list" class="deck-grid"></div>
+
+    <div class="cta-row">
+      <button id="start-mixed" class="primary big" type="button">Mixed review — everything due</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-session">
+  <section class="session">
+    <div class="session-head">
+      <button class="ghost" data-nav="home" type="button">← End session</button>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="session-count" class="counter"></span>
+    </div>
+
+    <article class="card">
+      <div class="card-meta">
+        <span id="card-deck" class="pill"></span>
+        <span id="card-status" class="pill subtle"></span>
+      </div>
+
+      <h2 id="card-prompt" class="prompt"></h2>
+
+      <div id="mc-choices" class="choices" hidden></div>
+
+      <div id="answer-area" class="answer-area">
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+        <label class="sr-only" for="typed">Typed answer</label>
+        <textarea id="typed" class="typed" rows="3" placeholder="…or type your answer here"></textarea>
+      </div>
+
+      <div id="feedback" class="feedback" hidden></div>
+
+      <div id="revealed" class="revealed" hidden>
+        <h3>Model answer</h3>
+        <p id="revealed-text"></p>
+      </div>
+
+      <div class="controls">
+        <button id="btn-talk" class="primary" type="button">🎙️ Hold to answer</button>
+        <button id="btn-submit" class="secondary" type="button">Check answer</button>
+        <button id="btn-repeat" class="ghost" type="button">🔊 Repeat</button>
+        <button id="btn-reveal" class="ghost" type="button">Show answer</button>
+        <button id="btn-next" class="secondary" type="button" hidden>Next →</button>
+      </div>
+
+      <p class="hint" id="hands-free-hint"></p>
+    </article>
+  </section>
+</template>
+
+<template id="tpl-summary">
+  <section class="stack">
+    <h1>Session done</h1>
+    <div class="score-big"><span id="summary-score"></span></div>
+    <p id="summary-line" class="muted"></p>
+    <h2>What to say again tomorrow</h2>
+    <ul id="summary-weak" class="weak-list"></ul>
+    <div class="cta-row">
+      <button id="summary-again" class="primary" type="button">Drill the misses now</button>
+      <button class="secondary" data-nav="home" type="button">Back to decks</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-stats">
+  <section class="stack">
+    <h1>Progress</h1>
+    <div id="stat-tiles" class="tile-row"></div>
+    <h2>By deck</h2>
+    <div id="stats-decks" class="stack-sm"></div>
+    <h2>Recent sessions</h2>
+    <div id="stats-history" class="stack-sm"></div>
+    <div class="cta-row">
+      <button id="export-data" class="ghost" type="button">Export progress (JSON)</button>
+      <button id="reset-data" class="ghost danger" type="button">Reset progress</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-import">
+  <section class="stack">
+    <h1>Add your workbook content</h1>
+    <p class="muted">Paste questions and answers from your course workbook. Everything stays in this browser.</p>
+
+    <details class="explainer">
+      <summary>Format (and what you can skip)</summary>
+      <pre># Shoulder — Week 3
+## Topic: Musculoskeletal
+
+Q: Describe the Hawkins-Kennedy test.
+A: Shoulder flexed to 90 degrees with elbow at 90, examiner passively internally rotates the humerus; pain suggests subacromial impingement.
+* shoulder flexed 90 | flexion 90
+* internal rotation
+* subacromial impingement
+
+Q: Which grade means full ROM against gravity with no resistance?
+- 2/5
+- *3/5
+- 4/5
+A: Grade 3 is full available ROM against gravity only.</pre>
+      <p>The <code>*</code> lines are the key points you must say out loud to score the card. Leave them out and they're generated from the answer — good enough to start, better if you write them yourself.</p>
+      <p>In a multiple-choice card, <code>-</code> lines are options and the correct one starts with <code>*</code>.</p>
+    </details>
+
+    <textarea id="import-text" class="import-box" rows="16" placeholder="Paste here…"></textarea>
+    <div class="cta-row">
+      <button id="import-preview" class="secondary" type="button">Preview</button>
+      <button id="import-save" class="primary" type="button">Save deck</button>
+    </div>
+    <div id="import-result" class="stack-sm"></div>
+
+    <h2>Your imported decks</h2>
+    <div id="custom-decks" class="stack-sm"></div>
+  </section>
+</template>
+
+<template id="tpl-settings">
+  <section class="stack">
+    <h1>Settings</h1>
+
+    <label class="field">
+      <span>Voice</span>
+      <select id="voice-select"></select>
+    </label>
+
+    <label class="field">
+      <span>Speaking rate — <output id="rate-out"></output></span>
+      <input id="rate" type="range" min="0.6" max="1.6" step="0.05" />
+    </label>
+
+    <label class="check">
+      <input id="hands-free" type="checkbox" />
+      <span><strong>Hands-free mode.</strong> The app reads each question, opens the mic on its own, and takes voice commands: “next”, “repeat”, “show answer”, “skip”, “stop”.</span>
+    </label>
+
+    <label class="check">
+      <input id="auto-advance" type="checkbox" />
+      <span>Move to the next card automatically after feedback.</span>
+    </label>
+
+    <label class="check">
+      <input id="read-answer" type="checkbox" />
+      <span>Read the model answer aloud when it's revealed.</span>
+    </label>
+
+    <div class="cta-row">
+      <button id="test-voice" class="secondary" type="button">Test voice</button>
+    </div>
+
+    <details class="explainer">
+      <summary>Microphone not working?</summary>
+      <p>Speech recognition needs Chrome, Edge, or Safari, and the page must be served over <code>https://</code> or <code>http://localhost</code> — opening the file directly won't work. Typed answers are scored exactly the same way, so nothing is lost if your browser can't listen.</p>
+    </details>
+  </section>
+</template>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

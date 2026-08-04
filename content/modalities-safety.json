@@ -1,0 +1,138 @@
+{
+  "id": "modalities-safety",
+  "title": "Modalities, Precautions & Safety",
+  "topic": "Interventions",
+  "cards": [
+    {
+      "prompt": "Name the sequence of sensations a patient reports during cryotherapy and the typical treatment duration.",
+      "answer": "Cold, then burning, then aching, then numbness — often remembered as CBAN. Numbness usually arrives at about 10 to 15 minutes, and treatment typically lasts 10 to 20 minutes depending on the depth of the target tissue.",
+      "keyPoints": [
+        { "label": "Cold", "terms": ["cold"] },
+        { "label": "Burning", "terms": ["burn\\w*"] },
+        { "label": "Aching", "terms": ["ach\\w*"] },
+        { "label": "Numbness", "terms": ["numb\\w*", "analges\\w*"] },
+        { "label": "10-20 minutes", "terms": ["10", "15", "20"] }
+      ]
+    },
+    {
+      "prompt": "List the contraindications to cryotherapy.",
+      "answer": "Cold hypersensitivity or cold urticaria, cryoglobulinemia, paroxysmal cold hemoglobinuria, Raynaud's phenomenon, peripheral vascular disease or compromised circulation, regenerating peripheral nerves, and impaired sensation or an inability to report discomfort.",
+      "keyPoints": [
+        { "label": "Cold hypersensitivity / urticaria", "terms": ["hypersensitiv\\w*", "urticaria", "allerg\\w*", "cold intoleran\\w*"] },
+        { "label": "Cryoglobulinemia / cold hemoglobinuria", "terms": ["cryoglobulin\\w*", "hemoglobinuria"] },
+        { "label": "Raynaud's", "terms": ["raynaud\\w*"] },
+        { "label": "Peripheral vascular disease / poor circulation", "terms": ["vascular", "circulat\\w*", "ischem\\w*", "arterial"] },
+        { "label": "Impaired sensation or cognition", "terms": ["sensation", "sensory", "cognit\\w*", "cannot report", "unable to (report|communicate)"] }
+      ]
+    },
+    {
+      "prompt": "Compare 1 megahertz and 3 megahertz therapeutic ultrasound.",
+      "answer": "One megahertz penetrates deeply, reaching roughly 3 to 5 centimeters, and is used for deep tissue such as the hip or lumbar musculature. Three megahertz is absorbed superficially, treating about 1 to 2 centimeters, and heats faster because energy is absorbed in a smaller volume. Continuous output produces thermal effects while a 20 percent duty cycle produces nonthermal effects for acute tissue healing.",
+      "keyPoints": [
+        { "label": "1 MHz is deep — 3 to 5 cm", "terms": ["1 ?m?hz[^.]{0,40}(deep|3|5)", "deep\\w*", "3 to 5", "5 cent\\w*"] },
+        { "label": "3 MHz is superficial — 1 to 2 cm", "terms": ["3 ?m?hz[^.]{0,40}(superficial|1|2)", "superficial", "1 to 2"] },
+        { "label": "3 MHz heats faster", "terms": ["fast\\w*", "quick\\w*", "rapid\\w*", "sooner"] },
+        { "label": "Continuous = thermal", "terms": ["continuous", "thermal", "heat\\w*"] },
+        { "label": "Pulsed / 20 percent duty cycle = nonthermal", "terms": ["pulse\\w*", "non ?thermal", "duty cycle", "20"] }
+      ]
+    },
+    {
+      "prompt": "List the contraindications to therapeutic ultrasound.",
+      "answer": "Do not apply over malignancy, over the pregnant uterus or over an area during pregnancy, over the eyes, over a pacemaker or implanted stimulator, over the heart or carotid sinus or cervical stellate ganglion, over epiphyseal growth plates in children, over a deep vein thrombosis or active infection, over the spinal cord after a laminectomy, or over areas with active bleeding or acute inflammation.",
+      "keyPoints": [
+        { "label": "Malignancy", "terms": ["malignan\\w*", "cancer", "tumor"] },
+        { "label": "Over the pregnant uterus / pregnancy", "terms": ["pregnan\\w*", "uter\\w*", "abdomen"] },
+        { "label": "Eyes", "terms": ["eye"] },
+        { "label": "Pacemaker or implanted stimulator", "terms": ["pacemaker", "implant\\w*", "stimulator"] },
+        { "label": "Heart, carotid sinus, or stellate ganglion", "terms": ["heart", "carotid", "ganglion", "cardiac"] },
+        { "label": "Epiphyseal growth plates", "terms": ["epiphys\\w*", "growth plate"] },
+        { "label": "DVT, active infection, or bleeding", "terms": ["thrombosis", "dvt", "infection", "bleed\\w*", "hemorrhag\\w*"] }
+      ]
+    },
+    {
+      "prompt": "Compare conventional TENS with acupuncture-like TENS.",
+      "answer": "Conventional TENS uses high frequency of roughly 50 to 150 hertz at low intensity with a short pulse duration. It gives fast pain relief through the gate control mechanism but the relief is short lasting. Acupuncture-like TENS uses low frequency of about 1 to 10 hertz at high intensity with a long pulse duration to produce a muscle twitch. Onset is slow, roughly 20 to 30 minutes, but relief is longer lasting because it works through endogenous opioid release.",
+      "keyPoints": [
+        { "label": "Conventional: high frequency, low intensity", "terms": ["high frequency", "50", "100", "150", "low intensity"] },
+        { "label": "Conventional: gate control, fast but short relief", "terms": ["gate", "fast", "quick", "short"] },
+        { "label": "Acupuncture-like: low frequency, high intensity", "terms": ["low frequency", "1 to 10", "high intensity", "twitch"] },
+        { "label": "Acupuncture-like: opioid mediated, longer lasting", "terms": ["opioid", "endorphin", "long\\w* lasting", "slow onset"] }
+      ]
+    },
+    {
+      "prompt": "List the contraindications to electrical stimulation.",
+      "answer": "A demand-type pacemaker or implanted defibrillator, placement over the carotid sinus, over the pregnant uterus, over areas of active bleeding or malignancy, over a thrombosis or thrombophlebitis, transthoracic or transcerebral placement, and over the anterior neck or the phrenic nerve.",
+      "keyPoints": [
+        { "label": "Pacemaker or implanted defibrillator", "terms": ["pacemaker", "defibrillator", "icd", "implant\\w*"] },
+        { "label": "Over the carotid sinus / anterior neck", "terms": ["carotid", "neck", "throat"] },
+        { "label": "Over the pregnant uterus", "terms": ["pregnan\\w*", "uter\\w*"] },
+        { "label": "Malignancy or active bleeding", "terms": ["malignan\\w*", "cancer", "bleed\\w*", "hemorrhag\\w*"] },
+        { "label": "Thrombosis / thrombophlebitis", "terms": ["thrombo\\w*", "dvt", "clot"] },
+        { "label": "Transthoracic or transcerebral placement", "terms": ["thora\\w*", "chest", "cerebr\\w*", "head", "across the heart"] }
+      ]
+    },
+    {
+      "prompt": "What are the standard precautions after a total hip arthroplasty using a posterolateral approach?",
+      "answer": "Avoid hip flexion beyond 90 degrees, avoid adduction past midline, and avoid internal rotation past neutral. Practically that means no crossing the legs, no low chairs or toilet seats, no bending to reach the feet, and a pillow between the knees in sidelying. These are typically maintained for about 6 to 12 weeks depending on the surgeon.",
+      "keyPoints": [
+        { "label": "No hip flexion past 90 degrees", "terms": ["90", "flexion"] },
+        { "label": "No adduction past midline", "terms": ["adduct\\w*", "midline", "cross\\w*"] },
+        { "label": "No internal rotation past neutral", "terms": ["internal rotation", "neutral"] },
+        { "label": "Practical examples — no low chairs, pillow between knees", "terms": ["low (chair|seat|toilet)", "pillow", "abduction wedge", "bend\\w*"] }
+      ]
+    },
+    {
+      "prompt": "What are sternal precautions after open heart surgery?",
+      "answer": "No lifting, pushing, or pulling more than about 8 to 10 pounds, no shoulder flexion or abduction beyond 90 degrees, no pushing up through the arms to rise from a chair or bed, and no driving. The patient should splint the incision with a pillow when coughing. Precautions usually last 6 to 8 weeks while the sternum heals.",
+      "keyPoints": [
+        { "label": "Lifting limit about 8-10 pounds", "terms": ["8", "10", "pound\\w*", "lift\\w*"] },
+        { "label": "No pushing or pulling", "terms": ["push\\w*", "pull\\w*"] },
+        { "label": "Limit shoulder elevation to 90 degrees", "terms": ["90", "shoulder", "overhead"] },
+        { "label": "Do not push up through the arms to transfer", "terms": ["push (up|off)", "arms", "transfer", "chair"] },
+        { "label": "Splint the incision when coughing", "terms": ["splint\\w*", "pillow", "cough\\w*"] },
+        { "label": "Lasts 6-8 weeks", "terms": ["6", "8", "week\\w*"] }
+      ]
+    },
+    {
+      "prompt": "Define the weight bearing statuses from non-weight bearing through full weight bearing.",
+      "answer": "Non-weight bearing means no weight through the limb at all. Toe touch or touch down weight bearing allows the toes to rest on the floor for balance only, essentially no weight. Partial weight bearing allows a specified percentage, commonly 25 to 50 percent of body weight. Weight bearing as tolerated lets the patient determine the amount based on comfort. Full weight bearing allows one hundred percent.",
+      "keyPoints": [
+        { "label": "NWB — no weight at all", "terms": ["non ?weight", "nwb", "no weight"] },
+        { "label": "TTWB — toes down for balance only", "terms": ["toe touch", "touch down", "ttwb", "balance"] },
+        { "label": "PWB — a specified percentage, often 25-50%", "terms": ["partial", "pwb", "percent", "25", "50"] },
+        { "label": "WBAT — patient decides by tolerance", "terms": ["as tolerated", "wbat", "toleran\\w*"] },
+        { "label": "FWB — 100 percent", "terms": ["full", "fwb", "100"] }
+      ]
+    },
+    {
+      "prompt": "Describe the staging of pressure injuries from stage 1 through stage 4.",
+      "answer": "Stage one is intact skin with non-blanchable erythema. Stage two is partial thickness loss of the dermis presenting as a shallow open ulcer or an intact or ruptured blister. Stage three is full thickness loss with visible subcutaneous fat, but bone, tendon, and muscle are not exposed. Stage four is full thickness loss with exposed bone, tendon, or muscle. Unstageable means the base is obscured by slough or eschar.",
+      "keyPoints": [
+        { "label": "Stage 1 — intact skin, non-blanchable erythema", "terms": ["intact", "non ?blanch\\w*", "erythema", "red\\w*"] },
+        { "label": "Stage 2 — partial thickness, blister or shallow ulcer", "terms": ["partial thickness", "blister", "shallow"] },
+        { "label": "Stage 3 — full thickness with subcutaneous fat visible", "terms": ["full thickness", "fat", "subcutaneous"] },
+        { "label": "Stage 4 — bone, tendon, or muscle exposed", "terms": ["bone", "tendon", "muscle", "expos\\w*"] },
+        { "label": "Unstageable — obscured by slough or eschar", "terms": ["unstageable", "slough", "eschar"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "A patient with a demand-type cardiac pacemaker is referred for pain management. Which modality is contraindicated?",
+      "choices": ["Superficial hot pack to the lumbar spine", "TENS across the thoracic region", "Cryotherapy to the knee", "Therapeutic exercise"],
+      "correct": 1,
+      "explanation": "Electrical stimulation near a pacemaker, and any transthoracic placement, is contraindicated because it can interfere with pacemaker function."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which parameter set would you choose for nonthermal ultrasound over an acute lateral ankle sprain?",
+      "choices": [
+        "1 MHz, continuous, 1.5 W/cm²",
+        "3 MHz, 20% duty cycle, low intensity",
+        "1 MHz, continuous, 2.0 W/cm²",
+        "3 MHz, continuous, 1.0 W/cm²"
+      ],
+      "correct": 1,
+      "explanation": "The lateral ankle ligaments are superficial, so 3 MHz is appropriate, and a 20 percent duty cycle keeps the effect nonthermal — which is what you want in an acute, inflamed tissue."
+    }
+  ]
+}

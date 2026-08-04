@@ -1,0 +1,134 @@
+{
+  "id": "documentation-measures",
+  "title": "Documentation, ICF & Outcome Measures",
+  "topic": "Practice Foundations",
+  "cards": [
+    {
+      "prompt": "What goes in each section of a SOAP note?",
+      "answer": "Subjective is what the patient reports — symptoms, pain, function, and goals in their own words. Objective is measurable data you collected, such as range of motion, strength, vitals, gait, and the interventions performed. Assessment is your clinical interpretation: the diagnosis, progress toward goals, and justification for skilled care. Plan is what happens next, including frequency, duration, planned interventions, and home exercise.",
+      "keyPoints": [
+        { "label": "Subjective — patient report", "terms": ["subjective", "patient (report|says|state)", "their own words"] },
+        { "label": "Objective — measurable data and interventions", "terms": ["objective", "measur\\w*", "data", "rom", "strength"] },
+        { "label": "Assessment — clinical interpretation and justification", "terms": ["assessment", "interpret\\w*", "justif\\w*", "progress", "skilled"] },
+        { "label": "Plan — frequency, duration, next steps", "terms": ["plan", "frequen\\w*", "duration", "next"] }
+      ]
+    },
+    {
+      "prompt": "Name the components of the ICF model and give an example of each.",
+      "answer": "Body functions and structures, with impairments such as reduced knee range of motion or weakness. Activity, with limitations such as difficulty climbing stairs. Participation, with restrictions such as being unable to return to coaching. All three interact with contextual factors, which are environmental factors like a home with stairs and personal factors like age, motivation, and prior fitness.",
+      "keyPoints": [
+        { "label": "Body functions and structures — impairments", "terms": ["body (function|structure)", "impairment"] },
+        { "label": "Activity — activity limitations", "terms": ["activity", "limitation"] },
+        { "label": "Participation — participation restrictions", "terms": ["participation", "restriction"] },
+        { "label": "Environmental factors", "terms": ["environment\\w*", "contextual"] },
+        { "label": "Personal factors", "terms": ["personal"] }
+      ]
+    },
+    {
+      "prompt": "What makes a goal SMART, and give an example of a well-written PT goal.",
+      "answer": "Specific, measurable, achievable, relevant, and time-bound. For example: the patient will ascend and descend one flight of twelve stairs with a single handrail and no assistive device, independently, within four weeks, in order to return to their second-floor apartment.",
+      "keyPoints": [
+        { "label": "Specific", "terms": ["specific"] },
+        { "label": "Measurable", "terms": ["measur\\w*"] },
+        { "label": "Achievable / attainable", "terms": ["achiev\\w*", "attain\\w*", "realistic"] },
+        { "label": "Relevant to function", "terms": ["relevant", "function\\w*", "meaningful"] },
+        { "label": "Time-bound", "terms": ["time", "week\\w*", "deadline", "by when"] },
+        { "label": "Gave a functional example", "terms": ["stair\\w*", "ambulat\\w*", "transfer\\w*", "will be able", "example", "patient will"] }
+      ]
+    },
+    {
+      "prompt": "What is the Timed Up and Go test, and what score indicates increased fall risk?",
+      "answer": "The patient rises from a standard armchair, walks three meters, turns, walks back, and sits down, timed in seconds while wearing regular footwear and using their usual assistive device. A time of 13.5 seconds or more indicates increased fall risk in community-dwelling older adults, and more than 30 seconds suggests dependence in mobility.",
+      "keyPoints": [
+        { "label": "Rise from chair, walk 3 meters, turn, return, sit", "terms": ["3 met\\w*", "10 f\\w*", "chair", "turn"] },
+        { "label": "Timed in seconds with usual device", "terms": ["second\\w*", "tim\\w*", "assistive", "usual"] },
+        { "label": "13.5 seconds or more = fall risk", "terms": ["13", "14", "fall risk"] },
+        { "label": "Over 30 seconds = dependent mobility", "terms": ["30"] }
+      ]
+    },
+    {
+      "prompt": "Describe the Berg Balance Scale and its fall risk cutoffs.",
+      "answer": "It is fourteen functional balance items each scored zero to four, for a maximum of 56 points. A score below 45 generally indicates increased fall risk. Scores of zero to twenty suggest wheelchair-bound status, twenty-one to forty suggest walking with assistance, and forty-one to fifty-six suggest independent ambulation.",
+      "keyPoints": [
+        { "label": "14 items", "terms": ["14", "fourteen"] },
+        { "label": "Scored 0-4 each", "terms": ["0 to 4", "zero to four", "5 point", "four"] },
+        { "label": "Maximum 56 points", "terms": ["56"] },
+        { "label": "Under 45 = increased fall risk", "terms": ["45", "fall risk"] }
+      ]
+    },
+    {
+      "prompt": "What is the six minute walk test measuring, and what is a clinically meaningful change?",
+      "answer": "It measures functional exercise capacity and endurance by the distance covered walking on a flat course for six minutes, with standardized rest allowed and vitals and perceived exertion recorded before and after. Healthy adults typically cover 400 to 700 meters. A change of roughly 50 meters, or about 14 to 30 meters in chronic disease populations, is generally considered clinically meaningful.",
+      "keyPoints": [
+        { "label": "Functional exercise capacity / endurance", "terms": ["endurance", "capacity", "aerobic", "function\\w*"] },
+        { "label": "Distance walked in 6 minutes", "terms": ["distance", "6 minut\\w*", "six minut\\w*"] },
+        { "label": "Rest permitted, vitals and RPE recorded", "terms": ["rest", "vital\\w*", "rpe", "exertion", "oxygen"] },
+        { "label": "Healthy adults roughly 400-700 m", "terms": ["400", "500", "600", "700"] },
+        { "label": "MCID roughly 30-50 m", "terms": ["50", "30", "14", "meaningful"] }
+      ]
+    },
+    {
+      "prompt": "Distinguish minimal detectable change from minimal clinically important difference.",
+      "answer": "Minimal detectable change is the smallest change that exceeds measurement error, so you can be confident it is real and not noise. Minimal clinically important difference is the smallest change the patient perceives as beneficial and that would justify a change in management. MDC is a statistical property of the tool, while MCID is anchored to patient-perceived meaning, and MCID should ideally be at least as large as MDC.",
+      "keyPoints": [
+        { "label": "MDC exceeds measurement error", "terms": ["error", "noise", "measurement", "real change"] },
+        { "label": "MCID is the smallest change the patient notices as beneficial", "terms": ["patient", "perceiv\\w*", "meaningful", "benefit\\w*", "important"] },
+        { "label": "MDC is statistical, MCID is anchored to patients", "terms": ["statistic\\w*", "anchor\\w*", "property"] }
+      ]
+    },
+    {
+      "prompt": "Explain SnNout and SpPin.",
+      "answer": "SnNout means that when a test has high sensitivity, a negative result rules the condition out. SpPin means that when a test has high specificity, a positive result rules the condition in. Sensitive tests are best for screening because they produce few false negatives, and specific tests are best for confirming a diagnosis because they produce few false positives.",
+      "keyPoints": [
+        { "label": "High sensitivity + negative result rules out", "terms": ["sensitiv\\w*[^.]{0,50}(negative|out)", "rules? (it )?out"] },
+        { "label": "High specificity + positive result rules in", "terms": ["specific\\w*[^.]{0,50}(positive|in)", "rules? (it )?in"] },
+        { "label": "Sensitive tests are for screening", "terms": ["screen\\w*", "false negative"] },
+        { "label": "Specific tests are for confirming", "terms": ["confirm\\w*", "diagnos\\w*", "false positive"] }
+      ]
+    },
+    {
+      "prompt": "What are the levels of assistance used in documenting functional mobility?",
+      "answer": "Independent means no help needed. Modified independent means the patient needs extra time or a device but no physical help. Supervision means someone must be present without touching. Contact guard means hands on without providing force. Minimal assist means the patient does 75 percent or more of the work, moderate assist 50 to 74 percent, maximal assist 25 to 49 percent, and dependent or total assist means the patient does less than 25 percent.",
+      "keyPoints": [
+        { "label": "Independent / modified independent with device or extra time", "terms": ["independ\\w*", "modified", "device", "extra time"] },
+        { "label": "Supervision — present but no touching", "terms": ["supervis\\w*", "no touch", "cue"] },
+        { "label": "Contact guard — hands on, no force", "terms": ["contact guard", "cga", "hands on"] },
+        { "label": "Min assist = patient does 75% or more", "terms": ["75", "min\\w*"] },
+        { "label": "Mod assist = 50 to 74%", "terms": ["50", "mod\\w*"] },
+        { "label": "Max assist = 25 to 49%", "terms": ["25", "max\\w*"] },
+        { "label": "Dependent / total = under 25%", "terms": ["depend\\w*", "total"] }
+      ]
+    },
+    {
+      "prompt": "Name red flags in a physical therapy screening exam that warrant referral rather than treatment.",
+      "answer": "Unexplained weight loss, night pain not relieved by position change, a history of cancer, constant pain unrelated to activity or position, bowel or bladder changes with saddle anesthesia suggesting cauda equina, fever, chills, or night sweats, progressive neurological deficits, and pain that is disproportionate to the mechanism of injury.",
+      "keyPoints": [
+        { "label": "Unexplained weight loss", "terms": ["weight loss"] },
+        { "label": "Night pain unrelieved by position", "terms": ["night pain", "at night", "wake\\w*"] },
+        { "label": "History of cancer", "terms": ["cancer", "malignan\\w*", "history of"] },
+        { "label": "Bowel/bladder changes and saddle anesthesia", "terms": ["bowel", "bladder", "saddle", "cauda equina"] },
+        { "label": "Fever, chills, night sweats", "terms": ["fever", "chill\\w*", "sweat\\w*", "infection"] },
+        { "label": "Progressive neurological deficit", "terms": ["progressive", "neurolog\\w*", "worsen\\w*", "deficit"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "\"Patient reports 6 out of 10 right knee pain that worsens with stair descent\" belongs in which SOAP section?",
+      "choices": ["Subjective", "Objective", "Assessment", "Plan"],
+      "correct": 0,
+      "explanation": "It's the patient's own report, so it is subjective — even though a pain rating is a number."
+    },
+    {
+      "type": "mc",
+      "prompt": "A patient's Timed Up and Go improves from 18 seconds to 12 seconds. What is the most accurate interpretation?",
+      "choices": [
+        "No meaningful change",
+        "They have moved out of the increased fall risk range on this measure",
+        "They are now independent in all ADLs",
+        "The test must have been administered incorrectly"
+      ],
+      "correct": 1,
+      "explanation": "Crossing below the 13.5 second cutoff indicates reduced fall risk on this measure — but a single measure does not establish independence in all activities of daily living."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "decks": [
+    "msk-special-tests.json",
+    "neuro.json",
+    "kinesiology.json",
+    "cardiopulm.json",
+    "modalities-safety.json",
+    "documentation-measures.json"
+  ]
+}

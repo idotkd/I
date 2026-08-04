@@ -1,0 +1,146 @@
+{
+  "id": "neuro",
+  "title": "Neuro Exam & Screening",
+  "topic": "Neuromuscular",
+  "cards": [
+    {
+      "prompt": "Contrast upper motor neuron and lower motor neuron lesion signs.",
+      "answer": "An upper motor neuron lesion produces hypertonicity and spasticity, hyperreflexia, clonus, a positive Babinski sign, and weakness in patterns without significant atrophy. A lower motor neuron lesion produces flaccidity or hypotonia, hyporeflexia or areflexia, fasciculations, and marked muscle atrophy.",
+      "keyPoints": [
+        { "label": "UMN: hypertonia / spasticity", "terms": ["spastic\\w*", "hypertoni\\w*", "increased tone", "rigid\\w*"] },
+        { "label": "UMN: hyperreflexia and clonus", "terms": ["hyperreflex\\w*", "clonus", "brisk"] },
+        { "label": "UMN: positive Babinski", "terms": ["babinski", "plantar reflex", "toe"] },
+        { "label": "LMN: flaccidity / hypotonia", "terms": ["flaccid\\w*", "hypotoni\\w*", "decreased tone"] },
+        { "label": "LMN: hyporeflexia or areflexia", "terms": ["hyporeflex\\w*", "areflex\\w*", "absent reflex\\w*", "diminish\\w*"] },
+        { "label": "LMN: fasciculations and atrophy", "terms": ["fascicul\\w*", "atroph\\w*", "wast\\w*"] }
+      ]
+    },
+    {
+      "prompt": "List the upper extremity myotomes from C5 through T1 with their key movements.",
+      "answer": "C5 is shoulder abduction and elbow flexion. C6 is wrist extension. C7 is elbow extension. C8 is finger flexion or thumb extension. T1 is finger abduction and adduction.",
+      "keyPoints": [
+        { "label": "C5 — shoulder abduction / elbow flexion", "terms": ["c5"] },
+        { "label": "C6 — wrist extension", "terms": ["c6"] },
+        { "label": "C7 — elbow extension", "terms": ["c7"] },
+        { "label": "C8 — finger flexion", "terms": ["c8"] },
+        { "label": "T1 — finger abduction/adduction", "terms": ["t1"] },
+        { "label": "Named the movements, not just the levels", "terms": ["abduct\\w*", "extension", "flexion"] }
+      ]
+    },
+    {
+      "prompt": "List the lower extremity myotomes from L2 through S1 with their key movements.",
+      "answer": "L2 is hip flexion. L3 is knee extension. L4 is ankle dorsiflexion. L5 is great toe extension. S1 is ankle plantarflexion and eversion.",
+      "keyPoints": [
+        { "label": "L2 — hip flexion", "terms": ["l2"] },
+        { "label": "L3 — knee extension", "terms": ["l3"] },
+        { "label": "L4 — dorsiflexion", "terms": ["l4"] },
+        { "label": "L5 — great toe extension", "terms": ["l5"] },
+        { "label": "S1 — plantarflexion / eversion", "terms": ["s1"] },
+        { "label": "Named the movements", "terms": ["dorsiflex\\w*", "plantar ?flex\\w*", "toe"] }
+      ]
+    },
+    {
+      "prompt": "Give the deep tendon reflexes and the nerve root each one primarily tests.",
+      "answer": "Biceps is C5, brachioradialis is C6, triceps is C7, the patellar tendon reflex is L4, and the Achilles reflex is S1.",
+      "keyPoints": [
+        { "label": "Biceps = C5", "terms": ["biceps[^.]{0,20}c5", "c5[^.]{0,20}biceps"] },
+        { "label": "Brachioradialis = C6", "terms": ["brachioradialis", "c6"] },
+        { "label": "Triceps = C7", "terms": ["triceps[^.]{0,20}c7", "c7[^.]{0,20}triceps"] },
+        { "label": "Patellar = L4", "terms": ["patella\\w*", "l4", "quad\\w*"] },
+        { "label": "Achilles = S1", "terms": ["achilles", "s1", "ankle jerk"] }
+      ]
+    },
+    {
+      "prompt": "Describe the 0 to 4+ deep tendon reflex grading scale.",
+      "answer": "Zero is no response. One plus is diminished or sluggish. Two plus is normal or active. Three plus is brisker than average, which may or may not be pathological. Four plus is very brisk with clonus and is always abnormal.",
+      "keyPoints": [
+        { "label": "0 = absent", "terms": ["0", "zero", "no response", "absent"] },
+        { "label": "1+ = diminished", "terms": ["1", "one", "diminish\\w*", "sluggish", "hypoactive"] },
+        { "label": "2+ = normal", "terms": ["2", "two", "normal"] },
+        { "label": "3+ = brisk", "terms": ["3", "three", "brisk\\w*", "exagger\\w*"] },
+        { "label": "4+ = clonus, always abnormal", "terms": ["4", "four", "clonus"] }
+      ]
+    },
+    {
+      "prompt": "What sensory landmarks correspond to the C6, C7, C8, L4, L5, and S1 dermatomes?",
+      "answer": "C6 is the thumb, C7 is the middle finger, and C8 is the little finger. L4 is the medial malleolus and medial leg, L5 is the dorsum of the foot and the web space between the first and second toes, and S1 is the lateral foot and heel.",
+      "keyPoints": [
+        { "label": "C6 — thumb", "terms": ["thumb"] },
+        { "label": "C7 — middle finger", "terms": ["middle finger", "long finger"] },
+        { "label": "C8 — little finger", "terms": ["little finger", "pinky", "small finger", "fifth"] },
+        { "label": "L4 — medial malleolus / medial leg", "terms": ["medial malleol\\w*", "medial"] },
+        { "label": "L5 — dorsum of foot / first web space", "terms": ["dorsum", "web space", "top of the foot", "great toe"] },
+        { "label": "S1 — lateral foot / heel", "terms": ["lateral (border of the )?foot", "heel", "lateral"] }
+      ]
+    },
+    {
+      "prompt": "How is the Romberg test performed and what does a positive test tell you?",
+      "answer": "The patient stands with feet together and arms at the sides, first with the eyes open and then closed, for about 30 seconds. Markedly increased sway or loss of balance only when the eyes close is positive and indicates a proprioceptive or dorsal column deficit rather than a cerebellar problem.",
+      "keyPoints": [
+        { "label": "Feet together, eyes open then closed", "terms": ["feet together", "eyes clos\\w*", "eyes open"] },
+        { "label": "Sway or loss of balance with eyes closed", "terms": ["sway\\w*", "loss of balance", "fall\\w*", "unsteady"] },
+        { "label": "Indicates proprioceptive / dorsal column loss", "terms": ["propriocept\\w*", "dorsal column", "sensory ataxia"] },
+        { "label": "Distinguishes from cerebellar ataxia", "terms": ["cerebell\\w*", "vestibular"] }
+      ]
+    },
+    {
+      "prompt": "Describe the Modified Ashworth Scale and its grades.",
+      "answer": "It grades resistance to passive movement, that is spasticity. Zero is no increase in tone. One is a catch and release or minimal resistance at the end of range. One plus is a catch followed by minimal resistance through less than half the range. Two is marked increase through most of the range but the part still moves easily. Three is considerable increase making passive movement difficult. Four is a rigid part in flexion or extension.",
+      "keyPoints": [
+        { "label": "Measures resistance to passive movement / spasticity", "terms": ["passive", "spastic\\w*", "tone"] },
+        { "label": "0 = no increase in tone", "terms": ["0", "zero", "no increase", "normal"] },
+        { "label": "1 and 1+ involve a catch", "terms": ["catch", "release", "minimal resistance"] },
+        { "label": "2 = marked increase, still moves easily", "terms": ["2", "two", "marked", "most of the range"] },
+        { "label": "3 = passive movement difficult", "terms": ["3", "three", "difficult", "considerable"] },
+        { "label": "4 = rigid", "terms": ["4", "four", "rigid"] }
+      ]
+    },
+    {
+      "prompt": "What are the classic presenting signs of a middle cerebral artery stroke?",
+      "answer": "Contralateral hemiparesis and sensory loss affecting the face and upper extremity more than the lower extremity, homonymous hemianopsia, and head and eye deviation toward the lesion. A left-sided lesion typically causes aphasia, and a right-sided lesion typically causes neglect and impaired spatial awareness.",
+      "keyPoints": [
+        { "label": "Contralateral hemiparesis / sensory loss", "terms": ["contralateral", "hemipare\\w*", "opposite side"] },
+        { "label": "Face and arm worse than leg", "terms": ["upper extremit\\w*", "arm", "face"] },
+        { "label": "Homonymous hemianopsia", "terms": ["hemianop\\w*", "visual field", "homonymous"] },
+        { "label": "Left lesion — aphasia", "terms": ["aphas\\w*", "language", "speech"] },
+        { "label": "Right lesion — neglect", "terms": ["neglect", "spatial", "perceptual"] }
+      ]
+    },
+    {
+      "prompt": "Name the three components scored on the Glasgow Coma Scale and the total range.",
+      "answer": "Eye opening scored one to four, verbal response scored one to five, and motor response scored one to six. The total ranges from three to fifteen, with eight or less indicating a severe brain injury and coma.",
+      "keyPoints": [
+        { "label": "Eye opening (1-4)", "terms": ["eye"] },
+        { "label": "Verbal response (1-5)", "terms": ["verbal"] },
+        { "label": "Motor response (1-6)", "terms": ["motor"] },
+        { "label": "Total 3 to 15", "terms": ["3", "15", "three", "fifteen"] },
+        { "label": "8 or less = severe / coma", "terms": ["8", "eight", "severe", "coma"] }
+      ]
+    },
+    {
+      "prompt": "Name four cerebellar coordination tests and what cerebellar dysfunction looks like on them.",
+      "answer": "Finger to nose, heel to shin, rapid alternating movements for dysdiadochokinesia, and the rebound test. Cerebellar dysfunction produces dysmetria with overshooting or undershooting, intention tremor that worsens as the target is approached, and clumsy irregular alternating movements.",
+      "keyPoints": [
+        { "label": "Finger to nose", "terms": ["finger to nose", "finger nose"] },
+        { "label": "Heel to shin", "terms": ["heel to shin", "heel shin"] },
+        { "label": "Rapid alternating movements", "terms": ["alternat\\w*", "dysdiadochokines\\w*", "pronation supination"] },
+        { "label": "Dysmetria — over/undershooting", "terms": ["dysmetri\\w*", "overshoot\\w*", "undershoot\\w*", "past point\\w*"] },
+        { "label": "Intention tremor", "terms": ["intention tremor", "tremor"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "A patient has a brisk patellar reflex, sustained ankle clonus, and a positive Babinski. Where is the lesion?",
+      "choices": ["Peripheral nerve", "Anterior horn cell", "Upper motor neuron", "Neuromuscular junction"],
+      "correct": 2,
+      "explanation": "Hyperreflexia, clonus, and an extensor plantar response are the classic upper motor neuron triad. Anterior horn cell and peripheral nerve lesions are lower motor neuron and cause hyporeflexia."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which cranial nerve is being tested when you ask a patient to shrug their shoulders against resistance?",
+      "choices": ["CN VII — facial", "CN X — vagus", "CN XI — accessory", "CN XII — hypoglossal"],
+      "correct": 2,
+      "explanation": "The spinal accessory nerve, cranial nerve eleven, innervates the upper trapezius and sternocleidomastoid."
+    }
+  ]
+}

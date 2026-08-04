@@ -1,0 +1,132 @@
+{
+  "id": "cardiopulm",
+  "title": "Cardiopulmonary & Vitals",
+  "topic": "Cardiopulmonary",
+  "cards": [
+    {
+      "prompt": "State the normal resting adult values for heart rate, blood pressure, respiratory rate, and oxygen saturation.",
+      "answer": "Heart rate is 60 to 100 beats per minute. Normal blood pressure is below 120 over 80. Respiratory rate is 12 to 20 breaths per minute. Oxygen saturation is 95 to 100 percent on room air.",
+      "keyPoints": [
+        { "label": "HR 60-100", "terms": ["60", "100"] },
+        { "label": "BP under 120/80", "terms": ["120", "80"] },
+        { "label": "RR 12-20", "terms": ["12", "20"] },
+        { "label": "SpO2 95-100%", "terms": ["95", "saturation", "sp ?o2"] }
+      ]
+    },
+    {
+      "prompt": "How is target heart rate calculated with the Karvonen heart rate reserve method?",
+      "answer": "Subtract resting heart rate from maximum heart rate to get the heart rate reserve, multiply that reserve by the desired intensity percentage, then add the resting heart rate back. Maximum heart rate is estimated as 220 minus age when it has not been measured.",
+      "keyPoints": [
+        { "label": "Heart rate reserve = max minus resting", "terms": ["reserve", "max\\w*[^.]{0,25}rest\\w*", "subtract"] },
+        { "label": "Multiply reserve by intensity percentage", "terms": ["multipl\\w*", "percent\\w*", "intensity", "times"] },
+        { "label": "Add resting heart rate back", "terms": ["add", "plus", "back"] },
+        { "label": "Max HR estimated as 220 minus age", "terms": ["220"] }
+      ]
+    },
+    {
+      "prompt": "What is the Borg rating of perceived exertion scale, and what range corresponds to moderate intensity training?",
+      "answer": "The original Borg scale runs from 6 to 20 and the modified scale runs from 0 to 10. On the original scale, 12 to 16 — somewhat hard to hard — corresponds to moderate to vigorous training intensity. Multiplying the original rating by 10 roughly approximates heart rate in a healthy adult.",
+      "keyPoints": [
+        { "label": "Original scale 6 to 20", "terms": ["6", "20", "six", "twenty"] },
+        { "label": "Modified scale 0 to 10", "terms": ["0 to 10", "modified", "10"] },
+        { "label": "Training range 12 to 16", "terms": ["12", "13", "16", "somewhat hard"] },
+        { "label": "Rating times 10 approximates heart rate", "terms": ["times 10", "multipl\\w*", "heart rate"] }
+      ]
+    },
+    {
+      "prompt": "Name absolute indications for terminating an exercise session or exercise test.",
+      "answer": "A drop in systolic blood pressure of more than 10 millimeters of mercury below baseline despite increasing workload, moderate to severe angina, signs of poor perfusion such as cyanosis or pallor, nervous system symptoms like ataxia, dizziness, or near syncope, ST elevation, sustained ventricular tachycardia, the patient asking to stop, and technical failure of the monitoring equipment.",
+      "keyPoints": [
+        { "label": "Systolic BP drop over 10 mmHg with increasing workload", "terms": ["drop", "systolic", "10", "fall\\w*"] },
+        { "label": "Moderate to severe angina / chest pain", "terms": ["angina", "chest pain"] },
+        { "label": "Signs of poor perfusion — cyanosis, pallor", "terms": ["cyanosis", "pallor", "perfusion", "pale"] },
+        { "label": "CNS symptoms — dizziness, ataxia, near syncope", "terms": ["dizz\\w*", "ataxia", "syncope", "faint\\w*", "light ?head\\w*"] },
+        { "label": "Serious ECG changes / ventricular tachycardia", "terms": ["st ", "ecg", "ekg", "ventricular", "arrhythm\\w*"] },
+        { "label": "Patient requests to stop", "terms": ["request\\w*", "asks to stop", "wants to stop"] }
+      ]
+    },
+    {
+      "prompt": "Describe the four heart sounds and what S3 and S4 mean clinically.",
+      "answer": "S1 is closure of the mitral and tricuspid valves marking the start of systole. S2 is closure of the aortic and pulmonic valves marking the start of diastole. S3 is a low-pitched sound in early diastole from rapid ventricular filling; it is normal in children and young athletes but in an older adult suggests heart failure or volume overload. S4 occurs in late diastole as the atrium contracts against a stiff ventricle and is always abnormal in adults, seen with hypertension or ventricular hypertrophy.",
+      "keyPoints": [
+        { "label": "S1 — mitral and tricuspid closure, start of systole", "terms": ["s1", "mitral", "tricuspid", "systole"] },
+        { "label": "S2 — aortic and pulmonic closure, start of diastole", "terms": ["s2", "aortic", "pulmonic", "diastole"] },
+        { "label": "S3 — ventricular gallop, heart failure in adults", "terms": ["s3", "gallop", "heart failure", "chf", "overload"] },
+        { "label": "S4 — stiff ventricle, always abnormal in adults", "terms": ["s4", "stiff", "hypertroph\\w*", "hypertension", "noncompliant"] }
+      ]
+    },
+    {
+      "prompt": "What are the signs and symptoms of a deep vein thrombosis, and what should you do if you suspect one?",
+      "answer": "Unilateral calf or thigh pain and tenderness, swelling, warmth, redness, and possibly a low grade fever. Stop treatment, do not massage or perform range of motion on the limb, and notify the physician or nursing immediately for a diagnostic workup such as a D-dimer and duplex ultrasound. The Wells criteria help stratify risk.",
+      "keyPoints": [
+        { "label": "Unilateral pain and tenderness", "terms": ["unilateral", "one leg", "calf", "pain", "tender\\w*"] },
+        { "label": "Swelling, warmth, redness", "terms": ["swell\\w*", "warm\\w*", "red\\w*", "edema"] },
+        { "label": "Stop treatment, do not massage or mobilize", "terms": ["stop", "do not", "don'?t", "avoid", "hold"] },
+        { "label": "Notify physician / nursing immediately", "terms": ["physician", "doctor", "nurs\\w*", "notify", "refer"] },
+        { "label": "Wells criteria / duplex ultrasound", "terms": ["wells", "ultrasound", "duplex", "d ?dimer"] }
+      ]
+    },
+    {
+      "prompt": "Explain pursed lip breathing: how it is done and why it helps.",
+      "answer": "The patient inhales through the nose for about two counts and exhales gently through pursed lips for about four counts, making expiration roughly twice as long as inspiration. The back pressure keeps airways open and prevents airway collapse during exhalation, which reduces air trapping and dyspnea. It is a mainstay for patients with obstructive disease such as COPD.",
+      "keyPoints": [
+        { "label": "Inhale through the nose", "terms": ["nose", "nasal", "inhale", "in through"] },
+        { "label": "Exhale through pursed lips", "terms": ["purs\\w*", "lips", "exhal\\w*", "blow"] },
+        { "label": "Expiration about twice as long as inspiration", "terms": ["twice", "2 to 1", "longer", "4", "two", "four"] },
+        { "label": "Back pressure prevents airway collapse", "terms": ["collapse", "back ?pressure", "keeps? (the )?airway", "splint\\w*"] },
+        { "label": "Reduces air trapping and dyspnea in COPD", "terms": ["air trapping", "dyspnea", "shortness", "copd", "obstructive"] }
+      ]
+    },
+    {
+      "prompt": "Define one MET and give the approximate MET cost of walking at a slow pace, climbing stairs, and light housework.",
+      "answer": "One MET is the metabolic equivalent of resting oxygen consumption, about 3.5 milliliters of oxygen per kilogram per minute. Slow walking is roughly 2 to 3 METs, light housework is about 2 to 4 METs, and climbing a flight of stairs is roughly 4 to 5 METs. Sexual activity and most basic activities of daily living fall in the 3 to 5 MET range.",
+      "keyPoints": [
+        { "label": "One MET = resting oxygen consumption", "terms": ["rest\\w*", "metabolic equivalent", "oxygen"] },
+        { "label": "3.5 mL of O2 per kg per minute", "terms": ["3 ?5", "35", "milliliters", "kilogram"] },
+        { "label": "Slow walking about 2-3 METs", "terms": ["2", "3", "walk\\w*"] },
+        { "label": "Stairs about 4-5 METs", "terms": ["4", "5", "stair\\w*"] }
+      ]
+    },
+    {
+      "prompt": "What is orthostatic hypotension, how is it defined, and how do you manage it during a session?",
+      "answer": "It is a drop in blood pressure on moving to a more upright position, defined as a fall of at least 20 millimeters of mercury systolic or 10 diastolic within three minutes of standing, often with dizziness, blurred vision, or syncope. Manage it by returning the patient to sitting or supine, elevating the legs, monitoring vitals, and progressing position changes gradually with compression garments or an abdominal binder as needed.",
+      "keyPoints": [
+        { "label": "Drop with upright position change", "terms": ["upright", "stand\\w*", "sit\\w*", "position change"] },
+        { "label": "20 systolic or 10 diastolic", "terms": ["20", "10"] },
+        { "label": "Within 3 minutes", "terms": ["3 minutes", "three minutes"] },
+        { "label": "Symptoms: dizziness, blurred vision, syncope", "terms": ["dizz\\w*", "blur\\w*", "syncope", "faint\\w*", "light ?head\\w*"] },
+        { "label": "Return to supine/sitting, elevate legs, monitor", "terms": ["supine", "sit\\w*", "elevate", "lower them", "monitor"] },
+        { "label": "Gradual position changes / compression", "terms": ["gradual\\w*", "slow\\w*", "compression", "binder", "stockings"] }
+      ]
+    },
+    {
+      "prompt": "How does the New York Heart Association functional classification describe heart failure severity?",
+      "answer": "Class one has no limitation of ordinary physical activity. Class two has slight limitation, comfortable at rest but ordinary activity causes symptoms. Class three has marked limitation, comfortable at rest but less than ordinary activity causes symptoms. Class four has symptoms at rest and any activity increases discomfort.",
+      "keyPoints": [
+        { "label": "Class I — no limitation", "terms": ["1", "one", "no limitation", "asymptomatic"] },
+        { "label": "Class II — slight limitation with ordinary activity", "terms": ["2", "two", "slight", "ordinary"] },
+        { "label": "Class III — marked limitation, less than ordinary activity", "terms": ["3", "three", "marked", "less than ordinary"] },
+        { "label": "Class IV — symptoms at rest", "terms": ["4", "four", "at rest"] }
+      ]
+    },
+    {
+      "type": "mc",
+      "prompt": "During ambulation a patient's systolic blood pressure falls from 130 to 112 mmHg while the workload increases, and they report light-headedness. What is the correct action?",
+      "choices": [
+        "Continue and re-check in five minutes",
+        "Stop the activity, sit the patient down, and re-check vitals",
+        "Increase the pace to raise the pressure",
+        "Have them hold their breath to raise the pressure"
+      ],
+      "correct": 1,
+      "explanation": "A fall in systolic pressure of more than 10 mmHg with increasing workload, with symptoms, is an absolute indication to stop."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which oxygen saturation reading during ambulation should prompt you to stop and rest a patient?",
+      "choices": ["97%", "95%", "93%", "Below 88-90%"],
+      "correct": 3,
+      "explanation": "Most protocols stop activity when SpO2 drops below about 88 to 90 percent, though you should always follow the physician's prescribed parameters for that patient."
+    }
+  ]
+}

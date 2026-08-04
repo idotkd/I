@@ -32,4 +32,13 @@ if (/<script src=|<link rel="stylesheet"/.test(html)) {
   process.exit(1);
 }
 
+/* --fragment: emit just the page contents, for hosts that supply their own
+ * document skeleton and reject a nested <html>/<head>/<body>. */
+if (process.argv.includes('--fragment')) {
+  const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+  const body = html.match(/<body>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const styles = head.match(/<style>[\s\S]*?<\/style>/gi)?.join('\n') ?? '';
+  html = styles + '\n' + body;
+}
+
 process.stdout.write(html);

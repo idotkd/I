@@ -109,30 +109,41 @@ The **answers are not from ISSA.** The workbook is a fill-in-the-blank guide; it
 contains no answers. They live in the main course text, and they were written
 here to accompany the questions.
 
-That matters for how much you should trust them, and it varies by unit:
+That matters for how much you should trust them, and it varies by question.
 
-- **Introduction and Units 1–4** — checked against the course textbook.
-  Several drafts were wrong and were corrected against it: ligaments are 70%
-  water; permanent motor program change takes *months*, not weeks; bony
-  protrusions exist to strengthen the bone and increase attachment surface
-  area, not to improve leverage; there are *five* ascending tracts; and the
-  nervous system's six functions follow the textbook's own list. Treat these
-  as reliable.
+The full course textbook was used to check them. Every question below has been
+corrected against it, and several of the first drafts were plainly wrong:
 
-- **Units 5–13** — written from standard motor-control, kinesiology and
-  corrective-exercise references, because the textbook text available while
-  building this stopped partway through Unit 4. The reasoning is sound and the
-  material is standard, but anything hinging on a number Waterbury chose, a
-  list of a particular length, or a term coined for the course is flagged.
-  Questions carrying a flag show an amber **⚠ verify** note under the model
-  answer, in both Recite and Browse.
+- **The five red flags** are screened with six questions, and they are not the
+  generic clinical set — they include pain felt *inside the joint*, and weight
+  *gain* as well as loss.
+- **Load is progressed before speed**, not the other way round. Speed stays
+  slow until the loading goal for that phase is reached.
+- **Feedback goes at the end of the set**, not early. You deliberately let a
+  few faulty reps happen first so the client feels how they naturally move.
+- **A movement analysis asks**: what do you expect to see, what do you actually
+  see, and what could be causing the difference.
+- **The Just Right Challenge** is motivation, feedback and capacity.
+- **A functional exercise** mimics a pattern the client's life or sport needs,
+  allows unrestricted joint motion, and requires two or more joints at once.
+- **Trunk shift** during an overhead press should not exceed about 5° in
+  either plane, measured against a stated reference line.
+- Plus: the PIM is an 11-point 0–10 scale; LEFS and UEFI run 0–80 across 20
+  movements with a 9-point minimal detectable change; normal dorsiflexion is
+  20°; the quadruped rock back test finds the *narrowest* usable stance; and
+  ligaments are 70% water, permanent motor program change takes months, bony
+  protrusions strengthen bone and increase attachment area, and there are five
+  ascending tracts.
 
-Roughly 117 of the 173 questions carry that note. The ones to check first are
-the ones where a specific value *is* the answer: the five red flags, the PIM
-scale, the maximum trunk shift during an overhead press, whether the quadruped
-rock back test sets the narrowest or widest stance, the normal dorsiflexion
-range, whether speed or load is progressed first, and the four stages of an
-overuse injury.
+**105 questions still carry an amber ⚠ note.** Ninety-three of those say the
+answer wasn't individually cross-checked — the reasoning is standard and the
+material is mainstream, but if a specific number or list matters to you, spot-
+check it against the unit. The other twelve name a particular thing to confirm.
+
+One is worth flagging on its own: the workbook asks for **the four stages of an
+overuse injury**, and that model could not be found anywhere in the textbook's
+text. It may live in a figure or table that didn't extract. The answer given is
+the standard clinical progression — check your lectures before relying on it.
 
 **To fix one:** open the relevant file in `js/data/`, correct the `answer`
 string and the key point, and delete the `{ verify: ... }` object at the end of
@@ -149,7 +160,7 @@ css/styles.css
 js/
   data/
     00-core.js        helpers, unit list
-    01-intro-u4.js    Introduction + Units 1-4   (checked against the text)
+    01-intro-u4.js    Introduction + Units 1-4
     02-u5-u8.js       Units 5-8
     03-u9-u10.js      Units 9-10
     04-u11-u13.js     Units 11-13

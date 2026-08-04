@@ -4,30 +4,32 @@
 const { k, kb } = CES;
 const q = CES.q.bind(CES);
 
-const TX = 'Written from standard references rather than the ISSA text — confirm the specifics against the main text.';
+const TX = 'Not individually cross-checked against the course text — the reasoning is standard, but spot-check the specifics against the unit.';
 
 /* ===================== UNIT 9 — UPPER BODY MULTI-JOINT ===================== */
 
 q(9, 'u9-1',
   'What are the three qualities of a functional exercise? What types of training equipment allow an exercise to be functional?',
-  `Three qualities:
-1. It's performed in a weight-bearing position that reflects how the body actually operates — usually standing, with the feet loaded and force travelling through the kinetic chain from the ground up.
-2. It's multi-joint and multi-planar. Several joints contribute, and the movement isn't confined to a single plane, because nothing in life or sport is.
-3. It requires the client to control their own stability and balance. The body, not a machine, provides the stabilisation — so the stabilisers are part of the exercise rather than being made redundant by it.
+  `A functional movement (or functional exercise) has three qualities:
 
-Equipment that allows an exercise to be functional: free weights (dumbbells, barbells, kettlebells), cables and pulley systems, resistance bands, suspension trainers, medicine balls, sandbags, sleds, and body weight itself. What they share is that they don't dictate the movement path or support the trunk — the client has to.
+1. It closely mimics a movement pattern required for the person's life or sport.
+2. It allows unrestricted motion at the joints.
+3. It requires simultaneous motion at two or more joints.
 
-Equipment that generally prevents an exercise from being functional: seated, pad-supported, fixed-path machines. A seated chest press is not a bad exercise, but the seat and the fixed path have removed the trunk stability and the multi-planar control demand, which is precisely the part you're trying to train.
+Note what quality 1 implies: "functional" is defined relative to a particular client. The same exercise can be functional for one person and not for another, because the standard is whether it reproduces something they actually need to do. There's no universally functional exercise.
 
-The distinction that matters for your work: "functional" isn't a synonym for "hard" or "done on a wobbly surface." It means the exercise reproduces the demands — weight-bearing, multi-joint, self-stabilised — of the thing the client actually needs to do.`,
+Quality 3 is why these are also called multi-joint, compound or complex movements — those three terms are synonymous when describing movement.
+
+Equipment that allows an exercise to be functional: free weights (dumbbells, barbells, kettlebells), cables, resistance bands, suspension trainers, medicine balls, sandbags and body weight. What they share is that they don't dictate the path of motion or support the body — so the joints move freely and the client controls their own stability.
+
+Equipment that generally prevents it: seated, pad-supported, fixed-path machines. A seated chest press restricts joint motion to a single track and supports the trunk, which fails quality 2 — and it rarely resembles anything the client does outside the gym, which fails quality 1.`,
   [
-    k('Weight-bearing / standing position', 'weight bearing|weightbearing|standing|upright|on their feet|ground|closed chain'),
-    k('Multi-joint and multi-planar', 'multi joint|multijoint|multiple joint|multi planar|multiplanar|more than one plane|several joint|compound'),
-    k('The client must control their own stability and balance', 'stability|balance|stabiliz|stabilis|control themselves|own balance|unsupported|no support'),
-    k('Free weights, cables, bands, suspension trainers, body weight', 'free weight|dumbbell|barbell|kettlebell|cable|band|suspension|trx|medicine ball|body weight|bodyweight'),
-    kb('Fixed-path, seated machines are not functional', 'machine|seated|fixed|supported|pad|not functional'),
-  ],
-  { verify: TX });
+    k('Closely mimics a movement pattern required for the person\'s life or sport', 'mimic|resembl|similar|life|sport|real|daily|need|replicate|copy'),
+    k('Allows unrestricted motion at the joints', 'unrestricted|free|not restricted|unrestrained|natural|no fixed path'),
+    k('Requires simultaneous motion at two or more joints', 'two or more|multi joint|multiple joint|more than one|simultaneous|several'),
+    k('Free weights, cables, bands, suspension trainers, body weight', 'free weight|dumbbell|barbell|kettlebell|cable|band|suspension|medicine ball|body weight|bodyweight'),
+    kb('Fixed-path, supported machines are not functional', 'machine|seated|fixed|supported|not functional'),
+  ]);
 
 q(9, 'u9-2',
   'What\'s the difference between an objective and critical event? What are the four objectives of arm elevation?',
@@ -240,9 +242,13 @@ The overall shift: this is now closer to a horizontal press pattern than an over
 
 q(9, 'u9-11',
   'What is the maximum amount of trunk shift allowed in the sagittal and frontal planes during an overhead press? What risks could be associated with a greater trunk shift?',
-  `The principle is that the trunk should stay essentially vertical and stacked — ribcage over pelvis — with only a very small amount of movement permitted in either plane. In the sagittal plane a slight backward lean is tolerated as the bar passes the face; in the frontal plane the tolerance is effectively zero, because a lateral shift has no mechanical justification at all. A useful working standard is that any shift a bystander could notice is too much.
+  `The trunk should not deviate more than approximately **5°** in either plane — sagittal or frontal.
 
-(The exact numerical limits are course-specific — check the figures given in the main text and write them in here.)
+You judge that against a reference line in each view:
+• Frontal plane — a perfectly vertical line running from the navel up through the centre of the sternum.
+• Sagittal plane — a vertical line from the base of the neck to the top of the pelvis.
+
+Any deviation beyond about 5° from those lines isn't optimal. A client with sufficient trunk stability and normal mobility through the shoulder complex and elbow will stay inside it. In the frontal plane you'll typically see the trunk laterally flex; in the sagittal plane it usually shifts posteriorly via thoracic and/or lumbar extension as the arm elevates. A phone app that draws lines and measures angles on video makes this easy, but keeping the imaginary reference lines in mind is usually enough to spot an excessive shift.
 
 Risks of a greater trunk shift:
 
@@ -260,18 +266,18 @@ Frontal plane (leaning to one side):
 
 Either way, the deeper problem is the same: a trunk shift is the client borrowing range or force from the spine because the shoulder can't supply it. Reduce the load, restore the shoulder, and the shift resolves.`,
   [
-    k('The trunk should stay essentially vertical — only minimal shift permitted', 'vertical|upright|minimal|small|slight|little|stacked|straight|neutral'),
+    k('No more than about 5° of deviation in either plane', '5|five'),
+    k('Judged against a vertical reference line in each view', 'reference|line|vertical|navel|sternum|base of the neck|pelvis|plumb'),
     k('Lumbar hyperextension with increased compressive and shear load', 'lumbar|low back|hyperextension|extend|arch|compress|shear|facet|disc'),
     k('It masks a shoulder mobility deficit — the trunk moves instead of the arm', 'mask|hide|compensat|instead of|shoulder mobility|deficit|substitut'),
     k('Asymmetric / one-sided loading of the spine in the frontal plane', 'asymmetr|one side|uneven|lateral|side bend|quadratus|ql|oblique'),
     k('Loss of core stability and poor force transfer', 'core|stability|force transfer|leak|intra abdominal|pressure|efficient'),
     kb('The bar moves outside the base of support — a control risk', 'base of support|bar path|balance|control|drop'),
-  ],
-  { verify: 'The specific maximum degrees of trunk shift are textbook-specific — get the exact figures from the main text.' });
+  ]);
 
 q(9, 'u9-12',
   'What is the open scissors syndrome? Why is it detrimental to performance?',
-  `Open scissors syndrome describes a postural fault in which the ribcage and the pelvis are oriented away from each other, like the two blades of a pair of open scissors. The ribcage flares upward and backward — anterior rib flare with the thorax in relative extension — while the pelvis tips into anterior tilt. Instead of being stacked, the two are diverging.
+  `Open scissors syndrome is the combination of ribcage elevation and anterior pelvic tilt, which alters movement mechanics and reduces intra-abdominal pressure. The name comes from the picture: the ribcage and the pelvis are oriented away from each other like the two blades of a pair of open scissors, instead of being stacked one above the other.
 
 The consequences are structural and immediate:
 
@@ -295,8 +301,7 @@ The fix is the alignment sequence in Unit 11: restore diaphragmatic breathing an
     k('The diaphragm and pelvic floor are no longer stacked, so IAP is lost', 'diaphragm', 'pelvic floor|intra abdominal|pressure|stacked|parallel|canister'),
     k('Force transfer is lost between upper and lower body — an energy leak', 'force transfer|energy leak|leak|transfer|kinetic chain|power|inefficient'),
     kb('The lumbar spine sits in extension under load', 'lumbar|extension|low back|arch|injury'),
-  ],
-  { verify: 'Open scissors syndrome is a course-specific term — confirm the definition in the main text.' });
+  ]);
 
 q(9, 'u9-13',
   'What are two reasons a person will laterally shift the trunk during an overhead press?',
@@ -457,17 +462,18 @@ The client is on hands and knees and slowly rocks the hips back toward the heels
 
 Why it's valuable: it isolates the hip from the ankle and from balance, load and the client's squat habits, so you're testing hip structure and available range directly rather than watching the sum of every possible limitation. It also respects that acetabular depth and femoral version differ between people, so it individualises the squat rather than imposing a template. And it identifies the source of a butt wink — if it appears here, unloaded, in quadruped, it isn't an ankle problem and it isn't a motor control problem.
 
-Narrowest or widest: it determines the narrowest stance width the client can use while still achieving the required depth with a neutral spine. You're establishing the minimum acceptable width, not the maximum — start narrow, and widen only as far as necessary to get the hip flexion the client needs without the lumbar spine moving.
+Narrowest or widest: the narrowest. The procedure makes this explicit — you start with the knees at pelvis width, rock back until the lumbar spine begins to flex, then reverse just until they come out of flexion and measure the knee flexion angle achieved while lordosis is maintained. If that angle is less than the client needs for their life or sport, you widen the knees a few inches and repeat, continuing a few inches at a time until they reach the required angle. The knees should never be wider than necessary to satisfy that.
 
-That framing matters practically: the client then has a defined lower bound for stance, and can go wider if they prefer, but should not go narrower than tested without losing neutral spine.`,
+Once you have the width, measure the inside distance between the knees — that is how far apart your client's heels should be, inner heel to inner heel, during the goblet squat movement analysis.
+
+The test is credited to Prof. Stuart McGill and Dr Shirley Sahrmann, and it's done before the movement analysis so that you're not mistaking a genetic structural limitation for a correctable compensation.`,
   [
     k('It finds how much hip flexion is available before the lumbar spine compensates', 'hip flexion|available|before|lumbar|low back|compensat|butt wink|posterior tilt|flex'),
     k('The client rocks back in quadruped while you watch the lumbar spine', 'quadruped|hands and knees|rock back|all fours|hips.*heels|watch'),
     k('Varying knee/stance width changes how much hip flexion is available', 'width|wider|narrow|stance|knee position|vary|change'),
-    k('It determines the narrowest stance width the client can use', 'narrow|narrowest|minimum|smallest'),
-    kb('It isolates the hip from ankle, load and balance', 'isolat|unloaded|without|ankle|balance|separate|removes'),
-  ],
-  { verify: 'Whether the test establishes the narrowest or widest usable stance is course-specific — confirm against the main text.' });
+    k('It determines the narrowest stance width the client can use', 'narrow|narrowest|minimum|smallest|no wider than'),
+    kb('Measure the inside distance between the knees to set heel width', 'inside|between the knees|measure|heel|distance'),
+  ]);
 
 q(10, 'u10-5',
   'What are some possible musculoskeletal problems a client might have if he or she is unable to achieve full knee extension during a squat or deadlift?',
@@ -598,7 +604,11 @@ The clinical point: pronation is normal and necessary — it's how the foot unlo
 
 q(10, 'u10-9',
   'What is the normal range of dorsiflexion a person should be able to achieve? What compensations would you see during a squat if the client lacked dorsiflexion?',
-  `Normal range. Roughly 20° of ankle dorsiflexion measured non-weight-bearing with the knee straight — commonly cited as 15–20°. In weight bearing, which is what actually matters for squatting, the practical standard is the knee-to-wall test: about 10 cm (4 inches) from the wall to the great toe, with the heel down and the knee touching the wall. A deep squat requires meaningfully more than the textbook 20° — on the order of 35–40° of weight-bearing dorsiflexion. Compare sides; an asymmetry of more than about 1.5 cm on knee-to-wall is significant and usually points to a previous ankle sprain.
+  `Normal range: 20°. Concretely, that means the shin can travel 20° forward over the foot during a squat or lunge while the heel stays in contact with the ground.
+
+Some clients need more than 20° — Olympic lifters in particular, because of the depth and torso position their lifts demand. So 20° is the normal standard, not automatically the target; match it to the task, as you would knee flexion.
+
+A restriction can come from stiffness in the gastrocnemius, the soleus, or both. The soleus is often the bigger culprit, which matters because it crosses only the ankle — so it has to be assessed and mobilised with the knee bent.
 
 Compensations you'll see in a squat when dorsiflexion is limited:
 • The heels lift off the floor as the client descends, shifting weight onto the toes. The most direct compensation — the shin can't travel forward over a fixed foot, so the foot leaves the floor instead.
@@ -612,16 +622,17 @@ Compensations you'll see in a squat when dorsiflexion is limited:
 
 The reason this question matters: limited dorsiflexion can produce four or five separate findings on your movement analysis simultaneously. If you don't test the ankle you'll write down five compensations and start chasing them individually, when one restriction is generating all of them. Test dorsiflexion early, and if it's limited, address it and re-test the squat before concluding anything else.`,
   [
-    k('Approximately 20° of dorsiflexion (15–20° non-weight-bearing)', '20|twenty|15|fifteen|degrees'),
-    k('Knee-to-wall test: about 10 cm / 4 inches', '4 inch|10 cm|four inch|knee to wall|wall test'),
+    k('20° of dorsiflexion', '20|twenty'),
+    k('The shin travels forward that far while the heel stays down', 'shin|forward|heel|down|contact|ground'),
+    kb('Some clients need more — e.g. Olympic lifters', 'more|olympic|sport|depend|task'),
+    kb('Restriction comes from the gastrocnemius and/or soleus', 'gastroc|soleus|calf'),
     k('Heels rise off the floor', 'heel|toes|lift|rise|off the floor'),
     k('Excessive forward trunk lean', 'forward lean|trunk|torso|lean forward'),
     k('Feet turn out / externally rotate', 'turn out|toes out|external rotation|duck|flare'),
     k('Arch collapses into pronation', 'pronation|arch|collapse|flat|roll in'),
     k('Knee valgus', 'valgus|knee.*in|caving|knock'),
     kb('Reduced squat depth or a weight shift to the less restricted side', 'depth|shallow|shift|one side|asymmetr'),
-  ],
-  { verify: 'The specific normal dorsiflexion range cited is textbook-specific — confirm the figure in the main text.' });
+  ]);
 
 q(10, 'u10-10',
   'How will you determine whether a client\'s movement problem is due to poor strength or poor motor control?',

@@ -4,7 +4,7 @@
 const { k, kb } = CES;
 const q = CES.q.bind(CES);
 
-const TX = 'Written from standard references rather than the ISSA text — confirm the specifics against the main text.';
+const TX = 'Not individually cross-checked against the course text — the reasoning is standard, but spot-check the specifics against the unit.';
 
 /* ============ UNIT 11 — RESTORE STRUCTURAL ALIGNMENT AND STABILITY ============ */
 
@@ -1366,6 +1366,6 @@ The most valuable thing to do with this framework is to teach it to the client. 
     k('Corroborate with the movement assessment and a pain rating / outcome measure', 'assessment|movement|pim|pain rating|outcome measure|lefs|uefi|test|baseline'),
     kb('Later stages take longer and are more likely to need referral', 'longer|slower|timeline|refer|referral|conservative|medical'),
   ],
-  { verify: 'The four stages of overuse injury are course-specific — confirm the exact staging in the main text.' });
+  { verify: 'This four-stage model could not be located anywhere in the course textbook text — the workbook asks for it, but the book appears not to state it (it may sit in a figure or table that did not extract). The staging below is the standard clinical progression. Check your course materials and lectures before relying on it.' });
 
 })();

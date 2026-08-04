@@ -8,7 +8,7 @@
 const { k, kb } = CES;
 const q = CES.q.bind(CES);
 
-const TX = 'Written from standard references rather than the ISSA text — confirm the specifics against the main text.';
+const TX = 'Not individually cross-checked against the course text — the reasoning is standard, but spot-check the specifics against the unit.';
 
 /* ===================== UNIT 5 — MOVEMENT ===================== */
 
@@ -250,27 +250,38 @@ The distinction matters because it changes the first move. In scenario 1 you ass
 
 q(6, 'u6-2',
   'Outline the five red flags and give a brief explanation of why each might require a referral to a medical professional.',
-  `1. Unexplained weight loss. Significant weight loss the client can't account for is a systemic sign — potentially malignancy, endocrine disease or infection. Nothing about it is musculoskeletal, and exercise won't touch it.
+  `There are five red flags, screened with six questions asked at your first contact with the client. (The course names five red flags and then lists six questions — worth noticing before an exam.)
 
-2. Constant pain, or night pain, unaffected by position or activity. Mechanical pain changes with movement and position; that's what makes it mechanical. Pain that is unremitting, wakes the client at night and doesn't vary with what they do is not coming from a movement problem — it suggests infection, tumour or inflammatory disease.
+1. Does the pain feel like it's inside the joint?
+   Deep intra-articular pain can indicate an orthopaedic problem — damaged cartilage, torn ligaments, or bone pathology.
 
-3. Bowel or bladder changes, or saddle anaesthesia. Loss of bowel or bladder control with numbness in the groin and inner thighs suggests cauda equina syndrome. This is a surgical emergency, not a referral you make next week.
+2. Is there intense, localised pain anywhere in the body?
+   This can signal a serious injury that needs weeks or months of healing before exercise is appropriate.
 
-4. Neurological signs — numbness, tingling, or true weakness. Especially in a dermatomal or peripheral nerve distribution, these suggest nerve root or peripheral nerve compromise, which needs a diagnosis before anyone loads it.
+3. Are you experiencing numbness and/or tingling in the limbs?
+   Numbness, tingling or both point to a nerve-related problem or an underlying neurological disorder.
 
-5. Recent significant trauma, or a history of cancer. A fall, a collision or an accident raises the possibility of fracture; a cancer history changes the index of suspicion for everything else, particularly with new unexplained bone pain. Fever or feeling systemically unwell belongs here too.
+4. Have you experienced unexplained weight loss or weight gain over the last few weeks or months?
+   Unexplained change in either direction is a sign of a possible medical problem.
 
-The rule underneath all five: red flags are not your problem to solve, and they are not your problem to diagnose. Recognise, refer, document. You lose nothing by referring someone who turns out to be fine, and you lose a great deal by training someone who isn't.`,
+5. Have you recently had a fever, nausea, or unexplained fatigue?
+   Any of these can indicate a medical problem rather than a movement one.
+
+6. Have you noticed any difficulty controlling your bowel or bladder, or any significant change in those habits?
+   This can predict serious neurological dysfunction and is often one of the earliest signs.
+
+If any red flag is present, refer the person to a medical professional for clearance before training them.
+
+Two things to carry: note that the list includes weight *gain*, not just loss — that's easy to drop; and none of these are yours to diagnose. Recognise, refer, document. Referring someone who turns out to be fine costs you nothing.`,
   [
-    k('Unexplained weight loss', 'weight loss|losing weight|unexplained weight'),
-    k('Constant or night pain, unrelieved by rest or position change', 'night pain|constant|unremitting|rest|doesn\'t change|not affected by position|wakes'),
-    k('Bowel or bladder changes / saddle anaesthesia (cauda equina)', 'bowel|bladder|saddle|cauda equina|incontinen'),
-    k('Neurological signs — numbness, tingling, weakness', 'numb|tingling|weakness|neurological|nerve|pins and needles|radiat'),
-    k('Recent trauma or a history of cancer', 'trauma|accident|fall|fracture|cancer|tumor|tumour|malignan|history of'),
-    k('Each requires referral to a medical professional', 'refer|referral|send|medical professional|doctor|physician|physical therapist|out of scope'),
-    kb('Fever or feeling systemically unwell', 'fever|infection|unwell|sick|malaise|night sweat'),
-  ],
-  { verify: 'The specific five red flags are textbook-specific — confirm Waterbury\'s list against the main text.' });
+    k('Pain felt inside the joint', 'inside the joint|in the joint|deep.*joint|intra articular|joint pain'),
+    k('Intense, localised pain', 'intense|localized|localised|severe|sharp|specific spot'),
+    k('Numbness and/or tingling in the limbs', 'numb|tingling|pins and needles|nerve'),
+    k('Unexplained weight loss or weight gain', 'weight loss|weight gain|weight'),
+    k('Recent fever, nausea or unexplained fatigue', 'fever|nausea|fatigue|unwell|sick'),
+    k('Change in bowel or bladder control', 'bowel|bladder|incontinen'),
+    k('Any red flag means referral for medical clearance', 'refer|referral|clearance|medical professional|doctor|physician'),
+  ]);
 
 q(6, 'u6-3',
   'Explain the difference between medical pain and movement pain. Give an example of each.',
@@ -350,7 +361,7 @@ q(6, 'u6-7',
   'What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal for a client with knee pain.',
   `An outcome measure is a standardised tool used to quantify a client's status and track change over time. Because it's standardised, reliable and valid, the number means the same thing this week as it did last week — so a change in the score reflects a change in the client, not a change in how you happened to measure. LEFS, UEFI, a numeric pain rating and goniometric ROM are all outcome measures.
 
-The PIM scale is a pain intensity measure — the client rates pain, typically 0 to 10, during a specific movement rather than in general. The benefits: it's fast and needs no equipment; it quantifies something otherwise entirely subjective so it can be tracked; it's client-specific, because it's their rating of their pain; and critically, tying the rating to a specific movement makes it sensitive to change. "How's your knee?" gets you "about the same." "Rate the pain going down the stairs, 0 to 10" gets you a 6 that was an 8 last week — which is evidence, and which the client can feel.
+The PIM scale is the pain intensity measurement scale — an 11-point scale from 0 (no pain) to 10 (the highest pain imaginable), which the client uses to rate pain during a specific movement or posture rather than in general. Research shows an 11-point scale assesses pain as effectively as scales with many more points, which is why this one is used. The benefits: it's fast and needs no equipment; it quantifies something otherwise entirely subjective so it can be tracked; it's client-specific, because it's their rating of their pain; and critically, tying the rating to a specific movement makes it sensitive to change. "How's your knee?" gets you "about the same." "Rate the pain going down the stairs, 0 to 10" gets you a 6 that was an 8 last week — which is evidence, and which the client can feel.
 
 Worked example — client with anterior knee pain descending stairs:
 • Test: single-leg step-down from a 20 cm step, left leg. You're watching for knee valgus, pelvic drop and trunk shift, and asking for a PIM rating during the movement.
@@ -362,12 +373,11 @@ Notice how the four nest inside each other. The test reveals the problem, the ou
   [
     k('A standardised tool that quantifies status and tracks change over time', 'standardized|standardised|tool|quantif|measure|track|change|over time|objective'),
     k('It must be reliable and valid so change is real', 'reliable|valid|consistent|accurate|meaningful|trust'),
-    k('PIM = a pain intensity rating during a specific movement', 'pain', 'intensity|rate|rating|scale|0 to 10|zero to ten|number'),
+    k('PIM = pain intensity measurement, an 11-point 0–10 scale', 'pain', 'intensity|measurement|rate|rating|scale', '11|eleven|0 to 10|zero to ten|0-10'),
     k('Benefit: quantifies subjective pain so it can be tracked, and is tied to a movement', 'subjective|quantif|track|objective|specific movement|compare|sensitive|monitor'),
     k('Example test: single-leg squat or step-down', 'step down|step-down|single leg|squat|test'),
     k('Example performance goal: controlled reps without valgus / reduced pain score', 'valgus|no pain|pain.*2|reduce|control|without compensation|reps'),
-  ],
-  { verify: 'PIM is a course-specific term — confirm the exact name, scale and intended use in the main text.' });
+  ]);
 
 q(6, 'u6-8',
   'What\'s the difference between acute pain and chronic pain? What factors make chronic pain especially difficult when working with a client?',
@@ -429,7 +439,7 @@ The general principle: never simply agree to an unrealistic timeline to keep a c
 
 q(6, 'u6-10',
   'Explain how the two evidence-based performance measures, the LEFS and UEFI, are scored. What general types of movements do these measures assess? How do you know that a positive change has been made? Why is it important that a performance measure has been shown to be reliable and valid?',
-  `Scoring. Both are self-reported questionnaires with the same structure: 20 items, each rated 0 to 4, where 0 is "extreme difficulty or unable to perform" and 4 is "no difficulty." Maximum score 80 on each. Higher is better — 80 means no reported functional limitation.
+  `Scoring. Both are self-reported questionnaires with the same structure: each provides a numerical value from 0 to 80 quantifying the difficulty a person has across 20 individual movements required in daily life. Higher is better — a score of 80 indicates no movement restrictions, and anything below that signifies difficulty ranging from mild to extreme.
 
 What they assess.
 LEFS — Lower Extremity Functional Scale: everyday lower-body function. Walking, stairs, squatting, standing, running, getting in and out of a car, putting on shoes, lifting objects from the floor, hopping, rolling over in bed.
@@ -437,44 +447,52 @@ UEFI — Upper Extremity Functional Index: everyday upper-body function. Reachin
 
 Both deliberately ask about real-life tasks rather than impairments — which is exactly why they map onto outcome goals rather than performance goals.
 
-Knowing a change is real. Compare the change against the measure's minimal detectable change and minimal clinically important difference — for the LEFS, commonly cited as around 9 scale points. Below that threshold the change could be measurement error or the client's mood on the day; at or above it, you can say a genuine, clinically meaningful improvement has occurred. Two points up is noise. Twelve points up is progress.
+Knowing a change is real. Each scale has a minimal detectable change (MDC) of 9 points — a shift of 9 points in either direction will probably be noticeable to the client. Below that, the change could be measurement error or the client's mood on the day. Two points up is noise; twelve points up is progress. Have the forms filled out every four weeks to track whether the programme is working.
 
 Why reliability and validity matter. Reliability means the tool gives consistent results on repeat administration when nothing has actually changed — without it, you can't tell whether a different score means a different client or just a different day. Validity means the tool actually measures what it claims to. A measure can be reliable but not valid, giving you the same wrong answer every time.
 
 You need both, for three reasons: so the change you report to the client is real rather than an artefact; so you can make defensible programming decisions rather than chasing noise; and so your documentation means something to the physician or physical therapist you're communicating with. An unreliable measure isn't a weak measure — it's worse than none, because it produces confident conclusions that aren't true.`,
   [
-    k('20 items scored 0–4, maximum 80 points', '20|twenty', '0 to 4|zero to four|0-4', '80|eighty'),
+    k('Scored 0–80 across 20 daily-life movements', '20|twenty', '80|eighty'),
     k('Higher score = better function', 'higher|greater|more.*better|80.*best|maximum.*no difficulty'),
     k('LEFS assesses lower body everyday function', 'lefs|lower extremity', 'walk|stair|squat|run|lower body|leg'),
     k('UEFI assesses upper body everyday function', 'uefi|upper extremity', 'reach|lift|carry|overhead|upper body|arm'),
-    k('A real change exceeds the minimal detectable / clinically important difference (~9 points)', 'minimal detectable|mcid|mdc|clinically important|9 point|nine point|threshold|meaningful change'),
+    k('A real change exceeds the minimal detectable change of 9 points', 'minimal detectable|mdc|mcid|9|nine'),
+    kb('Re-administer every four weeks', 'four week|4 week|month|regular'),
     k('Reliability = consistent results on repeat testing', 'reliab', 'consistent|repeat|same result|reproduc|test retest'),
     k('Validity = it measures what it claims to measure', 'valid', 'measures what|actually measur|what it claims|supposed to'),
     k('Without both you cannot tell real progress from measurement error', 'error|noise|can\'t tell|meaningless|false|misleading|confidence|trust the'),
-  ],
-  { verify: TX });
+  ]);
 
 /* ===================== UNIT 7 — CREATE A JUST RIGHT CHALLENGE ===================== */
 
 q(7, 'u7-1',
   'What three factors are necessary for a client to have a meaningful experience during a corrective exercise session? What three factors are necessary to create a Just Right Challenge?',
-  `Three factors for a meaningful experience — and the same three create the Just Right Challenge:
+  `These are two related three-part lists, and the course distinguishes them.
 
-1. Meaning. The activity has to matter to this client, and they have to be able to see the line between what you're asking them to do and the outcome they came for. A dead bug is meaningless until it's explained as the reason they'll be able to lift their toddler without their back going.
+A meaningful experience consists of three factors:
+1. The client's psychological needs being met.
+2. Your coaching skills.
+3. The exercise parameters you choose for them.
 
-2. Motivation. The client has to want to do it — driven by the three psychological factors of autonomy, belonging and competence.
+The Just Right Challenge (the term physical therapists use) is created by the right combination of three components — which map onto those factors:
+1. Motivation — made up of autonomy, belonging and competence.
+2. Feedback — external cues, knowledge of results, delivered at the end of the set.
+3. Capacity — exercise selection, loading and speed, and sets, reps and rest periods.
 
-3. Capacity. The task has to be matched to what the client can currently do. Hard enough to demand real attention and produce adaptation, easy enough that they can actually succeed at it. Too easy and there's no stimulus and no engagement; too hard and they fail, compensate, and rehearse the wrong pattern while losing confidence.
+So: the client's psychological needs are met through motivation; your coaching skill shows up as feedback; and the parameters you choose are capacity.
 
-The Just Right Challenge is the point where all three intersect: meaningful work, at a difficulty the client can just manage, that they're motivated to do. It's "just right" in the Goldilocks sense — the level where the client is stretched but successful, which is where both motor learning and adherence happen.
+The idea behind the name is Goldilocks — the task should sit right at the edge of what the client can do. It should demand focus and concentration, but not be so hard that it costs them their sense of competence. Too easy and there's no stimulus; too hard and they fail, compensate, and rehearse the wrong pattern.
 
-Practically, capacity is the one you're adjusting rep to rep. You find the Just Right Challenge by regressing until the movement is clean and progressing the moment it's easy.`,
+Capacity is the component you adjust rep to rep: regress until the movement is clean, progress the moment it's effortless.`,
   [
-    k('Meaning — the task matters to the client', 'meaning|meaningful|matters|relevant|purpose|why|connect'),
-    k('Motivation', 'motivat|want to|desire|drive|engaged'),
-    k('Capacity — matched to the client\'s current ability', 'capacity|ability|able|current level|matched|appropriate|can do'),
-    k('Hard enough to challenge but easy enough to succeed', 'challeng|hard enough|not too hard|too easy|succeed|success|just right|goldilocks|appropriate level'),
-    kb('Too hard causes compensation and lost confidence; too easy provides no stimulus', 'too hard|compensat|fail|too easy|no stimulus|bored|confidence'),
+    k('Meaningful experience: the client\'s psychological needs being met', 'psychological|needs|motivat|autonomy|belonging|competence'),
+    k('Meaningful experience: your coaching skills', 'coaching|coach|your skill|cue|feedback'),
+    k('Meaningful experience: the exercise parameters you choose', 'parameter|exercise selection|loading|sets|reps|capacity'),
+    k('Just Right Challenge: motivation', 'motivat'),
+    k('Just Right Challenge: feedback', 'feedback'),
+    k('Just Right Challenge: capacity', 'capacity'),
+    kb('It sits at the edge of the client\'s ability — demanding focus without losing competence', 'edge|challeng|not too|focus|concentrat|competence|goldilocks|just right'),
   ],
   { verify: TX });
 
@@ -529,24 +547,31 @@ Compare that to "squeeze your glutes at the top," which is what most people say,
 
 q(7, 'u7-4',
   'How often should you provide feedback? At what point during a workout?',
-  `Not after every rep. Constant feedback produces better performance in the moment and worse learning — the client becomes dependent on your voice as an external source of correction and never builds their own internal error-detection. Take the coach away and the pattern falls apart, which means it was never actually learned.
+  `Not immediately, and not during the set.
 
-So: intermittent and faded. Feed back on roughly every third to fifth rep early on, and deliberately reduce the frequency as the client improves — that's a faded feedback schedule. Summary feedback also works well: let them complete the set, then give one or two points about it. And leave a short delay after the rep rather than talking over it, so the client has a moment to feel what happened and form their own judgement first. Ask before you tell — "how did that one feel?" — because a client who can detect their own error is a client who no longer needs you.
+It's tempting to correct form the instant you see a problem, but research favours letting a few faulty repetitions happen when a client is learning a new movement. That lets them feel how they naturally want to move before you overwrite it with your voice. The exception is safety: if the load is challenging and the form is bad enough that injury is likely, stop the set immediately.
 
-When in the workout: early, while they're fresh. Attention and movement quality are highest at the start of a session and the start of a set, so that's when new information can actually be absorbed and acted on. Once fatigue sets in, the client can't execute what you're telling them, so the cue just becomes noise attached to a rep they performed badly.
+The strategy the course recommends:
+• Start the client with a light load, or no load at all.
+• Have them perform a few reps — around 3 to 5.
+• Let those reps happen without interruption, so they experience the movement.
+• At the end of the set, summarise the feedback they need, using an external cue.
 
-Concretely: coach the new pattern early in the session, before the fatiguing work; give feedback in the first half of a set rather than the last; and don't try to fix technique on the final grinding reps — stop the set instead.
+That last point is the timing principle: knowledge of results — verbal feedback given at the end of the task — improves motor learning more than feedback delivered during it. So after watching a set of overhead presses you'd say "push the dumbbells closer to the ceiling," once, at the end, rather than narrating each rep.
 
-Keep the volume of information low too. One cue at a time. A client given three corrections executes none of them.`,
+Two reasons this works. Constant feedback makes the client dependent on your voice and stops them developing their own error detection — take the coach away and the pattern collapses, which means it was never learned. And a summary at the end lets them attend to the movement while doing it rather than to you.
+
+Keep the volume of information low. One cue at a time; a client given three corrections executes none.`,
   [
-    k('Not after every rep — intermittent rather than constant', 'not every|intermittent|occasional|every third|every 3|every few|periodic|not constant'),
-    k('Constant feedback creates dependency and harms retention', 'depend|reliant|rely|crutch|retention|learning|won\'t learn|hurts'),
-    k('Reduce / fade the frequency as the client improves', 'fade|reduce|less|decrease|wean|taper|as they improve'),
-    k('Give it early in the session/set, while the client is fresh', 'early|beginning|start|fresh|first|before fatigue'),
-    k('Avoid feedback on fatigued reps', 'fatigue|tired|end of the set|last rep|worn out'),
-    kb('One cue at a time', 'one cue|single|one thing|not too many|limit'),
-  ],
-  { verify: 'Feedback frequency and timing recommendations are course-specific — confirm the exact guidance in the main text.' });
+    k('Let a few faulty reps happen first — don\'t correct immediately', 'let|few|faulty|allow|not immediately|don\'t correct|before|feel'),
+    k('Use a light load or no load for those first reps', 'light|no load|body weight|unloaded|minimal'),
+    k('About 3–5 repetitions', '3|three|5|five'),
+    k('Give feedback at the END of the set, summarised', 'end of the set|after the set|end|summar|knowledge of results|afterwards'),
+    k('This is knowledge of results — it improves motor learning', 'knowledge of results|motor learning|research|better|enhance'),
+    k('Use an external cue when you deliver it', 'external cue|external'),
+    kb('Stop the set immediately if form is unsafe', 'stop|terminate|unsafe|injury|end the set'),
+    kb('One cue at a time', 'one cue|single|one thing|not too many'),
+  ]);
 
 q(7, 'u7-5',
   'Give an example of how you would know whether the exercise you selected is appropriate for your client.',
@@ -573,28 +598,28 @@ The test-retest is the honest arbiter. If the movement looks good and the re-tes
 
 q(7, 'u7-6',
   'Explain how you should approach loading and movement speed during the initial stages of a corrective exercise program. Which parameter should you progress first and why?',
-  `In the initial stages, keep both low: light load and slow, controlled speed.
+  `As a general rule: start with a load that's lighter than you think they need, and a movement speed slower than the task actually requires.
 
-Light load, because load drives compensation. Add weight to a pattern a client can't yet organise and the nervous system will recruit whatever it can to complete the task — which is the definition of the compensation you're trying to eliminate. Load also biases the client toward the outcome (moving the weight) rather than the pattern.
+Why light. Load drives compensation. Add weight to a pattern the client can't yet organise and the nervous system recruits whatever it can to complete the task — which is the compensation you're trying to remove. Starting light also keeps injury risk down and lets the client feel competent with the parameters you've set.
 
-Slow speed, because slow movement is closed-loop movement. The client has time to receive sensory feedback, compare it against the intention, and correct mid-rep — and time for you to cue. Fast movement is open-loop: pre-programmed, uncorrectable once launched, and it simply expresses whatever program already exists. Early on, that's the faulty one.
+Why slow. Slow movement is closed-loop movement: the client has time to receive sensory feedback, compare it against the intention and correct mid-rep, and you have time to observe. Fast movement is open-loop — pre-programmed and uncorrectable once launched — so early on it simply expresses whatever faulty program already exists.
 
-Which to progress first: movement speed, before load.
+Which to progress first: LOAD.
 
-The reasoning. Real life and sport happen at speed — a client who can only control a pattern slowly hasn't finished learning it, they've learned a slow version of it. Progressing speed while the load is still light is also the safer experiment: if the pattern breaks down at speed, you find out under a weight that can't hurt them, and you simply slow back down. Progressing load first does the opposite — it adds the highest-consequence variable to a pattern that hasn't yet been proven at anything other than a crawl, and heavy plus fast is where people get hurt.
+The first goal in corrective exercise is to increase the training load without increasing the movement speed. The loading progression should be steady and methodical, and the movement speed stays slow until the client reaches the loading goal you've set for that phase.
 
-There's a motor-learning argument too. The migration from closed-loop to open-loop control is exactly what speed progression trains. Load doesn't drive that transition — speed does.
+Only once the client has demonstrated sufficient motor control at a slow, controlled tempo with that load do you begin increasing movement speed. Speed is then raised progressively until the hip and foot activation becomes automatic during the squat, deadlift or lunge — which is the migration from closed-loop to open-loop control, and the reason motor learning takes weeks to months rather than sessions.
 
-So the sequence is: light and slow → light and faster → heavier and slow → heavier and faster, re-checking quality at every step and dropping back the moment the critical events stop being met.`,
+So the sequence is: light and slow → heavier and still slow → heavier and faster. Quality is the gate at every step: if the critical events stop being met, you've gone too far and you drop back.`,
   [
-    k('Start with light load', 'light|low load|minimal|body weight|no weight|reduce load'),
-    k('Start with slow, controlled movement speed', 'slow|controlled|deliberate|tempo|steady'),
-    k('Slow speed allows sensory feedback and correction (closed-loop)', 'feedback|closed loop|correct|feel|aware|time to|sense'),
-    k('Progress speed first', 'speed', 'first|before|prior|initially|start with'),
-    k('Because real life and sport happen at speed, and speed exposes faults safely', 'real life|sport|function|daily|safe|light|exposes|find out|before adding weight'),
-    kb('Heavy load too early drives compensation', 'compensat|too heavy|load.*compensat|break down|cheat'),
-  ],
-  { verify: 'Whether the text says progress speed before load is course-specific — confirm the order Waterbury recommends.' });
+    k('Start with a lighter load than you think they need', 'light|lighter|less|low load|body weight|minimal'),
+    k('Start with a slower movement speed than necessary', 'slow|slower|controlled|tempo'),
+    k('Progress the LOAD first', 'load', 'first|before|initially|start with|increase.*load'),
+    k('Keep the speed slow until the loading goal is reached', 'speed', 'slow|remain|stay|until|maintain'),
+    k('Only then increase movement speed', 'then|after|once|next|following', 'speed'),
+    k('Increasing speed builds toward automatic, open-loop control', 'automatic|open loop|open-loop|unconscious|without thinking'),
+    kb('Light and slow reduces injury risk and builds the client\'s sense of competence', 'injury|risk|safe|competence|confident|feel'),
+  ]);
 
 q(7, 'u7-7',
   'What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal in a client with knee pain.',
@@ -602,7 +627,7 @@ q(7, 'u7-7',
 
 An outcome measure is a standardised, reliable and valid tool for quantifying a client's status and tracking change over time: LEFS, UEFI, a pain rating, measured ROM.
 
-The PIM scale is a pain intensity rating — typically 0 to 10 — taken during a specific movement rather than in general. Its benefits: fast, no equipment, client-specific, and it turns something purely subjective into a number you can track. Anchoring it to a specific movement is what makes it sensitive enough to detect change week to week.
+The PIM scale is the pain intensity measurement scale — 11 points, 0 to 10 — rated during a specific movement or posture. Its benefits: fast, no equipment, client-specific, and it turns something purely subjective into a number you can track. Anchoring it to a movement is what makes it sensitive enough to detect change. It is itself an example of an outcome measure, and every performance goal should be built on an evidence-based one.
 
 Worked example, client with anterior knee pain on stairs:
 • Test — single-leg step-down from a 20 cm step, watching for knee valgus, pelvic drop and trunk shift, with a PIM rating taken during the movement.
@@ -617,8 +642,7 @@ The test finds the problem, the outcome measures quantify it, the performance go
     k('Benefit: makes subjective pain trackable and is tied to a movement', 'subjective|track|objective|compare|monitor|specific movement|sensitive'),
     k('Test example: single-leg step-down or squat', 'step down|step-down|single leg|squat|test'),
     k('Performance goal example: controlled reps, no valgus, reduced pain rating', 'valgus|no compensation|control|reps|pain.*2|reduce|lefs|9 point'),
-  ],
-  { verify: 'PIM is a course-specific term — confirm the exact name, scale and intended use in the main text.' });
+  ]);
 
 q(7, 'u7-8',
   'Which is generally better for motor learning, two sets of 15 reps or five sets of 6 reps? Why?',
@@ -698,29 +722,31 @@ The practical approach: find the single biggest limitation, address it with the 
 
 q(8, 'u8-2',
   'What are the three questions that a movement analysis seeks to answer? Explain what each question means to you given your target population.',
-  `1. What is the client doing? The purely observational question. What do I actually see — which critical events are not being met, and what compensation is occurring? This has to stay descriptive; the moment you start explaining while you're still watching, you stop seeing.
+  `1. What do you expect to see?
+Before the client moves, you need a clear picture of what correct looks like for this exercise — the critical events, in order, for each phase. Without that standard you have nothing to compare against, and you'll notice only the faults dramatic enough to be obvious.
 
-2. Why is the client doing it? The hypothesis. Is this a mobility restriction, a stability/motor control problem, or a strength deficit? Three candidates, and the answer determines everything downstream.
+2. What do you actually see?
+Pure observation. What the client really does, described rather than explained. Keep this stage descriptive — the moment you start interpreting while still watching, you stop seeing.
 
-3. What am I going to do about it? The intervention. Which corrective, cue or regression addresses the cause I've hypothesised — and, crucially, does the re-test confirm I was right?
+3. What could be causing the difference?
+The hypothesis. The gap between expected and actual is the movement problem, and the candidate causes are mobility, stability/motor control, or strength. This is where you form a theory you can then test.
 
-What each means in practice depends on who you work with:
+What each means given who you work with:
 
-For general-population and desk-based clients, "what" is usually loss of neutral spine, knee valgus and shoulder compensations. "Why" is most often motor control plus mobility restrictions from prolonged sitting, rather than genuine weakness. "What do I do" is usually restore alignment and stability first, before anything gets stretched.
+General-population and desk-based clients — what you expect is a clean squat or press; what you see is usually loss of neutral spine, knee valgus and shoulder compensation; the difference is most often motor control plus sitting-driven mobility restrictions rather than genuine weakness.
 
-For older clients, "what" tends to show up as balance and control deficits and reduced range. "Why" leans toward genuine strength loss and joint changes alongside motor control. "What do I do" means regressing further, progressing more slowly, and prioritising what protects independence.
+Older clients — expectations have to be set against their actual functional demands, not a textbook ideal. What you see tends to be balance and control deficits with reduced range, and the difference more often includes real strength loss and joint changes.
 
-For athletes, "what" is often subtle and only appears at speed, under load or under fatigue — you may need to test in those conditions to see it at all. "Why" is frequently a control problem at one link in a chain rather than anything gross. "What do I do" has to integrate with their training calendar and stay specific to the demands of their sport.
+Athletes — what you expect is defined by the demands of their sport, and the difference is often subtle, appearing only at speed, under load or under fatigue. You may have to test in those conditions to see anything at all.
 
-The third question is the one people skip. A hypothesis you don't test is just an opinion — the re-test is what turns the analysis into knowledge.`,
+Note that "what am I going to do about it" is not one of the three. The analysis identifies the problem and its likely cause; the intervention follows, and the re-test is what confirms your hypothesis was right.`,
   [
-    k('What is the client doing? — observation of the compensation', 'what.*doing|what.*see|observ|identify|compensation|what happen'),
-    k('Why is the client doing it? — the cause: mobility, stability/motor control or strength', 'why', 'cause|reason|mobility|stability|motor control|strength|hypothesis'),
-    k('What am I going to do about it? — the intervention', 'what.*do about|intervention|correct|fix|address|plan|action'),
-    k('The answer is confirmed by re-testing', 'retest|re test|reassess|confirm|verify|check|test retest'),
-    kb('Observation must stay descriptive before you interpret', 'describe|descriptive|just what you see|don\'t interpret|objective|list'),
-  ],
-  { verify: TX });
+    k('What do you expect to see?', 'expect|should see|supposed to|correct|ideal|standard|critical event'),
+    k('What do you actually see?', 'actually see|really|observe|what you see|what happens|reality'),
+    k('What could be causing the difference?', 'caus|difference|why|reason|hypothesis|gap|explain'),
+    k('The candidate causes are mobility, stability/motor control or strength', 'mobility|motor control|stability|strength'),
+    kb('Observation must stay descriptive before you interpret', 'describe|descriptive|don\'t interpret|objective|just what'),
+  ]);
 
 q(8, 'u8-3',
   'What is the first step of a movement analysis? List three different exercises that might not fit perfectly into this first step.',

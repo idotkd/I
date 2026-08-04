@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say It — CPT study</title>
+<meta name="description" content="Voice-driven study app for personal trainer certification.">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎙️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" data-nav="home" type="button">
+    <span class="brand-mark" aria-hidden="true">🎙️</span>
+    <span class="brand-name">Say&nbsp;It</span>
+  </button>
+  <div class="topbar-actions">
+    <button class="icon-btn" data-nav="stats" type="button" title="Progress" aria-label="Progress">📈</button>
+    <button class="icon-btn" data-nav="settings" type="button" title="Settings" aria-label="Settings">⚙️</button>
+  </div>
+</header>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<template id="tpl-home">
+  <section class="stack">
+    <div id="support-warning" hidden></div>
+
+    <div class="deck-header">
+      <h1 class="page-title">Your decks</h1>
+      <div class="row">
+        <button class="btn btn-ghost" data-action="import" type="button">Import</button>
+        <button class="btn btn-primary" data-action="new-deck" type="button">+ Add content</button>
+      </div>
+    </div>
+
+    <div id="deck-list" class="deck-list"></div>
+
+    <div id="empty-state" class="empty" hidden>
+      <h2>Nothing in here yet.</h2>
+      <p>Paste a chunk of your workbook — a chapter, a section, your own notes — and it becomes cards you can drill out loud.</p>
+      <div class="row">
+        <button class="btn btn-primary" data-action="new-deck" type="button">Paste your first chapter</button>
+        <button class="btn btn-ghost" data-action="load-starter" type="button">Load a sample deck</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-deck">
+  <section class="stack">
+    <button class="back-link" data-nav="home" type="button">‹ All decks</button>
+    <div class="deck-header">
+      <h1 class="page-title" id="deck-title"></h1>
+      <div class="row">
+        <button class="btn btn-ghost" data-action="add-content" type="button">+ Add content</button>
+        <button class="btn btn-ghost" data-action="deck-menu" type="button" aria-label="Deck options">⋯</button>
+      </div>
+    </div>
+    <p class="muted" id="deck-summary"></p>
+
+    <h2 class="section-label">Study out loud</h2>
+    <div class="mode-grid" id="mode-grid"></div>
+
+    <h2 class="section-label">Cards <span class="count" id="card-count"></span></h2>
+    <div class="card-list" id="card-list"></div>
+  </section>
+</template>
+
+<template id="tpl-paste">
+  <section class="stack">
+    <button class="back-link" data-action="cancel" type="button">‹ Back</button>
+    <h1 class="page-title">Add content</h1>
+    <p class="muted">Paste anything — a chapter, a bulleted list, your own notes, term/definition lines, or Q&amp;A pairs. You review every card before it saves.</p>
+
+    <label class="field">
+      <span class="field-label">Deck</span>
+      <input type="text" id="paste-deck-name" placeholder="e.g. Chapter 7 — Flexibility training" autocomplete="off">
+    </label>
+
+    <label class="field">
+      <span class="field-label">Your material</span>
+      <textarea id="paste-input" rows="14" spellcheck="false" placeholder="Planes of Motion
+- Sagittal: flexion and extension
+- Frontal: abduction and adduction
+- Transverse: rotation
+
+Concentric: the shortening phase of a muscle action
+Eccentric: the lengthening phase, where the muscle decelerates the load
+
+Q: What is reciprocal inhibition?
+A: A contracting agonist signals its antagonist to relax."></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn btn-primary" data-action="parse" type="button">Make cards →</button>
+      <button class="btn btn-ghost" data-action="cancel" type="button">Cancel</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-review">
+  <section class="stack">
+    <button class="back-link" data-action="back" type="button">‹ Edit the text</button>
+    <h1 class="page-title">Check these over</h1>
+    <p class="muted" id="review-summary"></p>
+    <div class="card-list" id="review-list"></div>
+    <div class="sticky-actions">
+      <button class="btn btn-primary" data-action="save" type="button">Save cards</button>
+      <button class="btn btn-ghost" data-action="back" type="button">Back</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-study">
+  <section class="study">
+    <div class="study-top">
+      <button class="icon-btn" data-action="quit" type="button" aria-label="End session">✕</button>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="study-counter" id="study-counter"></span>
+    </div>
+
+    <div class="study-body">
+      <p class="study-mode-label" id="study-mode-label"></p>
+      <h1 class="study-prompt" id="study-prompt"></h1>
+
+      <div class="mic-area">
+        <button class="mic" id="mic" type="button" aria-label="Hold to answer">
+          <span class="mic-glyph" aria-hidden="true">🎤</span>
+          <span class="mic-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <p class="mic-hint" id="mic-hint"></p>
+        <button class="link-btn" id="type-toggle" type="button">Type instead</button>
+      </div>
+
+      <p class="transcript" id="transcript" aria-live="polite"></p>
+
+      <div class="fallback" id="fallback" hidden>
+        <label class="field">
+          <span class="field-label">Type your answer instead</span>
+          <textarea id="typed-answer" rows="3" placeholder="Type it, then press Enter"></textarea>
+        </label>
+        <button class="btn btn-primary" data-action="submit-typed" type="button">Submit</button>
+      </div>
+
+      <div class="result" id="result" hidden></div>
+    </div>
+
+    <div class="study-bottom" id="study-bottom"></div>
+  </section>
+</template>
+
+<template id="tpl-summary">
+  <section class="stack">
+    <h1 class="page-title">Session done</h1>
+    <div class="score-hero" id="score-hero"></div>
+    <div id="summary-body"></div>
+    <div class="row">
+      <button class="btn btn-primary" data-action="again" type="button">Go again</button>
+      <button class="btn btn-ghost" data-nav="home" type="button">Done</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-settings">
+  <section class="stack">
+    <button class="back-link" data-nav="home" type="button">‹ Back</button>
+    <h1 class="page-title">Settings</h1>
+
+    <h2 class="section-label">Voice</h2>
+    <label class="field">
+      <span class="field-label">Reading voice</span>
+      <select id="set-voice"></select>
+    </label>
+    <label class="field">
+      <span class="field-label">Speed <output id="set-rate-out"></output></span>
+      <input type="range" id="set-rate" min="0.6" max="1.6" step="0.05">
+    </label>
+    <button class="btn btn-ghost" data-action="test-voice" type="button">Hear a sample</button>
+
+    <h2 class="section-label">Listening</h2>
+    <label class="field">
+      <span class="field-label">Pause before it decides you're finished <output id="set-silence-out"></output></span>
+      <input type="range" id="set-silence" min="1000" max="8000" step="250">
+      <span class="field-help">Longer if you think mid-sentence. Shorter for fast drilling.</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="set-transcript">
+      <span>Show what it heard while I speak</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="set-autospeak">
+      <span>Read prompts and feedback aloud</span>
+    </label>
+
+    <h2 class="section-label">Sessions</h2>
+    <label class="field">
+      <span class="field-label">Cards per session <output id="set-length-out"></output></span>
+      <input type="range" id="set-length" min="5" max="60" step="5">
+    </label>
+
+    <h2 class="section-label">Your data</h2>
+    <p class="muted">Everything is stored on this device only — nothing is uploaded and there's no account. Clearing your browser data wipes it, so export a backup now and then.</p>
+    <div class="row">
+      <button class="btn btn-ghost" data-action="export" type="button">Export backup</button>
+      <button class="btn btn-ghost" data-action="import" type="button">Import backup</button>
+      <button class="btn btn-danger" data-action="wipe" type="button">Delete everything</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-stats">
+  <section class="stack">
+    <button class="back-link" data-nav="home" type="button">‹ Back</button>
+    <h1 class="page-title">Progress</h1>
+    <div class="stat-row" id="stat-row"></div>
+    <h2 class="section-label">Weakest cards</h2>
+    <div class="card-list" id="weak-list"></div>
+    <h2 class="section-label">Recent sessions</h2>
+    <div class="session-list" id="session-list"></div>
+  </section>
+</template>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

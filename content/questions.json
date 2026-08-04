@@ -1,0 +1,1087 @@
+{
+  "units": [
+    {
+      "unit": 0,
+      "id": "intro",
+      "title": "What Is Corrective Exercise?",
+      "questions": [
+        {
+          "id": "intro-q1",
+          "prompt": "What is a risk factor?"
+        },
+        {
+          "id": "intro-q2",
+          "prompt": "List three reasons people are often unprepared for high-intensity exercise."
+        },
+        {
+          "id": "intro-q3",
+          "prompt": "What are the three potential benefits of corrective exercise?"
+        },
+        {
+          "id": "intro-q4",
+          "prompt": "Explain the primary difference between a health-care professional and personal trainer in regard to hands-on interventions."
+        },
+        {
+          "id": "intro-q5",
+          "prompt": "What is a motor program, and how long does it typically take to make a permanent change to it?"
+        },
+        {
+          "id": "intro-q6",
+          "prompt": "What is the primary goal of corrective exercise?"
+        }
+      ]
+    },
+    {
+      "unit": 1,
+      "id": "unit-1",
+      "title": "SKELETAL SYSTEM",
+      "questions": [
+        {
+          "id": "unit-1-q1",
+          "prompt": "Explain the skeletal system’s primary functions"
+        },
+        {
+          "id": "unit-1-q2",
+          "prompt": "Name the five regions that make up the vertebral (spinal) column and the number of vertebrae in each region."
+        },
+        {
+          "id": "unit-1-q3",
+          "prompt": "Movement between two adjacent vertebrae is made possible by what?"
+        },
+        {
+          "id": "unit-1-q4",
+          "prompt": "What are the functions of bone?"
+        },
+        {
+          "id": "unit-1-q5",
+          "prompt": "What are the two types of bones that give each bone its structure, and what would the disadvantage be if human bone were made entirely out of only one of those?"
+        },
+        {
+          "id": "unit-1-q6",
+          "prompt": "What are the two purposes of bony protrusions?"
+        },
+        {
+          "id": "unit-1-q7",
+          "prompt": "Can bones relay a pain signal? If so, from which structure?",
+          "parts": [
+            "Can bones relay a pain signal?",
+            "If so, from which structure?"
+          ]
+        },
+        {
+          "id": "unit-1-q8",
+          "prompt": "What are the three types of cartilage? And which one is most widespread in the body?",
+          "parts": [
+            "What are the three types of cartilage?",
+            "And which one is most widespread in the body?"
+          ]
+        },
+        {
+          "id": "unit-1-q9",
+          "prompt": "What percentage of a ligament is composed of water? List the four functions that ligaments are responsible for providing.",
+          "parts": [
+            "What percentage of a ligament is composed of water?",
+            "List the four functions that ligaments are responsible for providing."
+          ]
+        },
+        {
+          "id": "unit-1-q10",
+          "prompt": "Explain the difference between creep and laxity in ligaments."
+        },
+        {
+          "id": "unit-1-q11",
+          "prompt": "Explain three similarities between a joint capsule and ligament."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "id": "unit-2",
+      "title": "MUSCLE AND FASCIA",
+      "questions": [
+        {
+          "id": "unit-2-q1",
+          "prompt": "Define the three primary types of muscle."
+        },
+        {
+          "id": "unit-2-q2",
+          "prompt": "How is a muscle’s origin or insertion defined?"
+        },
+        {
+          "id": "unit-2-q3",
+          "prompt": "What is the function of a tendon? What primary tissue forms a tendon?",
+          "parts": [
+            "What is the function of a tendon?",
+            "What primary tissue forms a tendon?"
+          ]
+        },
+        {
+          "id": "unit-2-q4",
+          "prompt": "What is the outer covering of a muscle called? To what other structure does it connect?",
+          "parts": [
+            "What is the outer covering of a muscle called?",
+            "To what other structure does it connect?"
+          ]
+        },
+        {
+          "id": "unit-2-q5",
+          "prompt": "What are the functional units of a muscle that allow it to shorten?"
+        },
+        {
+          "id": "unit-2-q6",
+          "prompt": "Name and define the three actions a muscle can perform. What type of action occurs when the muscle’s pulling force is greater than the resistance force is?"
+        },
+        {
+          "id": "unit-2-q7",
+          "prompt": "What three roles does muscle play? Explain how a force-couple relates to one of those roles and its importance for mobility at the shoulder.",
+          "parts": [
+            "What three roles does muscle play?",
+            "Explain how a force-couple relates to one of those roles and its importance for mobility at the shoulder."
+          ]
+        },
+        {
+          "id": "unit-2-q8",
+          "prompt": "What are the two primary functions of fascia? What other types of connective tissue are similar to fascia?",
+          "parts": [
+            "What are the two primary functions of fascia?",
+            "What other types of connective tissue are similar to fascia?"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "id": "unit-3",
+      "title": "THE NERVOUS SYSTEM",
+      "questions": [
+        {
+          "id": "unit-3-q1",
+          "prompt": "What are the nervous system’s six primary functions?"
+        },
+        {
+          "id": "unit-3-q2",
+          "prompt": "What are the two primary systems that compose the entire nervous system? Where is each system contained within the body?",
+          "parts": [
+            "What are the two primary systems that compose the entire nervous system?",
+            "Where is each system contained within the body?"
+          ]
+        },
+        {
+          "id": "unit-3-q3",
+          "prompt": "What is the primary role of a neuron? What are the three primary types of neurons? What three components form a typical neuron?",
+          "parts": [
+            "What is the primary role of a neuron?",
+            "What are the three primary types of neurons?",
+            "What three components form a typical neuron?"
+          ]
+        },
+        {
+          "id": "unit-3-q4",
+          "prompt": "What is a synapse? What is the name of the synapse between a motor neuron and its muscle and the neurotransmitter that’s released?",
+          "parts": [
+            "What is a synapse?",
+            "What is the name of the synapse between a motor neuron and its muscle and the neurotransmitter that’s released?"
+          ]
+        },
+        {
+          "id": "unit-3-q5",
+          "prompt": "What are the roles of glia? What is the primary difference between a neuron and glial cell?",
+          "parts": [
+            "What are the roles of glia?",
+            "What is the primary difference between a neuron and glial cell?"
+          ]
+        },
+        {
+          "id": "unit-3-q6",
+          "prompt": "What are the two subdivisions of the peripheral nervous system? Explain the function of each.",
+          "parts": [
+            "What are the two subdivisions of the peripheral nervous system?",
+            "Explain the function of each."
+          ]
+        },
+        {
+          "id": "unit-3-q7",
+          "prompt": "What are the seven components that compose the central nervous system (CNS)? What are the primary functions of each component?",
+          "parts": [
+            "What are the seven components that compose the central nervous system (CNS)?",
+            "What are the primary functions of each component?"
+          ]
+        },
+        {
+          "id": "unit-3-q8",
+          "prompt": "Explain the spinal cord’s structure and function."
+        },
+        {
+          "id": "unit-3-q9",
+          "prompt": "How many pairs of spinal nerves are in the human body? Outline the five regions of spinal nerves along with the number of nerve pairs in each region.",
+          "parts": [
+            "How many pairs of spinal nerves are in the human body?",
+            "Outline the five regions of spinal nerves along with the number of nerve pairs in each region."
+          ]
+        },
+        {
+          "id": "unit-3-q10",
+          "prompt": "Explain Henneman’s size principle."
+        },
+        {
+          "id": "unit-3-q11",
+          "prompt": "What is a motor neuron pool? How many spinal segments are involved for the biceps’ motor neuron pool?",
+          "parts": [
+            "What is a motor neuron pool?",
+            "How many spinal segments are involved for the biceps’ motor neuron pool?"
+          ]
+        },
+        {
+          "id": "unit-3-q12",
+          "prompt": "What are the primary functions of the motor cortex (pyramidal) and brainstem (extrapyramidal) tracts?"
+        },
+        {
+          "id": "unit-3-q13",
+          "prompt": "How many ascending (sensory) tracts are in the human body? What types of sensations do these tracts carry and in what direction?",
+          "parts": [
+            "How many ascending (sensory) tracts are in the human body?",
+            "What types of sensations do these tracts carry and in what direction?"
+          ]
+        },
+        {
+          "id": "unit-3-q14",
+          "prompt": "What is the primary function of interneurons?"
+        },
+        {
+          "id": "unit-3-q15",
+          "prompt": "How to Reference Locations of the Body"
+        },
+        {
+          "id": "unit-3-q16",
+          "prompt": "How to Use This Information"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "id": "unit-4",
+      "title": "JOINT ACTIONS",
+      "questions": [
+        {
+          "id": "unit-4-q1",
+          "prompt": "What is the purpose of referencing the body from the anatomical position? Name and define the 12 anatomical terms of location.",
+          "parts": [
+            "What is the purpose of referencing the body from the anatomical position?",
+            "Name and define the 12 anatomical terms of location."
+          ]
+        },
+        {
+          "id": "unit-4-q2",
+          "prompt": "Describe the three primary planes of movement. Which types of body movements are associated with each plane?"
+        },
+        {
+          "id": "unit-4-q3",
+          "prompt": "Explain the relationship between the direction of rotation and direction of resistance. How does the direction of resistance differ when using free weights versus a cable that is pulling horizontally?"
+        },
+        {
+          "id": "unit-4-q4",
+          "prompt": "Outline the movements the cervical spine is capable of performing. In which plane does each movement occur (e.g., flexion occurs in the sagittal plane)?"
+        },
+        {
+          "id": "unit-4-q5",
+          "prompt": "What components form the shoulder girdle? What is the advantage and disadvantage of the structure of the glenohumeral joint?",
+          "parts": [
+            "What components form the shoulder girdle?",
+            "What is the advantage and disadvantage of the structure of the glenohumeral joint?"
+          ]
+        },
+        {
+          "id": "unit-4-q6",
+          "prompt": "Outline the 12 movements the shoulder complex is capable of performing. In which plane does each movement occur?"
+        },
+        {
+          "id": "unit-4-q7",
+          "prompt": "Outline the movements the thoracic/lumbar spine is capable of performing. In which plane does each movement occur?"
+        },
+        {
+          "id": "unit-4-q8",
+          "prompt": "What is similar about the structure and function of the glenohumeral joint and hip joint?"
+        },
+        {
+          "id": "unit-4-q9",
+          "prompt": "Outline the movements the hip joint is capable of performing. In which plane does each movement occur?"
+        },
+        {
+          "id": "unit-4-q10",
+          "prompt": "Where are the areas of articulation at the knee joint? Outline the movements the knee joint is capable of performing.",
+          "parts": [
+            "Where are the areas of articulation at the knee joint?",
+            "Outline the movements the knee joint is capable of performing."
+          ]
+        },
+        {
+          "id": "unit-4-q11",
+          "prompt": "How many joints form the elbow region? What are the muscles and joint actions at the elbow?",
+          "parts": [
+            "How many joints form the elbow region?",
+            "What are the muscles and joint actions at the elbow?"
+          ]
+        },
+        {
+          "id": "unit-4-q12",
+          "prompt": "Outline the primary movements the wrist is capable of performing. In which plane does each movement occur?"
+        },
+        {
+          "id": "unit-4-q13",
+          "prompt": "Which bones form the ankle joint? Outline the movements the ankle/foot is capable of performing. Which joint actions cause the foot to pronate?",
+          "parts": [
+            "Which bones form the ankle joint?",
+            "Outline the movements the ankle/foot is capable of performing. Which joint actions cause the foot to pronate?"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "id": "unit-5",
+      "title": "MOVEMENT",
+      "questions": [
+        {
+          "id": "unit-5-q1",
+          "prompt": "How does the human body maintain balance? What happens when a weight is held in front of a person?",
+          "parts": [
+            "How does the human body maintain balance?",
+            "What happens when a weight is held in front of a person?"
+          ]
+        },
+        {
+          "id": "unit-5-q2",
+          "prompt": "Name the three systems that maintain a person’s sense of balance. Explain the input, integration, and output for each system."
+        },
+        {
+          "id": "unit-5-q3",
+          "prompt": "What is a motor program? Why is it important to practice a movement correctly?",
+          "parts": [
+            "What is a motor program?",
+            "Why is it important to practice a movement correctly?"
+          ]
+        },
+        {
+          "id": "unit-5-q4",
+          "prompt": "What are the three goals of motor learning? Explain the two types of motor control necessary for motor learning.",
+          "parts": [
+            "What are the three goals of motor learning?",
+            "Explain the two types of motor control necessary for motor learning."
+          ]
+        },
+        {
+          "id": "unit-5-q5",
+          "prompt": "Explain how sensory feedback is managed."
+        },
+        {
+          "id": "unit-5-q6",
+          "prompt": "Explain the four steps of closed-loop motor control. Draw a diagram of closed-loop motor control and label each step appropriately."
+        },
+        {
+          "id": "unit-5-q7",
+          "prompt": "What two mechanisms are believed to increase synaptic strength?"
+        },
+        {
+          "id": "unit-5-q8",
+          "prompt": "Describe open-loop motor control. Why does it produce movements more quickly than closed-loop motor control does?"
+        },
+        {
+          "id": "unit-5-q9",
+          "prompt": "What are the two reasons knee valgus can be detrimental to a person? Name three exercises in the gym, and three movements in daily life, during which a client might experience knee valgus.",
+          "parts": [
+            "What are the two reasons knee valgus can be detrimental to a person?",
+            "Name three exercises in the gym, and three movements in daily life, during which a client might experience knee valgus."
+          ]
+        },
+        {
+          "id": "unit-5-q10",
+          "prompt": "Explain the importance of long-term potentiation for motor learning."
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "id": "unit-6",
+      "title": "PREPARING FOR THE CLIENT",
+      "questions": [
+        {
+          "id": "unit-6-q1",
+          "prompt": "What are the two possible scenarios for a client meeting with you? Define and give an example of each scenario.\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_",
+          "parts": [
+            "What are the two possible scenarios for a client meeting with you?",
+            "Define and give an example of each scenario.\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_"
+          ]
+        },
+        {
+          "id": "unit-6-q2",
+          "prompt": "Explain the difference between medical pain and movement pain. Give an example of each."
+        },
+        {
+          "id": "unit-6-q3",
+          "prompt": "What are the two benefits of referring a potential or current client to a medical professional?"
+        },
+        {
+          "id": "unit-6-q4",
+          "prompt": "What is an outcome goal? Why is it important to know what your client’s outcome goal is as early as possible?",
+          "parts": [
+            "What is an outcome goal?",
+            "Why is it important to know what your client’s outcome goal is as early as possible?"
+          ]
+        },
+        {
+          "id": "unit-6-q5",
+          "prompt": "Define a performance goal. Explain how it differs from an outcome goal."
+        },
+        {
+          "id": "unit-6-q6",
+          "prompt": "What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal for a client with knee pain.",
+          "parts": [
+            "What is an outcome measure?",
+            "What is the benefit of using the PIM scale with clients?",
+            "Give an example of using a test, outcome measure, and performance goal for a client with knee pain."
+          ]
+        },
+        {
+          "id": "unit-6-q7",
+          "prompt": "What’s the difference between acute pain and chronic pain? What factors make chronic pain especially difficult when working with a client?",
+          "parts": [
+            "What’s the difference between acute pain and chronic pain?",
+            "What factors make chronic pain especially difficult when working with a client?"
+          ]
+        },
+        {
+          "id": "unit-6-q8",
+          "prompt": "Explain how the two evidence-based performance measures, the LEFS and UEFI, are scored. What general types of movements do these measures assess? How do you know that a positive change has been made?",
+          "parts": [
+            "Explain how the two evidence-based performance measures, the LEFS and UEFI, are scored. What general types of movements do these measures assess?",
+            "How do you know that a positive change has been made?"
+          ]
+        },
+        {
+          "id": "unit-6-q9",
+          "prompt": "Why is it important that a performance measure has been shown to be reliable and valid?"
+        },
+        {
+          "id": "unit-6-q10",
+          "prompt": "How to Cue a Client"
+        },
+        {
+          "id": "unit-6-q11",
+          "prompt": "How Often Should You Provide Feedback?"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "id": "unit-7",
+      "title": "CREATE A JUST RIGHT CHALLENGE",
+      "questions": [
+        {
+          "id": "unit-7-q1",
+          "prompt": "What three factors are necessary for a client to have a meaningful experience during a corrective exercise session? What three factors are necessary to create a Just Right Challenge?",
+          "parts": [
+            "What three factors are necessary for a client to have a meaningful experience during a corrective exercise session?",
+            "What three factors are necessary to create a Just Right Challenge?"
+          ]
+        },
+        {
+          "id": "unit-7-q2",
+          "prompt": "Explain the difference between an internal cue and an external cue. Which one has research shown to be more effective and for what type of movement? Explain how you would provide an external cue for a client who has problems achieving full hip extension at the top of a deadlift.",
+          "parts": [
+            "Explain the difference between an internal cue and an external cue. Which one has research shown to be more effective and for what type of movement?",
+            "Explain how you would provide an external cue for a client who has problems achieving full hip extension at the top of a deadlift."
+          ]
+        },
+        {
+          "id": "unit-7-q3",
+          "prompt": "How often should you provide feedback? At what point during a workout?",
+          "parts": [
+            "How often should you provide feedback?",
+            "At what point during a workout?"
+          ]
+        },
+        {
+          "id": "unit-7-q4",
+          "prompt": "Give an example of how you would know whether the exercise you selected is appropriate for your client."
+        },
+        {
+          "id": "unit-7-q5",
+          "prompt": "Explain how you should approach loading and movement speed during the initial stages of a corrective exercise program. Which parameter should you progress first and why?"
+        },
+        {
+          "id": "unit-7-q6",
+          "prompt": "What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal in a client with knee pain.",
+          "parts": [
+            "What is an outcome measure?",
+            "What is the benefit of using the PIM scale with clients?",
+            "Give an example of using a test, outcome measure, and performance goal in a client with knee pain."
+          ]
+        },
+        {
+          "id": "unit-7-q7",
+          "prompt": "Which is generally better for motor learning, two sets of 15 reps or five sets of 6 reps? Why?"
+        },
+        {
+          "id": "unit-7-q8",
+          "prompt": "How does stress affect motor learning? Which two neurotransmitters are increased during stress?",
+          "parts": [
+            "How does stress affect motor learning?",
+            "Which two neurotransmitters are increased during stress?"
+          ]
+        },
+        {
+          "id": "unit-7-q9",
+          "prompt": "Why Fewer Corrective Exercises Is Better"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "id": "unit-8",
+      "title": "PERFORM A SINGLE-JOINT MOVEMENT ANALYSIS",
+      "questions": [
+        {
+          "id": "unit-8-q1",
+          "prompt": "When a client’s primary training goal is to get in better shape, explain why it’s important for that client to do the fewest corrective exercises possible."
+        },
+        {
+          "id": "unit-8-q2",
+          "prompt": "What are the three questions that a movement analysis seeks to answer? Explain what each question means to you given your target population.",
+          "parts": [
+            "What are the three questions that a movement analysis seeks to answer?",
+            "Explain what each question means to you given your target population."
+          ]
+        },
+        {
+          "id": "unit-8-q3",
+          "prompt": "What is the first step of a movement analysis? List three different exercises that might not fit perfectly into this first step.",
+          "parts": [
+            "What is the first step of a movement analysis?",
+            "List three different exercises that might not fit perfectly into this first step."
+          ]
+        },
+        {
+          "id": "unit-8-q4",
+          "prompt": "Choose a single-joint exercise, other than a standing barbell curl, and list the critical events for it. Which critical event applies to every exercise? With regard to the critical events, what two factors must be achieved to determine that an exercise is being performed correctly?",
+          "parts": [
+            "Choose a single-joint exercise, other than a standing barbell curl, and list the critical events for it. Which critical event applies to every exercise?",
+            "With regard to the critical events, what two factors must be achieved to determine that an exercise is being performed correctly?"
+          ]
+        },
+        {
+          "id": "unit-8-q5",
+          "prompt": "From which movement planes should you view the client during a movement analysis? What will you do if you can’t see the exercise directly from the transverse plane? How many reps should your client perform during a movement analysis?",
+          "parts": [
+            "From which movement planes should you view the client during a movement analysis?",
+            "What will you do if you can’t see the exercise directly from the transverse plane?",
+            "How many reps should your client perform during a movement analysis?"
+          ]
+        },
+        {
+          "id": "unit-8-q6",
+          "prompt": "What are two reasons it’s beneficial to perform high-quality documentation?"
+        },
+        {
+          "id": "unit-8-q7",
+          "prompt": "What are three reasons your client can’t perform an exercise correctly? List a specific example of each reason using an exercise not covered in the textbook.",
+          "parts": [
+            "What are three reasons your client can’t perform an exercise correctly?",
+            "List a specific example of each reason using an exercise not covered in the textbook."
+          ]
+        },
+        {
+          "id": "unit-8-q8",
+          "prompt": "Explain how you will determine whether a client’s movement problem is caused by poor motor control vs. poor strength vs. poor mobility."
+        },
+        {
+          "id": "unit-8-q9",
+          "prompt": "What Makes Being a Corrective Exercise Specialist Unique?"
+        },
+        {
+          "id": "unit-8-q10",
+          "prompt": "What Is “Functional?”"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "id": "unit-9",
+      "title": "PERFORM AN UPPER BODY MULTI-JOINT MOVEMENT ANALYSIS",
+      "questions": [
+        {
+          "id": "unit-9-q1",
+          "prompt": "What are the three qualities of a functional exercise? What types of training equipment allow an exercise to be functional?",
+          "parts": [
+            "What are the three qualities of a functional exercise?",
+            "What types of training equipment allow an exercise to be functional?"
+          ]
+        },
+        {
+          "id": "unit-9-q2",
+          "prompt": "What’s the difference between an objective and critical event? What are the four objectives of arm elevation?",
+          "parts": [
+            "What’s the difference between an objective and critical event?",
+            "What are the four objectives of arm elevation?"
+          ]
+        },
+        {
+          "id": "unit-9-q3",
+          "prompt": "Explain why the scapulothoracic region isn’t a truly physiological joint. What challenge does that create during arm elevation?"
+        },
+        {
+          "id": "unit-9-q4",
+          "prompt": "What three benefits does normal scapulohumeral rhythm provide during arm elevation?"
+        },
+        {
+          "id": "unit-9-q5",
+          "prompt": "How are stability and mobility of the glenohumeral joint achieved?"
+        },
+        {
+          "id": "unit-9-q6",
+          "prompt": "How are stability and mobility of the scapulothoracic region achieved?"
+        },
+        {
+          "id": "unit-9-q7",
+          "prompt": "What benefits does trunk stability provide during arm elevation? What three physiological actions can be impaired with a person who demonstrates poor posture?",
+          "parts": [
+            "What benefits does trunk stability provide during arm elevation?",
+            "What three physiological actions can be impaired with a person who demonstrates poor posture?"
+          ]
+        },
+        {
+          "id": "unit-9-q8",
+          "prompt": "Describe three reasons lifting the arms overhead is one of the most challenging and complex upper body movements."
+        },
+        {
+          "id": "unit-9-q9",
+          "prompt": "What is the difference between a static and dynamic stabilizer muscle?"
+        },
+        {
+          "id": "unit-9-q10",
+          "prompt": "Explain how the critical events of an overhead press would change if the elbow started and ended at the same level as the shoulder during the movement."
+        },
+        {
+          "id": "unit-9-q11",
+          "prompt": "What is the maximum amount of trunk shift allowed in the sagittal and frontal planes during an overhead press. What risks could be associated with a greater trunk shift?"
+        },
+        {
+          "id": "unit-9-q12",
+          "prompt": "What is the open scissors syndrome? Why is it detrimental to performance?",
+          "parts": [
+            "What is the open scissors syndrome?",
+            "Why is it detrimental to performance?"
+          ]
+        },
+        {
+          "id": "unit-9-q13",
+          "prompt": "What are two reasons a person will laterally shift the trunk during an overhead press?"
+        },
+        {
+          "id": "unit-9-q14",
+          "prompt": "With regard to the joints, what is meant by the term “degrees of freedom?” How many degrees of freedom do the glenohumeral joint and elbow have?",
+          "parts": [
+            "With regard to the joints, what is meant by the term “degrees of freedom?",
+            "” How many degrees of freedom do the glenohumeral joint and elbow have?"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "id": "unit-10",
+      "title": "PERFORM A LOWER BODY MULTI-JOINT MOVEMENT ANALYSIS",
+      "questions": [
+        {
+          "id": "unit-10-q1",
+          "prompt": "What is acetabular depth? What are the advantages and disadvantages of having shallow hip sockets?",
+          "parts": [
+            "What is acetabular depth?",
+            "What are the advantages and disadvantages of having shallow hip sockets?"
+          ]
+        },
+        {
+          "id": "unit-10-q2",
+          "prompt": "Explain how you will determine the amount of knee flexion that is necessary for your client’s life or sport."
+        },
+        {
+          "id": "unit-10-q3",
+          "prompt": "Explain the structure of an intervertebral disc. What causes it to herniate? What cues will you use to minimize the risk of disc herniation?",
+          "parts": [
+            "Explain the structure of an intervertebral disc. What causes it to herniate?",
+            "What cues will you use to minimize the risk of disc herniation?"
+          ]
+        },
+        {
+          "id": "unit-10-q4",
+          "prompt": "Why is the quadruped rock back test used? Does it determine the narrowest or widest stance width that your client can use?",
+          "parts": [
+            "Why is the quadruped rock back test used?",
+            "Does it determine the narrowest or widest stance width that your client can use?"
+          ]
+        },
+        {
+          "id": "unit-10-q5",
+          "prompt": "What are some possible musculoskeletal problems a client might have if he or she is unable to achieve full knee extension during a squat or deadlift?"
+        },
+        {
+          "id": "unit-10-q6",
+          "prompt": "Explain the difference between a hip strategy and a knee strategy used when a squat is performed. What are some common problems associated with a knee strategy?"
+        },
+        {
+          "id": "unit-10-q7",
+          "prompt": "What are the three compensations you’ll commonly observe from the sagittal plane view when your client performs a squat?"
+        },
+        {
+          "id": "unit-10-q8",
+          "prompt": "Explain the problems at the hips and knees that can be caused by overly pronated feet."
+        },
+        {
+          "id": "unit-10-q9",
+          "prompt": "What is the normal range of dorsiflexion a person should be able to achieve? What compensations would you see during a squat if the client lacked dorsiflexion?",
+          "parts": [
+            "What is the normal range of dorsiflexion a person should be able to achieve?",
+            "What compensations would you see during a squat if the client lacked dorsiflexion?"
+          ]
+        },
+        {
+          "id": "unit-10-q10",
+          "prompt": "How will you determine whether a client’s movement problem is due to poor strength or poor motor control?"
+        },
+        {
+          "id": "unit-10-q11",
+          "prompt": "Which three areas typically lack motor control during a squat?"
+        },
+        {
+          "id": "unit-10-q12",
+          "prompt": "What cues will you use for a client who has right knee valgus?"
+        },
+        {
+          "id": "unit-10-q13",
+          "prompt": "How will you cue a client with poor lumbopelvic control?"
+        },
+        {
+          "id": "unit-10-q14",
+          "prompt": "What are some external cues you could use to improve a client’s hip extension during a squat or deadlift?"
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "id": "unit-11",
+      "title": "RESTORE STRUCTURAL ALIGNMENT AND STABILITY",
+      "questions": [
+        {
+          "id": "unit-11-q1",
+          "prompt": "Why is it important to try to restore alignment and stability before regressing to stretches or foam roller drills? \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_"
+        },
+        {
+          "id": "unit-11-q2",
+          "prompt": "How will you determine whether the correctives are causing an improvement for your clients?"
+        },
+        {
+          "id": "unit-11-q3",
+          "prompt": "Explain the mechanisms of diaphragmatic breathing. What benefits can it provide the client?"
+        },
+        {
+          "id": "unit-11-q4",
+          "prompt": "Explain the relationship between the position of the ribcage and the position of the shoulder complex."
+        },
+        {
+          "id": "unit-11-q5",
+          "prompt": "What position will your client be in when you first assess diaphragmatic breathing? Which type of posture should your client be able to perform diaphragmatic breathing in before retesting an exercise?",
+          "parts": [
+            "What position will your client be in when you first assess diaphragmatic breathing?",
+            "Which type of posture should your client be able to perform diaphragmatic breathing in before retesting an exercise?"
+          ]
+        },
+        {
+          "id": "unit-11-q6",
+          "prompt": "What are the benefits of being able to bear down correctly? How will you coach a client who is unable to perform it correctly through the right side of the trunk?",
+          "parts": [
+            "What are the benefits of being able to bear down correctly?",
+            "How will you coach a client who is unable to perform it correctly through the right side of the trunk?"
+          ]
+        },
+        {
+          "id": "unit-11-q7",
+          "prompt": "Explain the benefits of a properly aligned pelvis. Why is resisted hip extension/flexion performed for each hip in each direction?"
+        },
+        {
+          "id": "unit-11-q8",
+          "prompt": "What are the common movement errors you’ll see during the trunk stability roll? How will you cue the client to correct each error?",
+          "parts": [
+            "What are the common movement errors you’ll see during the trunk stability roll?",
+            "How will you cue the client to correct each error?"
+          ]
+        },
+        {
+          "id": "unit-11-q9",
+          "prompt": "Which muscles are activated during the postural stability hold? What are the common compensations you’ll see during the exercise?",
+          "parts": [
+            "Which muscles are activated during the postural stability hold?",
+            "What are the common compensations you’ll see during the exercise?"
+          ]
+        },
+        {
+          "id": "unit-11-q10",
+          "prompt": "Explain a scenario when steps 3–5 will only be required for a client."
+        },
+        {
+          "id": "unit-11-q11",
+          "prompt": "Are You Obsessively Assessing?"
+        },
+        {
+          "id": "unit-11-q12",
+          "prompt": "What To Do First?"
+        },
+        {
+          "id": "unit-11-q13",
+          "prompt": "How To Use This Information"
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "id": "unit-12",
+      "title": "RESTORE MOBILITY THROUGH STABILITY",
+      "questions": [
+        {
+          "id": "unit-12-q1",
+          "prompt": "Explain what Prof. Janda’s quote “every exercise is a test” means to you. How does it relate to corrective exercise in general?"
+        },
+        {
+          "id": "unit-12-q2",
+          "prompt": "What is protective tension? How can it be beneficial or detrimental?",
+          "parts": [
+            "What is protective tension?",
+            "How can it be beneficial or detrimental?"
+          ]
+        },
+        {
+          "id": "unit-12-q3",
+          "prompt": "Explain the relationship between mobility and stability as it relates to the hip."
+        },
+        {
+          "id": "unit-12-q4",
+          "prompt": "Why is it common for the tensor fascia latae (TFL) to be overactive and have sore trigger points?"
+        },
+        {
+          "id": "unit-12-q5",
+          "prompt": "What are the most common underactive muscles throughout the body? Explain why you think problems in these muscles are so widespread.",
+          "parts": [
+            "What are the most common underactive muscles throughout the body?",
+            "Explain why you think problems in these muscles are so widespread."
+          ]
+        },
+        {
+          "id": "unit-12-q6",
+          "prompt": "How does proximal stability create distal mobility? Give a specific example you have encountered in your career.",
+          "parts": [
+            "How does proximal stability create distal mobility?",
+            "Give a specific example you have encountered in your career."
+          ]
+        },
+        {
+          "id": "unit-12-q7",
+          "prompt": "What adjustment(s) should you make if your client is unable to perform the hard style plank as described?"
+        },
+        {
+          "id": "unit-12-q8",
+          "prompt": "What is the purpose of using a mini-band and cueing the client to “pull the elbow toward the hips” during the modified side plank?"
+        },
+        {
+          "id": "unit-12-q9",
+          "prompt": "What is the benefit of using a resistance band during a reverse goblet lunge? What compensation would you see that would be improved by squeezing a ball between the elbows?",
+          "parts": [
+            "What is the benefit of using a resistance band during a reverse goblet lunge?",
+            "What compensation would you see that would be improved by squeezing a ball between the elbows?"
+          ]
+        },
+        {
+          "id": "unit-12-q10",
+          "prompt": "How can a mini-band that’s placed above the knees help a client who suffers from pain in one or both knees?"
+        },
+        {
+          "id": "unit-12-q11",
+          "prompt": "Explain how you will know that your client is performing the lateral step or monster walk correctly."
+        },
+        {
+          "id": "unit-12-q12",
+          "prompt": "What area of the upper body should your client feel working during the wall elbow walk with band? What is the most common compensation you’ll see at the ribcage?",
+          "parts": [
+            "What area of the upper body should your client feel working during the wall elbow walk with band?",
+            "What is the most common compensation you’ll see at the ribcage?"
+          ]
+        },
+        {
+          "id": "unit-12-q13",
+          "prompt": "What common scapular dysfunction is improved with the plank roll? How will you know whether your client is performing it correctly?",
+          "parts": [
+            "What common scapular dysfunction is improved with the plank roll?",
+            "How will you know whether your client is performing it correctly?"
+          ]
+        },
+        {
+          "id": "unit-12-q14",
+          "prompt": "What is the purpose of the downward dog exercise? What modification will you make if the client has an injured wrist?",
+          "parts": [
+            "What is the purpose of the downward dog exercise?",
+            "What modification will you make if the client has an injured wrist?"
+          ]
+        },
+        {
+          "id": "unit-12-q15",
+          "prompt": "What is the purpose of performing the Y raise with the client’s trunk resting on a Swiss ball? What instructions or cues will you use if the client shrugs his or her shoulders?",
+          "parts": [
+            "What is the purpose of performing the Y raise with the client’s trunk resting on a Swiss ball?",
+            "What instructions or cues will you use if the client shrugs his or her shoulders?"
+          ]
+        },
+        {
+          "id": "unit-12-q16",
+          "prompt": "What is the most common compensation you’ll see in the sphinx with reach exercise? Why is it important to avoid that compensation, and how will you cue the client to correct it?",
+          "parts": [
+            "What is the most common compensation you’ll see in the sphinx with reach exercise?",
+            "Why is it important to avoid that compensation, and how will you cue the client to correct it?"
+          ]
+        },
+        {
+          "id": "unit-12-q17",
+          "prompt": "What position of arm elevation should be avoided during the scapular activation drill? Why should the exercise be performed at different levels of arm elevation?",
+          "parts": [
+            "What position of arm elevation should be avoided during the scapular activation drill?",
+            "Why should the exercise be performed at different levels of arm elevation?"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 13,
+      "id": "unit-13",
+      "title": "SOFT TISSUE ASSESSMENTS AND CORRECTIVES",
+      "questions": [
+        {
+          "id": "unit-13-q1",
+          "prompt": "Considering the postural assessment from the sagittal plane view, what are the common compensations you’ll see when a person has a slumped posture? What would you likely see with a person who has been in the military for many years?",
+          "parts": [
+            "Considering the postural assessment from the sagittal plane view, what are the common compensations you’ll see when a person has a slumped posture?",
+            "What would you likely see with a person who has been in the military for many years?"
+          ]
+        },
+        {
+          "id": "unit-13-q2",
+          "prompt": "What are some common compensations you’ll see at the feet and shoulders during the frontal plane postural assessment?"
+        },
+        {
+          "id": "unit-13-q3",
+          "prompt": "Explain the components of ideal posture for a client sitting at a desk."
+        },
+        {
+          "id": "unit-13-q4",
+          "prompt": "Explain which muscles are stiff, and which muscles are weak/inhibited, when a person has the upper crossed syndrome. What will you do if you can’t cue clients into the correct posture?"
+        },
+        {
+          "id": "unit-13-q5",
+          "prompt": "What is the relationship between weak/inhibited deep neck flexors and stiff suboccipital muscles? What limitations occur at the cervical spine when the suboccipitals are stiff?",
+          "parts": [
+            "What is the relationship between weak/inhibited deep neck flexors and stiff suboccipital muscles?",
+            "What limitations occur at the cervical spine when the suboccipitals are stiff?"
+          ]
+        },
+        {
+          "id": "unit-13-q6",
+          "prompt": "Why is the overhead assessment used to determine whether the shoulder and t-spine correctives are helping your client?"
+        },
+        {
+          "id": "unit-13-q7",
+          "prompt": "For the cervical rotation with towel corrective, why is one end of the towel pulled up while the other end is pulled down?"
+        },
+        {
+          "id": "unit-13-q8",
+          "prompt": "How will you determine whether your client has stiffness in the pectoralis major? For the chest opener exercise, what will you do if the client is unable to achieve the recommended position while lying on the floor?",
+          "parts": [
+            "How will you determine whether your client has stiffness in the pectoralis major?",
+            "For the chest opener exercise, what will you do if the client is unable to achieve the recommended position while lying on the floor?"
+          ]
+        },
+        {
+          "id": "unit-13-q9",
+          "prompt": "What is the benefit of performing the quadruped t-spine rotation compared with a t-spine rotation drill while seated?"
+        },
+        {
+          "id": "unit-13-q10",
+          "prompt": "For the ball wall push with hip hinge, how will you know whether your client’s arm is elevated too high?"
+        },
+        {
+          "id": "unit-13-q11",
+          "prompt": "How do you know whether a client has excessive anterior pelvic tilt? What muscle compensations occur when the client has it? Which phase of the cat-camel corrective should your client emphasize?",
+          "parts": [
+            "How do you know whether a client has excessive anterior pelvic tilt?",
+            "What muscle compensations occur when the client has it?",
+            "Which phase of the cat-camel corrective should your client emphasize?"
+          ]
+        },
+        {
+          "id": "unit-13-q12",
+          "prompt": "Explain the compensations that can be identified via the modified Thomas Test."
+        },
+        {
+          "id": "unit-13-q13",
+          "prompt": "Which two muscle groups are typically the ones you’ll want the client to emphasize during the quadriceps foam roll? How will you instruct the client to perform the drill?",
+          "parts": [
+            "Which two muscle groups are typically the ones you’ll want the client to emphasize during the quadriceps foam roll?",
+            "How will you instruct the client to perform the drill?"
+          ]
+        },
+        {
+          "id": "unit-13-q14",
+          "prompt": "Why is a lacrosse ball not used to mobilize the iliacus and psoas muscles? Why is the hip thrust recommended after mobilizing the hip flexors?",
+          "parts": [
+            "Why is a lacrosse ball not used to mobilize the iliacus and psoas muscles?",
+            "Why is the hip thrust recommended after mobilizing the hip flexors?"
+          ]
+        },
+        {
+          "id": "unit-13-q15",
+          "prompt": "Explain the difference between a muscle that is “locked long” or “locked short.” Which compensation is occurring at the hamstrings when a person has posterior pelvic tilt? Should a muscle that’s locked long be stretched?",
+          "parts": [
+            "Explain the difference between a muscle that is “locked long” or “locked short.” Which compensation is occurring at the hamstrings when a person has posterior pelvic tilt?",
+            "Should a muscle that’s locked long be stretched?"
+          ]
+        },
+        {
+          "id": "unit-13-q16",
+          "prompt": "Why is the wall ankle mobilization a corrective your clients will often need? What is the most common compensation that occurs during the drill?",
+          "parts": [
+            "Why is the wall ankle mobilization a corrective your clients will often need?",
+            "What is the most common compensation that occurs during the drill?"
+          ]
+        },
+        {
+          "id": "unit-13-q17",
+          "prompt": "Explain why it’s important to avoid being overly aggressive when stretching into big toe extension during the early phases?"
+        },
+        {
+          "id": "unit-13-q18",
+          "prompt": "Explain the relationship between poor mobility of the peroneals and excessive foot pronation."
+        },
+        {
+          "id": "unit-13-q19",
+          "prompt": "What should your client do if he or she is unable to lift the big toe or four smaller toes independently? How should the corrective be performed?",
+          "parts": [
+            "What should your client do if he or she is unable to lift the big toe or four smaller toes independently?",
+            "How should the corrective be performed?"
+          ]
+        },
+        {
+          "id": "unit-13-q20",
+          "prompt": "What are the four stages of an overuse injury? Explain how you’ll determine which phase your client is currently in.",
+          "parts": [
+            "What are the four stages of an overuse injury?",
+            "Explain how you’ll determine which phase your client is currently in."
+          ]
+        }
+      ]
+    }
+  ]
+}

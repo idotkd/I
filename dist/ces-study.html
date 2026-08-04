@@ -1,0 +1,2838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>CES Study — Corrective Exercise Specialist</title>
+<style>
+/* app.css — one column, big type, thumb-reachable controls.
+   Designed to be usable while walking, so nothing important is small. */
+
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #14181f;
+  --ink-soft: #5b6472;
+  --line: #e3e5e9;
+  --accent: #2f6f5e;
+  --accent-soft: #e6f1ed;
+  --warn: #b4531a;
+  --warn-soft: #fdf0e6;
+  --bad: #a83232;
+  --bad-soft: #fbeaea;
+  --radius: 16px;
+  --pad: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1319;
+    --surface: #171d26;
+    --ink: #e9edf3;
+    --ink-soft: #97a1b0;
+    --line: #262e3a;
+    --accent: #6fcfae;
+    --accent-soft: #16302a;
+    --warn: #e2a06a;
+    --warn-soft: #2e2318;
+    --bad: #e98080;
+    --bad-soft: #301a1c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+/* ── top bar ───────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px var(--pad);
+  padding-top: calc(12px + env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; }
+.icon-btn {
+  border: 0; background: none; color: var(--ink-soft);
+  font-size: 20px; padding: 6px 10px; border-radius: 10px; cursor: pointer;
+}
+.icon-btn:hover { background: var(--line); }
+.icon-btn.hidden { visibility: hidden; }
+
+/* ── screens ───────────────────────────────────────────── */
+.screen { display: none; max-width: 720px; margin: 0 auto; padding: var(--pad); }
+.screen.active { display: block; }
+
+.hero { margin-bottom: 32px; }
+.eyebrow {
+  margin: 0 0 6px; font-size: 12px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.hero h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; }
+.sub { margin: 0 0 18px; color: var(--ink-soft); max-width: 46ch; }
+
+.statrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  flex: 1 1 90px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 14px;
+}
+.stat b { display: block; font-size: 24px; letter-spacing: -.02em; }
+.stat span { font-size: 12px; color: var(--ink-soft); }
+
+/* ── mode picker ───────────────────────────────────────── */
+.modes { margin-bottom: 32px; }
+.modes h3, .units h3 { font-size: 14px; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--ink-soft); margin: 0 0 12px; }
+
+.mode-grid { display: grid; gap: 10px; }
+.mode-card {
+  display: grid; grid-template-columns: 40px 1fr; row-gap: 2px; column-gap: 12px;
+  text-align: left; padding: 16px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); color: inherit; font: inherit;
+}
+.mode-card:hover { border-color: var(--accent); }
+.mode-icon { grid-row: 1 / 3; font-size: 26px; align-self: center; }
+.mode-card strong { font-size: 17px; }
+.mode-card small { color: var(--ink-soft); font-size: 13px; }
+
+/* ── unit list ─────────────────────────────────────────── */
+.units-head { display: flex; align-items: center; justify-content: space-between; }
+.chk { font-size: 13px; color: var(--ink-soft); display: flex; gap: 6px;
+  align-items: center; cursor: pointer; }
+
+.unit {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+}
+.unit input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.unit-body { flex: 1; min-width: 0; }
+.unit-title { font-weight: 600; font-size: 15px; }
+.unit-sub { font-size: 12px; color: var(--ink-soft); }
+.badge {
+  flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+}
+.badge.zero { background: var(--line); color: var(--ink-soft); }
+.badge.ungraded { background: var(--warn-soft); color: var(--warn); }
+
+/* ── session ───────────────────────────────────────────── */
+.session-head { margin-bottom: 22px; }
+.progress { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.session-meta {
+  display: flex; justify-content: space-between; margin-top: 8px;
+  font-size: 12px; color: var(--ink-soft);
+}
+
+.prompt-label {
+  margin: 0 0 8px; font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.prompt { font-size: 23px; line-height: 1.4; margin: 0 0 20px; letter-spacing: -.01em; }
+
+.parts-hint {
+  border-left: 3px solid var(--line); padding-left: 12px; margin-bottom: 20px;
+  font-size: 14px; color: var(--ink-soft);
+}
+.parts-hint ol { margin: 0; padding-left: 18px; }
+
+/* mic */
+.mic-zone { position: relative; display: flex; justify-content: center; margin: 26px 0 14px; }
+.mic {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; width: 150px; height: 150px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; transition: transform .15s, background .2s, border-color .2s;
+}
+.mic:active { transform: scale(.97); }
+.mic .mic-glyph { font-size: 34px; }
+.mic .mic-label { font-size: 12px; color: var(--ink-soft); max-width: 110px; text-align: center; }
+.mic.listening { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mic.listening .mic-label { color: rgba(255,255,255,.9); }
+.mic.disabled { opacity: .45; cursor: not-allowed; }
+
+.pulse {
+  position: absolute; top: 50%; left: 50%; width: 150px; height: 150px;
+  margin: -75px 0 0 -75px; border-radius: 50%; background: var(--accent);
+  opacity: 0; pointer-events: none;
+}
+.pulse.on { animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: .28; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.transcript {
+  min-height: 2.6em; margin: 0 0 18px; padding: 12px 14px;
+  background: var(--surface); border: 1px dashed var(--line);
+  border-radius: 12px; color: var(--ink-soft); font-size: 15px;
+}
+.transcript.has-text { color: var(--ink); border-style: solid; }
+
+/* feedback */
+.feedback { border-radius: var(--radius); padding: 16px; margin-bottom: 18px;
+  border: 1px solid var(--line); background: var(--surface); }
+.feedback.got     { border-color: var(--accent); background: var(--accent-soft); }
+.feedback.partial { border-color: var(--warn);   background: var(--warn-soft); }
+.feedback.miss    { border-color: var(--bad);    background: var(--bad-soft); }
+.verdict { font-weight: 700; margin: 0 0 10px; font-size: 16px; }
+.concept-list { list-style: none; margin: 0 0 12px; padding: 0; font-size: 15px; }
+.concept-list li { padding: 3px 0 3px 26px; position: relative; }
+.concept-list li::before {
+  position: absolute; left: 0; top: 3px; font-weight: 700;
+}
+.concept-list li.hit::before  { content: "\2713"; color: var(--accent); }
+.concept-list li.miss::before { content: "\2715"; color: var(--bad); }
+.concept-list li.miss { color: var(--ink); }
+
+.model-answer {
+  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px;
+  font-size: 15px; line-height: 1.6;
+}
+.model-answer h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--ink-soft); }
+
+.selfscore { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.selfscore button {
+  flex: 1 1 30%; padding: 11px 8px; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: inherit;
+  font: inherit; font-size: 14px; font-weight: 600;
+}
+.selfscore button:hover { border-color: var(--accent); }
+
+.no-answer-note {
+  font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line);
+  padding-top: 12px; margin-top: 4px;
+}
+
+/* ── buttons / rows ────────────────────────────────────── */
+.session-actions { display: flex; gap: 10px; }
+.btn {
+  flex: 1; padding: 14px 12px; border-radius: 12px; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 600; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost:hover { border-color: var(--accent); }
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.row.col { flex-direction: column; align-items: stretch; gap: 10px; }
+.row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+.row input[type=range] { width: 100%; accent-color: var(--accent); }
+.row select {
+  padding: 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.row em { font-style: normal; color: var(--ink-soft); font-size: 13px; }
+
+.settings-note {
+  margin: 16px 0; padding: 12px 14px; border-radius: 12px;
+  background: var(--warn-soft); color: var(--warn); font-size: 14px;
+}
+.settings-note:empty { display: none; }
+
+.fineprint { font-size: 12px; color: var(--ink-soft); margin-top: 26px; }
+.hidden { display: none !important; }
+
+@media (min-width: 620px) {
+  .mode-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .mode-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .mode-icon { grid-row: auto; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="btn-home" aria-label="Home">&#8592;</button>
+  <h1 id="topbar-title">CES Study</h1>
+  <button class="icon-btn" id="btn-settings" aria-label="Settings">&#9881;</button>
+</header>
+
+<!-- ───────────────────────── home ───────────────────────── -->
+<main id="screen-home" class="screen active">
+  <section class="hero">
+    <p class="eyebrow">ISSA Corrective Exercise Specialist</p>
+    <h2>Study out loud.</h2>
+    <p class="sub">Your workbook, asked aloud. Answer by speaking — it listens,
+       checks what you covered, and brings back what you missed.</p>
+    <div id="overall-stats" class="statrow"></div>
+  </section>
+
+  <section class="modes">
+    <h3>Start a session</h3>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="recall">
+        <span class="mode-icon">&#127908;</span>
+        <strong>Answer aloud</strong>
+        <small>It asks, you speak, it scores what you covered</small>
+      </button>
+      <button class="mode-card" data-mode="teachback">
+        <span class="mode-icon">&#129504;</span>
+        <strong>Teach it back</strong>
+        <small>Explain the whole idea in your own words</small>
+      </button>
+      <button class="mode-card" data-mode="handsfree">
+        <span class="mode-icon">&#128090;</span>
+        <strong>Hands-free drill</strong>
+        <small>Eyes off. Walk, drive, fold laundry</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="units">
+    <div class="units-head">
+      <h3>Units</h3>
+      <label class="chk"><input type="checkbox" id="chk-all-units" checked> All</label>
+    </div>
+    <div id="unit-list"></div>
+  </section>
+</main>
+
+<!-- ─────────────────────── session ──────────────────────── -->
+<main id="screen-session" class="screen">
+  <div class="session-head">
+    <div class="progress"><div id="progress-fill"></div></div>
+    <div class="session-meta">
+      <span id="session-unit">—</span>
+      <span id="session-count">0 / 0</span>
+    </div>
+  </div>
+
+  <div class="card-area">
+    <p class="prompt-label" id="prompt-label">Question</p>
+    <p class="prompt" id="prompt-text">—</p>
+
+    <div id="parts-hint" class="parts-hint hidden"></div>
+
+    <div class="mic-zone">
+      <button id="mic-btn" class="mic" aria-label="Hold to answer">
+        <span class="mic-glyph">&#127908;</span>
+        <span class="mic-label" id="mic-label">Tap to answer</span>
+      </button>
+      <div class="pulse" id="pulse" aria-hidden="true"></div>
+    </div>
+
+    <p class="transcript" id="transcript"></p>
+
+    <div id="feedback" class="feedback hidden"></div>
+  </div>
+
+  <div class="session-actions">
+    <button class="btn ghost" id="btn-repeat">Repeat</button>
+    <button class="btn ghost" id="btn-reveal">Show answer</button>
+    <button class="btn primary" id="btn-next">Next</button>
+  </div>
+</main>
+
+<!-- ─────────────────────── settings ─────────────────────── -->
+<main id="screen-settings" class="screen">
+  <h2>Settings</h2>
+
+  <label class="row">
+    <span>Read questions aloud</span>
+    <input type="checkbox" id="set-tts" checked>
+  </label>
+
+  <label class="row">
+    <span>Start listening automatically</span>
+    <input type="checkbox" id="set-autolisten" checked>
+  </label>
+
+  <label class="row col">
+    <span>Speaking rate <em id="rate-val">1.0&times;</em></span>
+    <input type="range" id="set-rate" min="0.6" max="1.6" step="0.1" value="1">
+  </label>
+
+  <label class="row col">
+    <span>Voice</span>
+    <select id="set-voice"></select>
+  </label>
+
+  <div class="settings-note" id="compat-note"></div>
+
+  <h3>Progress</h3>
+  <div class="row col">
+    <button class="btn ghost" id="btn-export">Export progress</button>
+    <button class="btn ghost danger" id="btn-reset">Reset all progress</button>
+  </div>
+
+  <p class="fineprint">
+    Everything stays on this device — answers, scores, schedule. Nothing is
+    uploaded. Content is from the ISSA Corrective Exercise Specialist workbook
+    and is for your personal study.
+  </p>
+</main>
+
+<script>
+/* speech.js — thin wrappers over the browser's built-in speech engines.
+ *
+ * No API keys, no network, no cost: SpeechSynthesis for the asking,
+ * SpeechRecognition for the answering. Recognition is Chrome/Edge/Safari
+ * only, so every caller must tolerate `supported === false` and fall back
+ * to typing.
+ */
+(function (global) {
+  'use strict';
+
+  var SR = global.SpeechRecognition || global.webkitSpeechRecognition;
+  var synth = global.speechSynthesis;
+
+  var voices = [];
+  var preferredVoiceURI = null;
+  var primed = false;
+
+  function loadVoices() {
+    if (!synth) return;
+    voices = synth.getVoices() || [];
+  }
+  loadVoices();
+  if (synth && typeof synth.addEventListener === 'function') {
+    synth.addEventListener('voiceschanged', loadVoices);
+  }
+
+  function listVoices() {
+    if (!voices.length) loadVoices();
+    return voices.filter(function (v) { return /^en/i.test(v.lang); });
+  }
+
+  function pickVoice() {
+    var list = listVoices();
+    if (!list.length) return null;
+    if (preferredVoiceURI) {
+      var want = list.filter(function (v) { return v.voiceURI === preferredVoiceURI; })[0];
+      if (want) return want;
+    }
+    // Prefer a natural-sounding local voice when one exists.
+    var nice = list.filter(function (v) {
+      return /samantha|siri|natural|google us english|aria|jenny/i.test(v.name);
+    })[0];
+    return nice || list[0];
+  }
+
+  /* iOS refuses to speak unless the first utterance rides on a user gesture.
+   * Fire a silent one from the first tap so later prompts work. */
+  function prime() {
+    if (primed || !synth) return;
+    primed = true;
+    try {
+      var u = new SpeechSynthesisUtterance('');
+      u.volume = 0;
+      synth.speak(u);
+    } catch (e) { /* nothing to do */ }
+  }
+
+  var speakSeq = 0;
+
+  function speak(text, opts) {
+    opts = opts || {};
+    var mySeq = ++speakSeq;
+    return new Promise(function (resolve) {
+      if (!synth || opts.mute || !text) return resolve();
+      try { synth.cancel(); } catch (e) { /* ignore */ }
+
+      var u = new SpeechSynthesisUtterance(String(text));
+      var v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = opts.rate || 1;
+      u.pitch = opts.pitch || 1;
+
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        clearInterval(watchdog);
+        resolve();
+      }
+      u.onend = finish;
+      u.onerror = finish;
+
+      /* Chrome silently drops long utterances and never fires onend. Poll
+       * `speaking` and bail out if a newer utterance superseded this one. */
+      var watchdog = setInterval(function () {
+        if (mySeq !== speakSeq) return finish();
+        if (!synth.speaking) return finish();
+      }, 250);
+
+      synth.speak(u);
+    });
+  }
+
+  function stopSpeaking() {
+    speakSeq++;
+    if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } }
+  }
+
+  /* listen() returns a handle, not a promise — spoken answers arrive in
+   * pieces and the caller wants each one as it lands. */
+  function listen(handlers) {
+    handlers = handlers || {};
+    if (!SR) {
+      if (handlers.onError) handlers.onError('unsupported');
+      return { stop: function () {}, supported: false };
+    }
+
+    var rec = new SR();
+    rec.lang = handlers.lang || 'en-US';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    var running = true;   // caller still wants results
+    var finalText = '';
+
+    rec.onresult = function (ev) {
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var chunk = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalText += chunk + ' ';
+        else interim += chunk;
+      }
+      if (handlers.onUpdate) {
+        handlers.onUpdate((finalText + interim).replace(/\s+/g, ' ').trim(), !!finalText);
+      }
+    };
+
+    rec.onerror = function (ev) {
+      // Silence isn't a failure — the restart in onend covers it.
+      if (ev.error === 'no-speech' || ev.error === 'aborted') return;
+      running = false;
+      if (handlers.onError) handlers.onError(ev.error);
+    };
+
+    /* Recognition stops itself after a pause. Restart while the caller
+     * still wants to hear, so a thinking pause doesn't end the answer. */
+    rec.onend = function () {
+      if (running) {
+        try { rec.start(); return; } catch (e) { /* fall through */ }
+      }
+      if (handlers.onEnd) {
+        handlers.onEnd(finalText.replace(/\s+/g, ' ').trim());
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (e) {
+      running = false;
+      if (handlers.onError) handlers.onError('start-failed');
+    }
+
+    return {
+      supported: true,
+      stop: function () {
+        running = false;
+        try { rec.stop(); } catch (e) { /* ignore */ }
+      },
+      abort: function () {
+        running = false;
+        try { rec.abort(); } catch (e) { /* ignore */ }
+      }
+    };
+  }
+
+  global.PTSpeech = {
+    canListen: !!SR,
+    canSpeak: !!synth,
+    speak: speak,
+    stopSpeaking: stopSpeaking,
+    listen: listen,
+    prime: prime,
+    listVoices: listVoices,
+    setVoice: function (uri) { preferredVoiceURI = uri; },
+    getVoice: function () { return preferredVoiceURI; }
+  };
+})(window);
+
+</script>
+<script>
+/* grader.js — scores a *spoken* answer against a card's key concepts.
+ *
+ * Speech-to-text output is messy: no punctuation, numbers come through as
+ * words, and medical terms get mangled ("supraspinatus" -> "supra spinatus",
+ * "sooprah spinatus"). So we never string-compare. Each card lists the
+ * concepts that *must* be said; a concept matches if any of its synonyms
+ * turns up in the transcript, allowing for fuzz.
+ */
+(function (global) {
+  'use strict';
+
+  var ONES = {
+    zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
+    eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13,
+    fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18,
+    nineteen: 19
+  };
+  var TENS = {
+    twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60,
+    seventy: 70, eighty: 80, ninety: 90
+  };
+
+  /* "one hundred thirty five" -> 135, "ninety" -> 90, "one thirty five" -> 135.
+   * The last form is how people actually talk, so it matters. We accumulate a
+   * running value and flush it when a non-number token shows up. */
+  function expandNumbers(tokens) {
+    var out = [];
+    var cur = null;      // value being built
+    var sawHundred = false;
+
+    function flush() {
+      if (cur !== null) out.push(String(cur));
+      cur = null;
+      sawHundred = false;
+    }
+
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t === 'hundred') {
+        cur = (cur === null ? 1 : cur) * 100;
+        sawHundred = true;
+      } else if (t === 'thousand') {
+        cur = (cur === null ? 1 : cur) * 1000;
+        sawHundred = true;
+      } else if (TENS[t] !== undefined) {
+        // "one thirty five": 1 is really 100 here.
+        if (cur !== null && !sawHundred && cur < 10) cur = cur * 100;
+        cur = (cur === null ? 0 : cur) + TENS[t];
+        sawHundred = true;
+      } else if (ONES[t] !== undefined) {
+        var v = ONES[t];
+        if (cur === null) {
+          cur = v;
+        } else if (sawHundred && v < 10) {
+          cur += v;                 // 130 + 5
+        } else if (cur % 10 === 0 && v < 10) {
+          cur += v;                 // ninety + five
+        } else {
+          flush();
+          cur = v;
+        }
+      } else if (t === 'and' && cur !== null) {
+        continue;                   // "a hundred and thirty" — ignore filler
+      } else {
+        flush();
+        out.push(t);
+      }
+    }
+    flush();
+    return out;
+  }
+
+  function normalize(text) {
+    if (!text) return '';
+    var s = String(text).toLowerCase();
+    s = s.replace(/[‘’]/g, "'");
+    s = s.replace(/(\d)\s*(?:°|degrees?|deg\b)/g, '$1 degrees');
+    s = s.replace(/[^a-z0-9']+/g, ' ');   // keep apostrophes (Speed's, Ober's)
+    s = s.replace(/'s\b/g, '');           // then drop possessives entirely
+    s = s.replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    return expandNumbers(s.split(' ')).join(' ');
+  }
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = new Array(b.length + 1);
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (var k = 1; k <= b.length; k++) {
+        cur[k] = Math.min(
+          prev[k] + 1,
+          cur[k - 1] + 1,
+          prev[k - 1] + (a.charCodeAt(i - 1) === b.charCodeAt(k - 1) ? 0 : 1)
+        );
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // Longer words earn more slack — "supraspinatus" survives two bad letters,
+  // "hip" must be exact or it would swallow "hop", "his", "him".
+  function tolerance(word) {
+    if (word.length <= 4) return 0;
+    if (word.length <= 7) return 1;
+    if (word.length <= 12) return 2;
+    return 3;
+  }
+
+  function fuzzyEq(a, b) {
+    if (a === b) return true;
+    var d = Math.min(tolerance(a), tolerance(b));
+    if (d === 0) return false;
+    if (Math.abs(a.length - b.length) > d) return false;
+    return levenshtein(a, b) <= d;
+  }
+
+  /* Does `phrase` appear in `tokens`? Multi-word phrases slide a window over
+   * the transcript. We also compare with spaces squeezed out, which is what
+   * rescues "supra spinatus" vs "supraspinatus". */
+  function phraseIn(tokens, joined, phrase) {
+    var p = normalize(phrase);
+    if (!p) return false;
+    var pt = p.split(' ');
+
+    if (pt.length === 1) {
+      for (var i = 0; i < tokens.length; i++) {
+        if (fuzzyEq(tokens[i], pt[0])) return true;
+      }
+      // said as one word what we listed as one word, but STT split it
+      return joined.indexOf(pt[0]) !== -1 && pt[0].length > 6;
+    }
+
+    for (var s = 0; s + pt.length <= tokens.length; s++) {
+      var ok = true;
+      for (var k = 0; k < pt.length; k++) {
+        if (!fuzzyEq(tokens[s + k], pt[k])) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return joined.indexOf(pt.join('')) !== -1;
+  }
+
+  /* concepts: [{ label, any:[synonyms], optional?:bool, weight?:number }] */
+  function grade(transcript, concepts) {
+    concepts = concepts || [];
+    var norm = normalize(transcript);
+    var tokens = norm ? norm.split(' ') : [];
+    var joined = tokens.join('');
+
+    var hits = [], misses = [], gotWeight = 0, totalWeight = 0;
+
+    concepts.forEach(function (c, idx) {
+      var syns = c.any || [c.label];
+      var found = syns.some(function (s) { return phraseIn(tokens, joined, s); });
+      var w = c.weight || 1;
+      if (!c.optional) totalWeight += w;
+      if (found) {
+        hits.push(idx);
+        if (!c.optional) gotWeight += w;
+      } else if (!c.optional) {
+        misses.push(idx);
+      }
+    });
+
+    var score = totalWeight ? gotWeight / totalWeight : (tokens.length ? 1 : 0);
+    var verdict = score >= 0.85 ? 'got' : score >= 0.5 ? 'partial' : 'miss';
+    if (!tokens.length) verdict = 'silent';
+
+    return {
+      score: score,
+      verdict: verdict,
+      hits: hits,
+      misses: misses,
+      wordCount: tokens.length,
+      normalized: norm
+    };
+  }
+
+  global.PTGrader = {
+    grade: grade,
+    normalize: normalize,
+    _fuzzyEq: fuzzyEq,
+    _expandNumbers: expandNumbers
+  };
+})(window);
+
+</script>
+<script>
+/* srs.js — spaced repetition + progress, persisted to localStorage.
+ *
+ * SM-2, with the grade coming from how much of a spoken answer actually
+ * landed rather than a self-rated button. Everything lives on the device;
+ * there is no account and no server.
+ */
+(function (global) {
+  'use strict';
+
+  var KEY = 'pt-ces-progress-v1';
+  var DAY = 86400000;
+
+  function today() {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }
+
+  function load() {
+    try {
+      return JSON.parse(global.localStorage.getItem(KEY)) || { cards: {}, log: [] };
+    } catch (e) {
+      return { cards: {}, log: [] };
+    }
+  }
+
+  var state = load();
+
+  function save() {
+    try {
+      global.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) { /* private mode / quota — study still works, just unsaved */ }
+  }
+
+  function card(id) {
+    if (!state.cards[id]) {
+      state.cards[id] = { ef: 2.5, interval: 0, reps: 0, lapses: 0, due: 0, last: null };
+    }
+    return state.cards[id];
+  }
+
+  function isDue(id) {
+    var c = state.cards[id];
+    return !c || !c.reps || c.due <= today();
+  }
+
+  /* quality: 0-5 in SM-2 terms. We derive it from the grader's 0-1 score so
+   * "said 3 of 4 key points" schedules differently from "said one". */
+  function qualityFromScore(score, usedHint) {
+    var q = Math.round(score * 5);
+    if (usedHint && q > 3) q = 3;
+    return Math.max(0, Math.min(5, q));
+  }
+
+  function review(id, quality) {
+    var c = card(id);
+    c.last = Date.now();
+
+    if (quality < 3) {
+      c.reps = 0;
+      c.interval = 0;          // due again this session
+      c.lapses++;
+    } else {
+      c.reps++;
+      if (c.reps === 1) c.interval = 1;
+      else if (c.reps === 2) c.interval = 6;
+      else c.interval = Math.round(c.interval * c.ef);
+
+      c.ef = c.ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+      if (c.ef < 1.3) c.ef = 1.3;
+    }
+
+    c.due = today() + c.interval * DAY;
+    state.log.push({ id: id, q: quality, t: Date.now() });
+    if (state.log.length > 2000) state.log = state.log.slice(-2000);
+    save();
+    return c;
+  }
+
+  /* Weakest-first, then never-seen, then due. Keeps a session pointed at the
+   * material that isn't sticking instead of marching through in page order. */
+  function buildQueue(ids, opts) {
+    opts = opts || {};
+    var pool = ids.filter(function (id) {
+      return opts.all ? true : isDue(id);
+    });
+
+    pool.sort(function (a, b) {
+      var ca = state.cards[a], cb = state.cards[b];
+      var la = ca ? ca.lapses : 0, lb = cb ? cb.lapses : 0;
+      if (la !== lb) return lb - la;
+      var ra = ca ? ca.reps : -1, rb = cb ? cb.reps : -1;
+      if (ra !== rb) return ra - rb;
+      return (ca ? ca.due : 0) - (cb ? cb.due : 0);
+    });
+
+    if (opts.shuffle) {
+      // Shuffle within the front slice so order varies but priority holds.
+      var head = pool.slice(0, opts.limit || pool.length);
+      for (var i = head.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = head[i]; head[i] = head[j]; head[j] = t;
+      }
+      pool = head.concat(pool.slice(head.length));
+    }
+    return opts.limit ? pool.slice(0, opts.limit) : pool;
+  }
+
+  function stats(ids) {
+    var due = 0, seen = 0, strong = 0;
+    ids.forEach(function (id) {
+      var c = state.cards[id];
+      if (c && c.reps) {
+        seen++;
+        if (c.reps >= 3 && c.ef >= 2.3) strong++;
+      }
+      if (isDue(id)) due++;
+    });
+    return { total: ids.length, due: due, seen: seen, strong: strong };
+  }
+
+  function reset() {
+    state = { cards: {}, log: [] };
+    save();
+  }
+
+  global.PTSrs = {
+    isDue: isDue,
+    review: review,
+    qualityFromScore: qualityFromScore,
+    buildQueue: buildQueue,
+    stats: stats,
+    reset: reset,
+    card: function (id) { return state.cards[id] || null; },
+    raw: function () { return state; },
+    importState: function (obj) { state = obj; save(); }
+  };
+})(window);
+
+</script>
+<script>
+/* deck.js — generated by tools/parse-workbook.mjs. Do not edit by hand. */
+window.PT_DECK = {
+ "units": [
+  {
+   "unit": 0,
+   "id": "intro",
+   "title": "What Is Corrective Exercise?",
+   "questions": [
+    {
+     "id": "intro-q1",
+     "prompt": "What is a risk factor?"
+    },
+    {
+     "id": "intro-q2",
+     "prompt": "List three reasons people are often unprepared for high-intensity exercise."
+    },
+    {
+     "id": "intro-q3",
+     "prompt": "What are the three potential benefits of corrective exercise?"
+    },
+    {
+     "id": "intro-q4",
+     "prompt": "Explain the primary difference between a health-care professional and personal trainer in regard to hands-on interventions."
+    },
+    {
+     "id": "intro-q5",
+     "prompt": "What is a motor program, and how long does it typically take to make a permanent change to it?"
+    },
+    {
+     "id": "intro-q6",
+     "prompt": "What is the primary goal of corrective exercise?"
+    }
+   ]
+  },
+  {
+   "unit": 1,
+   "id": "unit-1",
+   "title": "SKELETAL SYSTEM",
+   "questions": [
+    {
+     "id": "unit-1-q1",
+     "prompt": "Explain the skeletal system’s primary functions"
+    },
+    {
+     "id": "unit-1-q2",
+     "prompt": "Name the five regions that make up the vertebral (spinal) column and the number of vertebrae in each region."
+    },
+    {
+     "id": "unit-1-q3",
+     "prompt": "Movement between two adjacent vertebrae is made possible by what?"
+    },
+    {
+     "id": "unit-1-q4",
+     "prompt": "What are the functions of bone?"
+    },
+    {
+     "id": "unit-1-q5",
+     "prompt": "What are the two types of bones that give each bone its structure, and what would the disadvantage be if human bone were made entirely out of only one of those?"
+    },
+    {
+     "id": "unit-1-q6",
+     "prompt": "What are the two purposes of bony protrusions?"
+    },
+    {
+     "id": "unit-1-q7",
+     "prompt": "Can bones relay a pain signal? If so, from which structure?",
+     "parts": [
+      "Can bones relay a pain signal?",
+      "If so, from which structure?"
+     ]
+    },
+    {
+     "id": "unit-1-q8",
+     "prompt": "What are the three types of cartilage? And which one is most widespread in the body?",
+     "parts": [
+      "What are the three types of cartilage?",
+      "And which one is most widespread in the body?"
+     ]
+    },
+    {
+     "id": "unit-1-q9",
+     "prompt": "What percentage of a ligament is composed of water? List the four functions that ligaments are responsible for providing.",
+     "parts": [
+      "What percentage of a ligament is composed of water?",
+      "List the four functions that ligaments are responsible for providing."
+     ]
+    },
+    {
+     "id": "unit-1-q10",
+     "prompt": "Explain the difference between creep and laxity in ligaments."
+    },
+    {
+     "id": "unit-1-q11",
+     "prompt": "Explain three similarities between a joint capsule and ligament."
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "id": "unit-2",
+   "title": "MUSCLE AND FASCIA",
+   "questions": [
+    {
+     "id": "unit-2-q1",
+     "prompt": "Define the three primary types of muscle."
+    },
+    {
+     "id": "unit-2-q2",
+     "prompt": "How is a muscle’s origin or insertion defined?"
+    },
+    {
+     "id": "unit-2-q3",
+     "prompt": "What is the function of a tendon? What primary tissue forms a tendon?",
+     "parts": [
+      "What is the function of a tendon?",
+      "What primary tissue forms a tendon?"
+     ]
+    },
+    {
+     "id": "unit-2-q4",
+     "prompt": "What is the outer covering of a muscle called? To what other structure does it connect?",
+     "parts": [
+      "What is the outer covering of a muscle called?",
+      "To what other structure does it connect?"
+     ]
+    },
+    {
+     "id": "unit-2-q5",
+     "prompt": "What are the functional units of a muscle that allow it to shorten?"
+    },
+    {
+     "id": "unit-2-q6",
+     "prompt": "Name and define the three actions a muscle can perform. What type of action occurs when the muscle’s pulling force is greater than the resistance force is?"
+    },
+    {
+     "id": "unit-2-q7",
+     "prompt": "What three roles does muscle play? Explain how a force-couple relates to one of those roles and its importance for mobility at the shoulder.",
+     "parts": [
+      "What three roles does muscle play?",
+      "Explain how a force-couple relates to one of those roles and its importance for mobility at the shoulder."
+     ]
+    },
+    {
+     "id": "unit-2-q8",
+     "prompt": "What are the two primary functions of fascia? What other types of connective tissue are similar to fascia?",
+     "parts": [
+      "What are the two primary functions of fascia?",
+      "What other types of connective tissue are similar to fascia?"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "id": "unit-3",
+   "title": "THE NERVOUS SYSTEM",
+   "questions": [
+    {
+     "id": "unit-3-q1",
+     "prompt": "What are the nervous system’s six primary functions?"
+    },
+    {
+     "id": "unit-3-q2",
+     "prompt": "What are the two primary systems that compose the entire nervous system? Where is each system contained within the body?",
+     "parts": [
+      "What are the two primary systems that compose the entire nervous system?",
+      "Where is each system contained within the body?"
+     ]
+    },
+    {
+     "id": "unit-3-q3",
+     "prompt": "What is the primary role of a neuron? What are the three primary types of neurons? What three components form a typical neuron?",
+     "parts": [
+      "What is the primary role of a neuron?",
+      "What are the three primary types of neurons?",
+      "What three components form a typical neuron?"
+     ]
+    },
+    {
+     "id": "unit-3-q4",
+     "prompt": "What is a synapse? What is the name of the synapse between a motor neuron and its muscle and the neurotransmitter that’s released?",
+     "parts": [
+      "What is a synapse?",
+      "What is the name of the synapse between a motor neuron and its muscle and the neurotransmitter that’s released?"
+     ]
+    },
+    {
+     "id": "unit-3-q5",
+     "prompt": "What are the roles of glia? What is the primary difference between a neuron and glial cell?",
+     "parts": [
+      "What are the roles of glia?",
+      "What is the primary difference between a neuron and glial cell?"
+     ]
+    },
+    {
+     "id": "unit-3-q6",
+     "prompt": "What are the two subdivisions of the peripheral nervous system? Explain the function of each.",
+     "parts": [
+      "What are the two subdivisions of the peripheral nervous system?",
+      "Explain the function of each."
+     ]
+    },
+    {
+     "id": "unit-3-q7",
+     "prompt": "What are the seven components that compose the central nervous system (CNS)? What are the primary functions of each component?",
+     "parts": [
+      "What are the seven components that compose the central nervous system (CNS)?",
+      "What are the primary functions of each component?"
+     ]
+    },
+    {
+     "id": "unit-3-q8",
+     "prompt": "Explain the spinal cord’s structure and function."
+    },
+    {
+     "id": "unit-3-q9",
+     "prompt": "How many pairs of spinal nerves are in the human body? Outline the five regions of spinal nerves along with the number of nerve pairs in each region.",
+     "parts": [
+      "How many pairs of spinal nerves are in the human body?",
+      "Outline the five regions of spinal nerves along with the number of nerve pairs in each region."
+     ]
+    },
+    {
+     "id": "unit-3-q10",
+     "prompt": "Explain Henneman’s size principle."
+    },
+    {
+     "id": "unit-3-q11",
+     "prompt": "What is a motor neuron pool? How many spinal segments are involved for the biceps’ motor neuron pool?",
+     "parts": [
+      "What is a motor neuron pool?",
+      "How many spinal segments are involved for the biceps’ motor neuron pool?"
+     ]
+    },
+    {
+     "id": "unit-3-q12",
+     "prompt": "What are the primary functions of the motor cortex (pyramidal) and brainstem (extrapyramidal) tracts?"
+    },
+    {
+     "id": "unit-3-q13",
+     "prompt": "How many ascending (sensory) tracts are in the human body? What types of sensations do these tracts carry and in what direction?",
+     "parts": [
+      "How many ascending (sensory) tracts are in the human body?",
+      "What types of sensations do these tracts carry and in what direction?"
+     ]
+    },
+    {
+     "id": "unit-3-q14",
+     "prompt": "What is the primary function of interneurons?"
+    },
+    {
+     "id": "unit-3-q15",
+     "prompt": "How to Reference Locations of the Body"
+    },
+    {
+     "id": "unit-3-q16",
+     "prompt": "How to Use This Information"
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "id": "unit-4",
+   "title": "JOINT ACTIONS",
+   "questions": [
+    {
+     "id": "unit-4-q1",
+     "prompt": "What is the purpose of referencing the body from the anatomical position? Name and define the 12 anatomical terms of location.",
+     "parts": [
+      "What is the purpose of referencing the body from the anatomical position?",
+      "Name and define the 12 anatomical terms of location."
+     ]
+    },
+    {
+     "id": "unit-4-q2",
+     "prompt": "Describe the three primary planes of movement. Which types of body movements are associated with each plane?"
+    },
+    {
+     "id": "unit-4-q3",
+     "prompt": "Explain the relationship between the direction of rotation and direction of resistance. How does the direction of resistance differ when using free weights versus a cable that is pulling horizontally?"
+    },
+    {
+     "id": "unit-4-q4",
+     "prompt": "Outline the movements the cervical spine is capable of performing. In which plane does each movement occur (e.g., flexion occurs in the sagittal plane)?"
+    },
+    {
+     "id": "unit-4-q5",
+     "prompt": "What components form the shoulder girdle? What is the advantage and disadvantage of the structure of the glenohumeral joint?",
+     "parts": [
+      "What components form the shoulder girdle?",
+      "What is the advantage and disadvantage of the structure of the glenohumeral joint?"
+     ]
+    },
+    {
+     "id": "unit-4-q6",
+     "prompt": "Outline the 12 movements the shoulder complex is capable of performing. In which plane does each movement occur?"
+    },
+    {
+     "id": "unit-4-q7",
+     "prompt": "Outline the movements the thoracic/lumbar spine is capable of performing. In which plane does each movement occur?"
+    },
+    {
+     "id": "unit-4-q8",
+     "prompt": "What is similar about the structure and function of the glenohumeral joint and hip joint?"
+    },
+    {
+     "id": "unit-4-q9",
+     "prompt": "Outline the movements the hip joint is capable of performing. In which plane does each movement occur?"
+    },
+    {
+     "id": "unit-4-q10",
+     "prompt": "Where are the areas of articulation at the knee joint? Outline the movements the knee joint is capable of performing.",
+     "parts": [
+      "Where are the areas of articulation at the knee joint?",
+      "Outline the movements the knee joint is capable of performing."
+     ]
+    },
+    {
+     "id": "unit-4-q11",
+     "prompt": "How many joints form the elbow region? What are the muscles and joint actions at the elbow?",
+     "parts": [
+      "How many joints form the elbow region?",
+      "What are the muscles and joint actions at the elbow?"
+     ]
+    },
+    {
+     "id": "unit-4-q12",
+     "prompt": "Outline the primary movements the wrist is capable of performing. In which plane does each movement occur?"
+    },
+    {
+     "id": "unit-4-q13",
+     "prompt": "Which bones form the ankle joint? Outline the movements the ankle/foot is capable of performing. Which joint actions cause the foot to pronate?",
+     "parts": [
+      "Which bones form the ankle joint?",
+      "Outline the movements the ankle/foot is capable of performing. Which joint actions cause the foot to pronate?"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "id": "unit-5",
+   "title": "MOVEMENT",
+   "questions": [
+    {
+     "id": "unit-5-q1",
+     "prompt": "How does the human body maintain balance? What happens when a weight is held in front of a person?",
+     "parts": [
+      "How does the human body maintain balance?",
+      "What happens when a weight is held in front of a person?"
+     ]
+    },
+    {
+     "id": "unit-5-q2",
+     "prompt": "Name the three systems that maintain a person’s sense of balance. Explain the input, integration, and output for each system."
+    },
+    {
+     "id": "unit-5-q3",
+     "prompt": "What is a motor program? Why is it important to practice a movement correctly?",
+     "parts": [
+      "What is a motor program?",
+      "Why is it important to practice a movement correctly?"
+     ]
+    },
+    {
+     "id": "unit-5-q4",
+     "prompt": "What are the three goals of motor learning? Explain the two types of motor control necessary for motor learning.",
+     "parts": [
+      "What are the three goals of motor learning?",
+      "Explain the two types of motor control necessary for motor learning."
+     ]
+    },
+    {
+     "id": "unit-5-q5",
+     "prompt": "Explain how sensory feedback is managed."
+    },
+    {
+     "id": "unit-5-q6",
+     "prompt": "Explain the four steps of closed-loop motor control. Draw a diagram of closed-loop motor control and label each step appropriately."
+    },
+    {
+     "id": "unit-5-q7",
+     "prompt": "What two mechanisms are believed to increase synaptic strength?"
+    },
+    {
+     "id": "unit-5-q8",
+     "prompt": "Describe open-loop motor control. Why does it produce movements more quickly than closed-loop motor control does?"
+    },
+    {
+     "id": "unit-5-q9",
+     "prompt": "What are the two reasons knee valgus can be detrimental to a person? Name three exercises in the gym, and three movements in daily life, during which a client might experience knee valgus.",
+     "parts": [
+      "What are the two reasons knee valgus can be detrimental to a person?",
+      "Name three exercises in the gym, and three movements in daily life, during which a client might experience knee valgus."
+     ]
+    },
+    {
+     "id": "unit-5-q10",
+     "prompt": "Explain the importance of long-term potentiation for motor learning."
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "id": "unit-6",
+   "title": "PREPARING FOR THE CLIENT",
+   "questions": [
+    {
+     "id": "unit-6-q1",
+     "prompt": "What are the two possible scenarios for a client meeting with you? Define and give an example of each scenario.\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_",
+     "parts": [
+      "What are the two possible scenarios for a client meeting with you?",
+      "Define and give an example of each scenario.\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_"
+     ]
+    },
+    {
+     "id": "unit-6-q2",
+     "prompt": "Explain the difference between medical pain and movement pain. Give an example of each."
+    },
+    {
+     "id": "unit-6-q3",
+     "prompt": "What are the two benefits of referring a potential or current client to a medical professional?"
+    },
+    {
+     "id": "unit-6-q4",
+     "prompt": "What is an outcome goal? Why is it important to know what your client’s outcome goal is as early as possible?",
+     "parts": [
+      "What is an outcome goal?",
+      "Why is it important to know what your client’s outcome goal is as early as possible?"
+     ]
+    },
+    {
+     "id": "unit-6-q5",
+     "prompt": "Define a performance goal. Explain how it differs from an outcome goal."
+    },
+    {
+     "id": "unit-6-q6",
+     "prompt": "What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal for a client with knee pain.",
+     "parts": [
+      "What is an outcome measure?",
+      "What is the benefit of using the PIM scale with clients?",
+      "Give an example of using a test, outcome measure, and performance goal for a client with knee pain."
+     ]
+    },
+    {
+     "id": "unit-6-q7",
+     "prompt": "What’s the difference between acute pain and chronic pain? What factors make chronic pain especially difficult when working with a client?",
+     "parts": [
+      "What’s the difference between acute pain and chronic pain?",
+      "What factors make chronic pain especially difficult when working with a client?"
+     ]
+    },
+    {
+     "id": "unit-6-q8",
+     "prompt": "Explain how the two evidence-based performance measures, the LEFS and UEFI, are scored. What general types of movements do these measures assess? How do you know that a positive change has been made?",
+     "parts": [
+      "Explain how the two evidence-based performance measures, the LEFS and UEFI, are scored. What general types of movements do these measures assess?",
+      "How do you know that a positive change has been made?"
+     ]
+    },
+    {
+     "id": "unit-6-q9",
+     "prompt": "Why is it important that a performance measure has been shown to be reliable and valid?"
+    },
+    {
+     "id": "unit-6-q10",
+     "prompt": "How to Cue a Client"
+    },
+    {
+     "id": "unit-6-q11",
+     "prompt": "How Often Should You Provide Feedback?"
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "id": "unit-7",
+   "title": "CREATE A JUST RIGHT CHALLENGE",
+   "questions": [
+    {
+     "id": "unit-7-q1",
+     "prompt": "What three factors are necessary for a client to have a meaningful experience during a corrective exercise session? What three factors are necessary to create a Just Right Challenge?",
+     "parts": [
+      "What three factors are necessary for a client to have a meaningful experience during a corrective exercise session?",
+      "What three factors are necessary to create a Just Right Challenge?"
+     ]
+    },
+    {
+     "id": "unit-7-q2",
+     "prompt": "Explain the difference between an internal cue and an external cue. Which one has research shown to be more effective and for what type of movement? Explain how you would provide an external cue for a client who has problems achieving full hip extension at the top of a deadlift.",
+     "parts": [
+      "Explain the difference between an internal cue and an external cue. Which one has research shown to be more effective and for what type of movement?",
+      "Explain how you would provide an external cue for a client who has problems achieving full hip extension at the top of a deadlift."
+     ]
+    },
+    {
+     "id": "unit-7-q3",
+     "prompt": "How often should you provide feedback? At what point during a workout?",
+     "parts": [
+      "How often should you provide feedback?",
+      "At what point during a workout?"
+     ]
+    },
+    {
+     "id": "unit-7-q4",
+     "prompt": "Give an example of how you would know whether the exercise you selected is appropriate for your client."
+    },
+    {
+     "id": "unit-7-q5",
+     "prompt": "Explain how you should approach loading and movement speed during the initial stages of a corrective exercise program. Which parameter should you progress first and why?"
+    },
+    {
+     "id": "unit-7-q6",
+     "prompt": "What is an outcome measure? What is the benefit of using the PIM scale with clients? Give an example of using a test, outcome measure, and performance goal in a client with knee pain.",
+     "parts": [
+      "What is an outcome measure?",
+      "What is the benefit of using the PIM scale with clients?",
+      "Give an example of using a test, outcome measure, and performance goal in a client with knee pain."
+     ]
+    },
+    {
+     "id": "unit-7-q7",
+     "prompt": "Which is generally better for motor learning, two sets of 15 reps or five sets of 6 reps? Why?"
+    },
+    {
+     "id": "unit-7-q8",
+     "prompt": "How does stress affect motor learning? Which two neurotransmitters are increased during stress?",
+     "parts": [
+      "How does stress affect motor learning?",
+      "Which two neurotransmitters are increased during stress?"
+     ]
+    },
+    {
+     "id": "unit-7-q9",
+     "prompt": "Why Fewer Corrective Exercises Is Better"
+    }
+   ]
+  },
+  {
+   "unit": 8,
+   "id": "unit-8",
+   "title": "PERFORM A SINGLE-JOINT MOVEMENT ANALYSIS",
+   "questions": [
+    {
+     "id": "unit-8-q1",
+     "prompt": "When a client’s primary training goal is to get in better shape, explain why it’s important for that client to do the fewest corrective exercises possible."
+    },
+    {
+     "id": "unit-8-q2",
+     "prompt": "What are the three questions that a movement analysis seeks to answer? Explain what each question means to you given your target population.",
+     "parts": [
+      "What are the three questions that a movement analysis seeks to answer?",
+      "Explain what each question means to you given your target population."
+     ]
+    },
+    {
+     "id": "unit-8-q3",
+     "prompt": "What is the first step of a movement analysis? List three different exercises that might not fit perfectly into this first step.",
+     "parts": [
+      "What is the first step of a movement analysis?",
+      "List three different exercises that might not fit perfectly into this first step."
+     ]
+    },
+    {
+     "id": "unit-8-q4",
+     "prompt": "Choose a single-joint exercise, other than a standing barbell curl, and list the critical events for it. Which critical event applies to every exercise? With regard to the critical events, what two factors must be achieved to determine that an exercise is being performed correctly?",
+     "parts": [
+      "Choose a single-joint exercise, other than a standing barbell curl, and list the critical events for it. Which critical event applies to every exercise?",
+      "With regard to the critical events, what two factors must be achieved to determine that an exercise is being performed correctly?"
+     ]
+    },
+    {
+     "id": "unit-8-q5",
+     "prompt": "From which movement planes should you view the client during a movement analysis? What will you do if you can’t see the exercise directly from the transverse plane? How many reps should your client perform during a movement analysis?",
+     "parts": [
+      "From which movement planes should you view the client during a movement analysis?",
+      "What will you do if you can’t see the exercise directly from the transverse plane?",
+      "How many reps should your client perform during a movement analysis?"
+     ]
+    },
+    {
+     "id": "unit-8-q6",
+     "prompt": "What are two reasons it’s beneficial to perform high-quality documentation?"
+    },
+    {
+     "id": "unit-8-q7",
+     "prompt": "What are three reasons your client can’t perform an exercise correctly? List a specific example of each reason using an exercise not covered in the textbook.",
+     "parts": [
+      "What are three reasons your client can’t perform an exercise correctly?",
+      "List a specific example of each reason using an exercise not covered in the textbook."
+     ]
+    },
+    {
+     "id": "unit-8-q8",
+     "prompt": "Explain how you will determine whether a client’s movement problem is caused by poor motor control vs. poor strength vs. poor mobility."
+    },
+    {
+     "id": "unit-8-q9",
+     "prompt": "What Makes Being a Corrective Exercise Specialist Unique?"
+    },
+    {
+     "id": "unit-8-q10",
+     "prompt": "What Is “Functional?”"
+    }
+   ]
+  },
+  {
+   "unit": 9,
+   "id": "unit-9",
+   "title": "PERFORM AN UPPER BODY MULTI-JOINT MOVEMENT ANALYSIS",
+   "questions": [
+    {
+     "id": "unit-9-q1",
+     "prompt": "What are the three qualities of a functional exercise? What types of training equipment allow an exercise to be functional?",
+     "parts": [
+      "What are the three qualities of a functional exercise?",
+      "What types of training equipment allow an exercise to be functional?"
+     ]
+    },
+    {
+     "id": "unit-9-q2",
+     "prompt": "What’s the difference between an objective and critical event? What are the four objectives of arm elevation?",
+     "parts": [
+      "What’s the difference between an objective and critical event?",
+      "What are the four objectives of arm elevation?"
+     ]
+    },
+    {
+     "id": "unit-9-q3",
+     "prompt": "Explain why the scapulothoracic region isn’t a truly physiological joint. What challenge does that create during arm elevation?"
+    },
+    {
+     "id": "unit-9-q4",
+     "prompt": "What three benefits does normal scapulohumeral rhythm provide during arm elevation?"
+    },
+    {
+     "id": "unit-9-q5",
+     "prompt": "How are stability and mobility of the glenohumeral joint achieved?"
+    },
+    {
+     "id": "unit-9-q6",
+     "prompt": "How are stability and mobility of the scapulothoracic region achieved?"
+    },
+    {
+     "id": "unit-9-q7",
+     "prompt": "What benefits does trunk stability provide during arm elevation? What three physiological actions can be impaired with a person who demonstrates poor posture?",
+     "parts": [
+      "What benefits does trunk stability provide during arm elevation?",
+      "What three physiological actions can be impaired with a person who demonstrates poor posture?"
+     ]
+    },
+    {
+     "id": "unit-9-q8",
+     "prompt": "Describe three reasons lifting the arms overhead is one of the most challenging and complex upper body movements."
+    },
+    {
+     "id": "unit-9-q9",
+     "prompt": "What is the difference between a static and dynamic stabilizer muscle?"
+    },
+    {
+     "id": "unit-9-q10",
+     "prompt": "Explain how the critical events of an overhead press would change if the elbow started and ended at the same level as the shoulder during the movement."
+    },
+    {
+     "id": "unit-9-q11",
+     "prompt": "What is the maximum amount of trunk shift allowed in the sagittal and frontal planes during an overhead press. What risks could be associated with a greater trunk shift?"
+    },
+    {
+     "id": "unit-9-q12",
+     "prompt": "What is the open scissors syndrome? Why is it detrimental to performance?",
+     "parts": [
+      "What is the open scissors syndrome?",
+      "Why is it detrimental to performance?"
+     ]
+    },
+    {
+     "id": "unit-9-q13",
+     "prompt": "What are two reasons a person will laterally shift the trunk during an overhead press?"
+    },
+    {
+     "id": "unit-9-q14",
+     "prompt": "With regard to the joints, what is meant by the term “degrees of freedom?” How many degrees of freedom do the glenohumeral joint and elbow have?",
+     "parts": [
+      "With regard to the joints, what is meant by the term “degrees of freedom?",
+      "” How many degrees of freedom do the glenohumeral joint and elbow have?"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 10,
+   "id": "unit-10",
+   "title": "PERFORM A LOWER BODY MULTI-JOINT MOVEMENT ANALYSIS",
+   "questions": [
+    {
+     "id": "unit-10-q1",
+     "prompt": "What is acetabular depth? What are the advantages and disadvantages of having shallow hip sockets?",
+     "parts": [
+      "What is acetabular depth?",
+      "What are the advantages and disadvantages of having shallow hip sockets?"
+     ]
+    },
+    {
+     "id": "unit-10-q2",
+     "prompt": "Explain how you will determine the amount of knee flexion that is necessary for your client’s life or sport."
+    },
+    {
+     "id": "unit-10-q3",
+     "prompt": "Explain the structure of an intervertebral disc. What causes it to herniate? What cues will you use to minimize the risk of disc herniation?",
+     "parts": [
+      "Explain the structure of an intervertebral disc. What causes it to herniate?",
+      "What cues will you use to minimize the risk of disc herniation?"
+     ]
+    },
+    {
+     "id": "unit-10-q4",
+     "prompt": "Why is the quadruped rock back test used? Does it determine the narrowest or widest stance width that your client can use?",
+     "parts": [
+      "Why is the quadruped rock back test used?",
+      "Does it determine the narrowest or widest stance width that your client can use?"
+     ]
+    },
+    {
+     "id": "unit-10-q5",
+     "prompt": "What are some possible musculoskeletal problems a client might have if he or she is unable to achieve full knee extension during a squat or deadlift?"
+    },
+    {
+     "id": "unit-10-q6",
+     "prompt": "Explain the difference between a hip strategy and a knee strategy used when a squat is performed. What are some common problems associated with a knee strategy?"
+    },
+    {
+     "id": "unit-10-q7",
+     "prompt": "What are the three compensations you’ll commonly observe from the sagittal plane view when your client performs a squat?"
+    },
+    {
+     "id": "unit-10-q8",
+     "prompt": "Explain the problems at the hips and knees that can be caused by overly pronated feet."
+    },
+    {
+     "id": "unit-10-q9",
+     "prompt": "What is the normal range of dorsiflexion a person should be able to achieve? What compensations would you see during a squat if the client lacked dorsiflexion?",
+     "parts": [
+      "What is the normal range of dorsiflexion a person should be able to achieve?",
+      "What compensations would you see during a squat if the client lacked dorsiflexion?"
+     ]
+    },
+    {
+     "id": "unit-10-q10",
+     "prompt": "How will you determine whether a client’s movement problem is due to poor strength or poor motor control?"
+    },
+    {
+     "id": "unit-10-q11",
+     "prompt": "Which three areas typically lack motor control during a squat?"
+    },
+    {
+     "id": "unit-10-q12",
+     "prompt": "What cues will you use for a client who has right knee valgus?"
+    },
+    {
+     "id": "unit-10-q13",
+     "prompt": "How will you cue a client with poor lumbopelvic control?"
+    },
+    {
+     "id": "unit-10-q14",
+     "prompt": "What are some external cues you could use to improve a client’s hip extension during a squat or deadlift?"
+    }
+   ]
+  },
+  {
+   "unit": 11,
+   "id": "unit-11",
+   "title": "RESTORE STRUCTURAL ALIGNMENT AND STABILITY",
+   "questions": [
+    {
+     "id": "unit-11-q1",
+     "prompt": "Why is it important to try to restore alignment and stability before regressing to stretches or foam roller drills? \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_"
+    },
+    {
+     "id": "unit-11-q2",
+     "prompt": "How will you determine whether the correctives are causing an improvement for your clients?"
+    },
+    {
+     "id": "unit-11-q3",
+     "prompt": "Explain the mechanisms of diaphragmatic breathing. What benefits can it provide the client?"
+    },
+    {
+     "id": "unit-11-q4",
+     "prompt": "Explain the relationship between the position of the ribcage and the position of the shoulder complex."
+    },
+    {
+     "id": "unit-11-q5",
+     "prompt": "What position will your client be in when you first assess diaphragmatic breathing? Which type of posture should your client be able to perform diaphragmatic breathing in before retesting an exercise?",
+     "parts": [
+      "What position will your client be in when you first assess diaphragmatic breathing?",
+      "Which type of posture should your client be able to perform diaphragmatic breathing in before retesting an exercise?"
+     ]
+    },
+    {
+     "id": "unit-11-q6",
+     "prompt": "What are the benefits of being able to bear down correctly? How will you coach a client who is unable to perform it correctly through the right side of the trunk?",
+     "parts": [
+      "What are the benefits of being able to bear down correctly?",
+      "How will you coach a client who is unable to perform it correctly through the right side of the trunk?"
+     ]
+    },
+    {
+     "id": "unit-11-q7",
+     "prompt": "Explain the benefits of a properly aligned pelvis. Why is resisted hip extension/flexion performed for each hip in each direction?"
+    },
+    {
+     "id": "unit-11-q8",
+     "prompt": "What are the common movement errors you’ll see during the trunk stability roll? How will you cue the client to correct each error?",
+     "parts": [
+      "What are the common movement errors you’ll see during the trunk stability roll?",
+      "How will you cue the client to correct each error?"
+     ]
+    },
+    {
+     "id": "unit-11-q9",
+     "prompt": "Which muscles are activated during the postural stability hold? What are the common compensations you’ll see during the exercise?",
+     "parts": [
+      "Which muscles are activated during the postural stability hold?",
+      "What are the common compensations you’ll see during the exercise?"
+     ]
+    },
+    {
+     "id": "unit-11-q10",
+     "prompt": "Explain a scenario when steps 3–5 will only be required for a client."
+    },
+    {
+     "id": "unit-11-q11",
+     "prompt": "Are You Obsessively Assessing?"
+    },
+    {
+     "id": "unit-11-q12",
+     "prompt": "What To Do First?"
+    },
+    {
+     "id": "unit-11-q13",
+     "prompt": "How To Use This Information"
+    }
+   ]
+  },
+  {
+   "unit": 12,
+   "id": "unit-12",
+   "title": "RESTORE MOBILITY THROUGH STABILITY",
+   "questions": [
+    {
+     "id": "unit-12-q1",
+     "prompt": "Explain what Prof. Janda’s quote “every exercise is a test” means to you. How does it relate to corrective exercise in general?"
+    },
+    {
+     "id": "unit-12-q2",
+     "prompt": "What is protective tension? How can it be beneficial or detrimental?",
+     "parts": [
+      "What is protective tension?",
+      "How can it be beneficial or detrimental?"
+     ]
+    },
+    {
+     "id": "unit-12-q3",
+     "prompt": "Explain the relationship between mobility and stability as it relates to the hip."
+    },
+    {
+     "id": "unit-12-q4",
+     "prompt": "Why is it common for the tensor fascia latae (TFL) to be overactive and have sore trigger points?"
+    },
+    {
+     "id": "unit-12-q5",
+     "prompt": "What are the most common underactive muscles throughout the body? Explain why you think problems in these muscles are so widespread.",
+     "parts": [
+      "What are the most common underactive muscles throughout the body?",
+      "Explain why you think problems in these muscles are so widespread."
+     ]
+    },
+    {
+     "id": "unit-12-q6",
+     "prompt": "How does proximal stability create distal mobility? Give a specific example you have encountered in your career.",
+     "parts": [
+      "How does proximal stability create distal mobility?",
+      "Give a specific example you have encountered in your career."
+     ]
+    },
+    {
+     "id": "unit-12-q7",
+     "prompt": "What adjustment(s) should you make if your client is unable to perform the hard style plank as described?"
+    },
+    {
+     "id": "unit-12-q8",
+     "prompt": "What is the purpose of using a mini-band and cueing the client to “pull the elbow toward the hips” during the modified side plank?"
+    },
+    {
+     "id": "unit-12-q9",
+     "prompt": "What is the benefit of using a resistance band during a reverse goblet lunge? What compensation would you see that would be improved by squeezing a ball between the elbows?",
+     "parts": [
+      "What is the benefit of using a resistance band during a reverse goblet lunge?",
+      "What compensation would you see that would be improved by squeezing a ball between the elbows?"
+     ]
+    },
+    {
+     "id": "unit-12-q10",
+     "prompt": "How can a mini-band that’s placed above the knees help a client who suffers from pain in one or both knees?"
+    },
+    {
+     "id": "unit-12-q11",
+     "prompt": "Explain how you will know that your client is performing the lateral step or monster walk correctly."
+    },
+    {
+     "id": "unit-12-q12",
+     "prompt": "What area of the upper body should your client feel working during the wall elbow walk with band? What is the most common compensation you’ll see at the ribcage?",
+     "parts": [
+      "What area of the upper body should your client feel working during the wall elbow walk with band?",
+      "What is the most common compensation you’ll see at the ribcage?"
+     ]
+    },
+    {
+     "id": "unit-12-q13",
+     "prompt": "What common scapular dysfunction is improved with the plank roll? How will you know whether your client is performing it correctly?",
+     "parts": [
+      "What common scapular dysfunction is improved with the plank roll?",
+      "How will you know whether your client is performing it correctly?"
+     ]
+    },
+    {
+     "id": "unit-12-q14",
+     "prompt": "What is the purpose of the downward dog exercise? What modification will you make if the client has an injured wrist?",
+     "parts": [
+      "What is the purpose of the downward dog exercise?",
+      "What modification will you make if the client has an injured wrist?"
+     ]
+    },
+    {
+     "id": "unit-12-q15",
+     "prompt": "What is the purpose of performing the Y raise with the client’s trunk resting on a Swiss ball? What instructions or cues will you use if the client shrugs his or her shoulders?",
+     "parts": [
+      "What is the purpose of performing the Y raise with the client’s trunk resting on a Swiss ball?",
+      "What instructions or cues will you use if the client shrugs his or her shoulders?"
+     ]
+    },
+    {
+     "id": "unit-12-q16",
+     "prompt": "What is the most common compensation you’ll see in the sphinx with reach exercise? Why is it important to avoid that compensation, and how will you cue the client to correct it?",
+     "parts": [
+      "What is the most common compensation you’ll see in the sphinx with reach exercise?",
+      "Why is it important to avoid that compensation, and how will you cue the client to correct it?"
+     ]
+    },
+    {
+     "id": "unit-12-q17",
+     "prompt": "What position of arm elevation should be avoided during the scapular activation drill? Why should the exercise be performed at different levels of arm elevation?",
+     "parts": [
+      "What position of arm elevation should be avoided during the scapular activation drill?",
+      "Why should the exercise be performed at different levels of arm elevation?"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 13,
+   "id": "unit-13",
+   "title": "SOFT TISSUE ASSESSMENTS AND CORRECTIVES",
+   "questions": [
+    {
+     "id": "unit-13-q1",
+     "prompt": "Considering the postural assessment from the sagittal plane view, what are the common compensations you’ll see when a person has a slumped posture? What would you likely see with a person who has been in the military for many years?",
+     "parts": [
+      "Considering the postural assessment from the sagittal plane view, what are the common compensations you’ll see when a person has a slumped posture?",
+      "What would you likely see with a person who has been in the military for many years?"
+     ]
+    },
+    {
+     "id": "unit-13-q2",
+     "prompt": "What are some common compensations you’ll see at the feet and shoulders during the frontal plane postural assessment?"
+    },
+    {
+     "id": "unit-13-q3",
+     "prompt": "Explain the components of ideal posture for a client sitting at a desk."
+    },
+    {
+     "id": "unit-13-q4",
+     "prompt": "Explain which muscles are stiff, and which muscles are weak/inhibited, when a person has the upper crossed syndrome. What will you do if you can’t cue clients into the correct posture?"
+    },
+    {
+     "id": "unit-13-q5",
+     "prompt": "What is the relationship between weak/inhibited deep neck flexors and stiff suboccipital muscles? What limitations occur at the cervical spine when the suboccipitals are stiff?",
+     "parts": [
+      "What is the relationship between weak/inhibited deep neck flexors and stiff suboccipital muscles?",
+      "What limitations occur at the cervical spine when the suboccipitals are stiff?"
+     ]
+    },
+    {
+     "id": "unit-13-q6",
+     "prompt": "Why is the overhead assessment used to determine whether the shoulder and t-spine correctives are helping your client?"
+    },
+    {
+     "id": "unit-13-q7",
+     "prompt": "For the cervical rotation with towel corrective, why is one end of the towel pulled up while the other end is pulled down?"
+    },
+    {
+     "id": "unit-13-q8",
+     "prompt": "How will you determine whether your client has stiffness in the pectoralis major? For the chest opener exercise, what will you do if the client is unable to achieve the recommended position while lying on the floor?",
+     "parts": [
+      "How will you determine whether your client has stiffness in the pectoralis major?",
+      "For the chest opener exercise, what will you do if the client is unable to achieve the recommended position while lying on the floor?"
+     ]
+    },
+    {
+     "id": "unit-13-q9",
+     "prompt": "What is the benefit of performing the quadruped t-spine rotation compared with a t-spine rotation drill while seated?"
+    },
+    {
+     "id": "unit-13-q10",
+     "prompt": "For the ball wall push with hip hinge, how will you know whether your client’s arm is elevated too high?"
+    },
+    {
+     "id": "unit-13-q11",
+     "prompt": "How do you know whether a client has excessive anterior pelvic tilt? What muscle compensations occur when the client has it? Which phase of the cat-camel corrective should your client emphasize?",
+     "parts": [
+      "How do you know whether a client has excessive anterior pelvic tilt?",
+      "What muscle compensations occur when the client has it?",
+      "Which phase of the cat-camel corrective should your client emphasize?"
+     ]
+    },
+    {
+     "id": "unit-13-q12",
+     "prompt": "Explain the compensations that can be identified via the modified Thomas Test."
+    },
+    {
+     "id": "unit-13-q13",
+     "prompt": "Which two muscle groups are typically the ones you’ll want the client to emphasize during the quadriceps foam roll? How will you instruct the client to perform the drill?",
+     "parts": [
+      "Which two muscle groups are typically the ones you’ll want the client to emphasize during the quadriceps foam roll?",
+      "How will you instruct the client to perform the drill?"
+     ]
+    },
+    {
+     "id": "unit-13-q14",
+     "prompt": "Why is a lacrosse ball not used to mobilize the iliacus and psoas muscles? Why is the hip thrust recommended after mobilizing the hip flexors?",
+     "parts": [
+      "Why is a lacrosse ball not used to mobilize the iliacus and psoas muscles?",
+      "Why is the hip thrust recommended after mobilizing the hip flexors?"
+     ]
+    },
+    {
+     "id": "unit-13-q15",
+     "prompt": "Explain the difference between a muscle that is “locked long” or “locked short.” Which compensation is occurring at the hamstrings when a person has posterior pelvic tilt? Should a muscle that’s locked long be stretched?",
+     "parts": [
+      "Explain the difference between a muscle that is “locked long” or “locked short.” Which compensation is occurring at the hamstrings when a person has posterior pelvic tilt?",
+      "Should a muscle that’s locked long be stretched?"
+     ]
+    },
+    {
+     "id": "unit-13-q16",
+     "prompt": "Why is the wall ankle mobilization a corrective your clients will often need? What is the most common compensation that occurs during the drill?",
+     "parts": [
+      "Why is the wall ankle mobilization a corrective your clients will often need?",
+      "What is the most common compensation that occurs during the drill?"
+     ]
+    },
+    {
+     "id": "unit-13-q17",
+     "prompt": "Explain why it’s important to avoid being overly aggressive when stretching into big toe extension during the early phases?"
+    },
+    {
+     "id": "unit-13-q18",
+     "prompt": "Explain the relationship between poor mobility of the peroneals and excessive foot pronation."
+    },
+    {
+     "id": "unit-13-q19",
+     "prompt": "What should your client do if he or she is unable to lift the big toe or four smaller toes independently? How should the corrective be performed?",
+     "parts": [
+      "What should your client do if he or she is unable to lift the big toe or four smaller toes independently?",
+      "How should the corrective be performed?"
+     ]
+    },
+    {
+     "id": "unit-13-q20",
+     "prompt": "What are the four stages of an overuse injury? Explain how you’ll determine which phase your client is currently in.",
+     "parts": [
+      "What are the four stages of an overuse injury?",
+      "Explain how you’ll determine which phase your client is currently in."
+     ]
+    }
+   ]
+  }
+ ]
+};
+
+</script>
+<script>
+/* answers.js — model answers + gradable key concepts, keyed by question id.
+ *
+ * Sourced from the ISSA Corrective Exercise textbook. A question listed here
+ * gets auto-graded on what you actually said; anything absent falls back to
+ * teach-back with a self-rating, so partial coverage is fine.
+ *
+ * `concepts[].any` holds the ways a point can legitimately be said out loud.
+ * Add synonyms freely — a missing synonym reads as a wrong answer, which is
+ * the one failure mode worth being generous about.
+ */
+window.PT_ANSWERS = {
+
+  /* ── Introduction ─────────────────────────────────────── */
+
+  'intro-q1': {
+    answer:
+      'A risk factor is any physical, psychological, or environmental factor ' +
+      'that can increase a person’s likelihood of developing an injury or disease.',
+    concepts: [
+      { label: 'any physical, psychological, or environmental factor',
+        any: ['physical', 'psychological', 'environmental'] },
+      { label: 'increases likelihood of injury or disease',
+        any: ['increase', 'increases', 'likelihood', 'more likely', 'chance', 'risk of'] },
+      { label: 'of injury or disease',
+        any: ['injury', 'disease', 'illness', 'getting hurt'] }
+    ]
+  },
+
+  'intro-q2': {
+    answer:
+      'A lack of fitness, poor movement quality, and inadequate instruction in ' +
+      'specific exercises such as the powerlifts and Olympic lifts.',
+    concepts: [
+      { label: 'lack of fitness',
+        any: ['lack of fitness', 'not fit', 'unfit', 'poor fitness', 'low fitness', 'deconditioned'] },
+      { label: 'poor movement quality',
+        any: ['poor movement quality', 'movement quality', 'poor movement', 'bad mechanics', 'movement dysfunction'] },
+      { label: 'inadequate instruction in specific lifts',
+        any: ['inadequate instruction', 'poor instruction', 'lack of instruction', 'bad coaching',
+              'poor coaching', 'not taught', 'inadequate coaching', 'no instruction'] }
+    ]
+  },
+
+  'intro-q3': {
+    answer:
+      'Improve performance, restore performance, and reduce the risk of injury.',
+    concepts: [
+      { label: 'improve performance', any: ['improve performance', 'improve', 'enhance performance', 'better performance'] },
+      { label: 'restore performance', any: ['restore performance', 'restore', 'regain', 'return to previous level', 'get back'] },
+      { label: 'reduce injury risk', any: ['reduce injury', 'reduce the risk', 'injury risk', 'lower risk', 'prevent injury', 'less likely to get injured'] }
+    ]
+  },
+
+  'intro-q4': {
+    answer:
+      'A health-care professional — such as a chiropractor, physical therapist, ' +
+      'or athletic trainer — is licensed and qualified to use a hands-on approach ' +
+      'with patients. A certified personal trainer is only qualified to teach ' +
+      'exercise, so they should minimize hands-on therapy and limit coaching to ' +
+      'verbal cues and minimal tactile feedback. A personal trainer is also not ' +
+      'qualified to work with clients who have pain — those clients get referred out.',
+    concepts: [
+      { label: 'health-care professional is licensed for hands-on work',
+        any: ['licensed', 'license', 'qualified', 'hands on', 'hands-on', 'manual therapy', 'touch the patient'] },
+      { label: 'examples: chiropractor, PT, athletic trainer',
+        any: ['chiropractor', 'physical therapist', 'athletic trainer', 'physiatrist'], optional: true },
+      { label: 'trainer teaches exercise only — hands-off',
+        any: ['teach exercise', 'only teach', 'hands off', 'hands-off', 'not licensed', 'not qualified', 'minimize'] },
+      { label: 'trainer limited to verbal cues / minimal tactile feedback',
+        any: ['verbal cues', 'verbal', 'tactile feedback', 'minimal tactile', 'cueing'] },
+      { label: 'clients in pain get referred out',
+        any: ['refer', 'referral', 'pain', 'send them to'], optional: true }
+    ]
+  },
+
+  'intro-q5': {
+    answer:
+      'A motor program is a relatively automatic movement pattern produced by the ' +
+      'nervous system. Making a permanent change to one takes months.',
+    concepts: [
+      { label: 'a relatively automatic movement pattern',
+        any: ['automatic', 'relatively automatic', 'subconscious', 'habitual', 'pattern'] },
+      { label: 'produced by the nervous system',
+        any: ['nervous system', 'brain', 'neural', 'central nervous system'] },
+      { label: 'permanent change takes months',
+        any: ['months', 'month', 'several months', 'long time'] }
+    ]
+  },
+
+  'intro-q6': {
+    answer:
+      'To improve movement in order to enrich a person’s life or sport — ' +
+      'identifying the complex factors behind poor movement patterns and ' +
+      'correcting them with the simplest methods possible.',
+    concepts: [
+      { label: 'improve movement',
+        any: ['improve movement', 'better movement', 'move better', 'improve how they move'] },
+      { label: 'to enrich the person’s life or sport',
+        any: ['enrich', 'quality of life', 'life or sport', 'their life', 'sport', 'daily life'] },
+      { label: 'correct poor movement patterns with the simplest methods',
+        any: ['simplest', 'simple', 'poor movement patterns', 'correct them', 'least complex'], optional: true }
+    ]
+  },
+
+  /* ── Unit 1 · Skeletal System ─────────────────────────── */
+
+  'unit-1-q1': {
+    answer:
+      'Five primary functions: movement (bones form joints that allow motion), ' +
+      'structure and support, protection of essential organs such as the brain, ' +
+      'spinal cord, heart and lungs, calcium storage, and blood cell production ' +
+      'in the marrow. Importantly, these functions compete with one another — ' +
+      'movement favours a lighter skeleton, while strength and protection favour ' +
+      'a heavier one.',
+    concepts: [
+      { label: 'movement — bones form joints', any: ['movement', 'motion', 'joints', 'move'] },
+      { label: 'structure / support', any: ['structure', 'support', 'framework', 'scaffolding'] },
+      { label: 'protection of organs', any: ['protection', 'protect', 'organs', 'brain', 'spinal cord', 'heart', 'lungs'] },
+      { label: 'calcium storage', any: ['calcium', 'mineral storage', 'minerals', 'storehouse'] },
+      { label: 'blood cell production', any: ['blood cell', 'blood cells', 'blood production', 'marrow', 'bone marrow', 'makes blood'] },
+      { label: 'these functions compete with each other',
+        any: ['compete', 'competing', 'trade off', 'tradeoff', 'against each other', 'conflict'], optional: true }
+    ]
+  },
+
+  'unit-1-q2': {
+    answer:
+      'Cervical 7, thoracic 12, lumbar 5, sacrum 5 (fused), and coccyx 4 (fused). ' +
+      'That is 33 vertebrae in total, but only 24 move independently.',
+    concepts: [
+      { label: 'cervical — 7', any: ['cervical 7', 'cervical seven', '7 cervical', 'seven cervical'] },
+      { label: 'thoracic — 12', any: ['thoracic 12', 'thoracic twelve', '12 thoracic', 'twelve thoracic'] },
+      { label: 'lumbar — 5', any: ['lumbar 5', 'lumbar five', '5 lumbar', 'five lumbar'] },
+      { label: 'sacrum — 5, fused', any: ['sacrum 5', 'sacrum five', 'sacral 5', 'sacral five', '5 sacral', 'sacrum'] },
+      { label: 'coccyx — 4, fused', any: ['coccyx 4', 'coccyx four', '4 coccyx', 'tailbone', 'coccyx'] },
+      { label: '33 total, only 24 move independently',
+        any: ['33', '24', 'thirty three', 'twenty four'], optional: true }
+    ]
+  },
+
+  'unit-1-q3': {
+    answer: 'Facet joints — the spaces between the bony protrusions of two adjacent vertebrae.',
+    concepts: [
+      { label: 'facet joints', any: ['facet joint', 'facet joints', 'facet', 'facets', 'zygapophyseal'] }
+    ]
+  },
+
+  'unit-1-q4': {
+    answer: 'Bone can grow, repair, and remodel.',
+    concepts: [
+      { label: 'growth', any: ['grow', 'growth', 'growing'] },
+      { label: 'repair', any: ['repair', 'heal', 'healing', 'fix itself'] },
+      { label: 'remodeling', any: ['remodel', 'remodeling', 'remodelling', 'change shape'] }
+    ]
+  },
+
+  'unit-1-q5': {
+    answer:
+      'Compact (cortical) bone — the hard, dense outer layer, about 80% of skeletal ' +
+      'mass — and spongy (trabecular or cancellous) bone, the light porous inner ' +
+      'layer. If bone were entirely compact it would be too heavy for efficient ' +
+      'movement; if it were entirely spongy it would not be strong enough.',
+    concepts: [
+      { label: 'compact (cortical) bone', any: ['compact', 'cortical'] },
+      { label: 'spongy (trabecular / cancellous) bone', any: ['spongy', 'trabecular', 'cancellous'] },
+      { label: 'all compact would be too heavy to move efficiently',
+        any: ['too heavy', 'heavy', 'weight', 'hard to move'] },
+      { label: 'all spongy would not be strong enough',
+        any: ['not strong', 'too weak', 'weak', 'lack strength', 'not enough strength'] }
+    ]
+  },
+
+  'unit-1-q6': {
+    answer:
+      'They strengthen the bone in that region, and they provide a greater contact ' +
+      'surface for muscles to attach.',
+    concepts: [
+      { label: 'strengthen the bone in that region', any: ['strengthen', 'stronger', 'strength', 'reinforce'] },
+      { label: 'greater surface for muscle attachment',
+        any: ['attachment', 'attach', 'contact surface', 'surface area', 'muscles attach', 'more area'] }
+    ]
+  },
+
+  'unit-1-q7': {
+    answer:
+      'Yes. The periosteum — the outer covering of bone — contains pain-sensitive ' +
+      'nerve endings called nociceptors. The endosteum lining the inside contains ' +
+      'them as well.',
+    concepts: [
+      { label: 'yes, bone can signal pain', any: ['yes', 'they can', 'it can', 'bone can'] },
+      { label: 'the periosteum', any: ['periosteum', 'periosteal'] },
+      { label: 'via nociceptors / pain-sensitive nerve endings',
+        any: ['nociceptor', 'nociceptors', 'nerve endings', 'pain sensitive', 'pain receptors'], optional: true }
+    ]
+  },
+
+  'unit-1-q8': {
+    answer:
+      'Hyaline, fibrocartilage, and elastic cartilage. Hyaline is the most ' +
+      'widespread in the body — it appears as articular cartilage at the ends of ' +
+      'bones in freely moving joints.',
+    concepts: [
+      { label: 'hyaline', any: ['hyaline', 'hyaline cartilage'] },
+      { label: 'fibrocartilage', any: ['fibrocartilage', 'fibro cartilage', 'fibrous cartilage'] },
+      { label: 'elastic', any: ['elastic', 'elastic cartilage'] },
+      { label: 'hyaline is the most widespread', any: ['hyaline is the most', 'most widespread', 'most common'] }
+    ]
+  },
+
+  'unit-1-q9': {
+    answer:
+      'Ligaments are 70% water. They attach bone to bone, passively stabilize and ' +
+      'guide a joint, resist excess movement at a joint, and allow the brain to ' +
+      'sense the position of the joint in space.',
+    concepts: [
+      { label: '70% water', any: ['70', 'seventy'] },
+      { label: 'attach bone to bone', any: ['bone to bone', 'attach bone', 'connect bone', 'attaches bones'] },
+      { label: 'passively stabilize and guide the joint',
+        any: ['stabilize', 'stabilise', 'stability', 'guide', 'passively', 'passive'] },
+      { label: 'resist excess movement at the joint',
+        any: ['resist excess', 'resist', 'limit movement', 'restrict', 'prevent excess'] },
+      { label: 'let the brain sense joint position (proprioception)',
+        any: ['position', 'proprioception', 'proprioceptive', 'sense the joint', 'position in space', 'joint position'] }
+    ]
+  },
+
+  'unit-1-q10': {
+    answer:
+      'Creep is a temporary deformation — the ligament stretches and then returns ' +
+      'to its original shape, and it is not harmful. Laxity is a permanent ' +
+      'deformation caused by repeatedly stretching a tissue at its end-range of ' +
+      'elasticity. A lax ligament cannot regain its original shape, so the joint ' +
+      'becomes loose and less stable, raising the risk of dislocation and ' +
+      'osteoarthritis.',
+    concepts: [
+      { label: 'creep is temporary', any: ['temporary', 'temporarily', 'short term', 'reversible'] },
+      { label: 'creep returns to original shape', any: ['returns', 'return to', 'goes back', 'original shape', 'bounces back', 'recovers'] },
+      { label: 'laxity is permanent', any: ['permanent', 'permanently', 'not reversible', 'irreversible'] },
+      { label: 'laxity comes from excessive / repeated end-range stretching',
+        any: ['excessive', 'repeated', 'over stretched', 'overstretched', 'end range', 'too much stretch'] },
+      { label: 'laxity leaves the joint loose / unstable',
+        any: ['loose', 'unstable', 'instability', 'less stable', 'dislocation'] }
+    ]
+  },
+
+  'unit-1-q11': {
+    answer:
+      'Both are connective tissue; both draw their strength primarily from type I ' +
+      'collagen fibers; both resist excess tension and movement at the joint; and ' +
+      'both are innervated, so they can trigger protective reflex contractions of ' +
+      'the surrounding muscles.',
+    concepts: [
+      { label: 'both are connective tissue', any: ['connective tissue', 'connective'] },
+      { label: 'both get strength from type I collagen',
+        any: ['type 1 collagen', 'type one collagen', 'collagen', 'type i collagen'] },
+      { label: 'both resist excess tension / movement at the joint',
+        any: ['resist', 'excess tension', 'tension', 'limit movement', 'restrict movement'] },
+      { label: 'both are innervated and can trigger reflex muscle contraction',
+        any: ['innervated', 'nerves', 'nerve', 'reflex', 'reflexive', 'nervous system'] }
+    ]
+  }
+};
+
+</script>
+<script>
+/* app.js — screens, session loop, and the voice interaction.
+ *
+ * A card is a workbook question. Questions the textbook has been mined for
+ * carry `concepts` and get graded automatically; the rest fall back to
+ * teach-back with a self-rating, which still feeds the same scheduler.
+ */
+(function () {
+  'use strict';
+
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  // ── data ────────────────────────────────────────────────
+  var DECK = window.PT_DECK || { units: [] };
+  var ANSWERS = window.PT_ANSWERS || {};
+
+  var cards = [];
+  var byId = {};
+  DECK.units.forEach(function (u) {
+    u.questions.forEach(function (q) {
+      var extra = ANSWERS[q.id] || {};
+      var card = {
+        id: q.id,
+        unitId: u.id,
+        unitTitle: u.title,
+        unitNum: u.unit,
+        prompt: q.prompt,
+        parts: q.parts || null,
+        answer: extra.answer || null,
+        concepts: extra.concepts || null
+      };
+      cards.push(card);
+      byId[card.id] = card;
+    });
+  });
+
+  function unitCards(unitId) {
+    return cards.filter(function (c) { return c.unitId === unitId; });
+  }
+  function isGraded(card) { return !!(card.concepts && card.concepts.length); }
+
+  // ── settings ────────────────────────────────────────────
+  var SKEY = 'pt-ces-settings-v1';
+  var settings = { tts: true, autolisten: true, rate: 1, voice: null, units: null };
+  try {
+    var saved = JSON.parse(localStorage.getItem(SKEY));
+    if (saved) Object.assign(settings, saved);
+  } catch (e) { /* defaults are fine */ }
+
+  function saveSettings() {
+    try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  var selectedUnits = settings.units && settings.units.length
+    ? settings.units.slice()
+    : DECK.units.map(function (u) { return u.id; });
+
+  // ── screens ─────────────────────────────────────────────
+  function show(name) {
+    ['home', 'session', 'settings'].forEach(function (s) {
+      $('#screen-' + s).classList.toggle('active', s === name);
+    });
+    $('#btn-home').classList.toggle('hidden', name === 'home');
+    $('#topbar-title').textContent =
+      name === 'settings' ? 'Settings' : name === 'session' ? 'Session' : 'CES Study';
+    window.scrollTo(0, 0);
+  }
+
+  // ── home ────────────────────────────────────────────────
+  function renderHome() {
+    var all = cards.map(function (c) { return c.id; });
+    var s = PTSrs.stats(all);
+    $('#overall-stats').innerHTML =
+      stat(s.due, 'due now') + stat(s.seen + '/' + s.total, 'seen') +
+      stat(s.strong, 'solid');
+
+    var list = $('#unit-list');
+    list.innerHTML = '';
+    DECK.units.forEach(function (u) {
+      var ids = unitCards(u.id).map(function (c) { return c.id; });
+      var us = PTSrs.stats(ids);
+      var graded = unitCards(u.id).filter(isGraded).length;
+
+      var el = document.createElement('label');
+      el.className = 'unit';
+      el.innerHTML =
+        '<input type="checkbox" ' +
+          (selectedUnits.indexOf(u.id) !== -1 ? 'checked' : '') + '>' +
+        '<span class="unit-body">' +
+          '<span class="unit-title">' + esc(label(u)) + '</span>' +
+          '<span class="unit-sub">' + ids.length + ' questions &middot; ' +
+            (graded ? graded + ' auto-graded' : 'teach-back') + '</span>' +
+        '</span>' +
+        '<span class="badge ' + (us.due ? '' : 'zero') + '">' + us.due + '</span>';
+
+      el.querySelector('input').addEventListener('change', function (ev) {
+        var i = selectedUnits.indexOf(u.id);
+        if (ev.target.checked && i === -1) selectedUnits.push(u.id);
+        if (!ev.target.checked && i !== -1) selectedUnits.splice(i, 1);
+        settings.units = selectedUnits;
+        saveSettings();
+        syncAllBox();
+      });
+      list.appendChild(el);
+    });
+    syncAllBox();
+  }
+
+  function label(u) {
+    return u.unit === 0 ? 'Intro — ' + u.title : 'Unit ' + u.unit + ' — ' + titleCase(u.title);
+  }
+  function titleCase(s) {
+    return s.replace(/\w\S*/g, function (w) {
+      return w[0].toUpperCase() + w.slice(1).toLowerCase();
+    });
+  }
+  function stat(v, l) {
+    return '<div class="stat"><b>' + v + '</b><span>' + l + '</span></div>';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function syncAllBox() {
+    $('#chk-all-units').checked = selectedUnits.length === DECK.units.length;
+  }
+
+  // ── session state ───────────────────────────────────────
+  var session = null;
+  var listener = null;
+  var answered = false;
+
+  function startSession(mode) {
+    var pool = cards.filter(function (c) {
+      return selectedUnits.indexOf(c.unitId) !== -1;
+    });
+    if (!pool.length) {
+      alert('Pick at least one unit first.');
+      return;
+    }
+
+    var ids = PTSrs.buildQueue(pool.map(function (c) { return c.id; }),
+      { shuffle: true, limit: 20 });
+    if (!ids.length) {
+      // Nothing due — review anyway rather than dead-ending.
+      ids = PTSrs.buildQueue(pool.map(function (c) { return c.id; }),
+        { all: true, shuffle: true, limit: 20 });
+    }
+
+    session = { mode: mode, ids: ids, i: 0 };
+    PTSpeech.prime();
+    show('session');
+    presentCard();
+  }
+
+  function currentCard() { return byId[session.ids[session.i]]; }
+
+  function presentCard() {
+    stopListening();
+    answered = false;
+    var c = currentCard();
+
+    $('#progress-fill').style.width =
+      (session.i / session.ids.length * 100) + '%';
+    $('#session-unit').textContent =
+      c.unitNum === 0 ? 'Intro' : 'Unit ' + c.unitNum;
+    $('#session-count').textContent = (session.i + 1) + ' / ' + session.ids.length;
+
+    $('#prompt-label').textContent =
+      session.mode === 'teachback' ? 'Explain out loud' : 'Question';
+    $('#prompt-text').textContent = c.prompt;
+
+    var hint = $('#parts-hint');
+    if (c.parts && c.parts.length > 1) {
+      hint.innerHTML = '<ol>' + c.parts.map(function (p) {
+        return '<li>' + esc(p) + '</li>';
+      }).join('') + '</ol>';
+      hint.classList.remove('hidden');
+    } else {
+      hint.classList.add('hidden');
+    }
+
+    $('#transcript').textContent = '';
+    $('#transcript').classList.remove('has-text');
+    $('#feedback').className = 'feedback hidden';
+    $('#feedback').innerHTML = '';
+    setMic(false);
+
+    if (session.mode === 'handsfree') return runHandsFree(c);
+
+    var spoken = speakPrompt(c);
+    if (settings.autolisten && PTSpeech.canListen) {
+      spoken.then(function () {
+        if (session && currentCard() === c && !answered) startListening();
+      });
+    }
+  }
+
+  function speakPrompt(c) {
+    var text = c.prompt;
+    if (session.mode === 'teachback') {
+      text = 'Explain this in your own words. ' + text;
+    }
+    return PTSpeech.speak(text, { mute: !settings.tts, rate: settings.rate });
+  }
+
+  // ── listening ───────────────────────────────────────────
+  var heard = '';
+
+  function setMic(on) {
+    var btn = $('#mic-btn');
+    btn.classList.toggle('listening', on);
+    $('#pulse').classList.toggle('on', on);
+    $('#mic-label').textContent = on ? 'Listening — tap when done'
+      : PTSpeech.canListen ? 'Tap to answer' : 'Speech not supported here';
+    btn.classList.toggle('disabled', !PTSpeech.canListen);
+  }
+
+  /* Trailing verbal commands. Requiring them at the END lets a sentence like
+   * "…and that's it" close the answer without eating words mid-thought. */
+  var COMMANDS = [
+    { re: /\b(that'?s it|i'?m done|done)$/i, act: 'submit' },
+    { re: /\b(next|next question)$/i, act: 'submit' },
+    { re: /\b(repeat|say (that )?again|repeat that)$/i, act: 'repeat' },
+    { re: /\b(show (me )?the answer|i don'?t know|no idea|skip)$/i, act: 'reveal' }
+  ];
+
+  function detectCommand(text) {
+    var t = text.trim().replace(/[.?!,]+$/, '');
+    for (var i = 0; i < COMMANDS.length; i++) {
+      if (COMMANDS[i].re.test(t)) {
+        return { act: COMMANDS[i].act, rest: t.replace(COMMANDS[i].re, '').trim() };
+      }
+    }
+    return null;
+  }
+
+  function startListening() {
+    if (!PTSpeech.canListen || listener) return;
+    heard = '';
+    setMic(true);
+    listener = PTSpeech.listen({
+      onUpdate: function (text, hasFinal) {
+        heard = text;
+        var t = $('#transcript');
+        t.textContent = text;
+        t.classList.toggle('has-text', !!text);
+
+        if (!hasFinal) return;
+        var cmd = detectCommand(text);
+        if (!cmd) return;
+        heard = cmd.rest;
+        t.textContent = cmd.rest;
+        if (cmd.act === 'submit') submitAnswer();
+        else if (cmd.act === 'repeat') { stopListening(); repeatPrompt(); }
+        else if (cmd.act === 'reveal') { stopListening(); revealAnswer(); }
+      },
+      onError: function (err) {
+        setMic(false);
+        listener = null;
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          $('#transcript').textContent =
+            'Microphone blocked. Allow mic access, or type/tap through instead.';
+        }
+      }
+    });
+    if (!listener.supported) { listener = null; setMic(false); }
+  }
+
+  function stopListening() {
+    if (listener) { listener.stop(); listener = null; }
+    setMic(false);
+  }
+
+  // ── answering ───────────────────────────────────────────
+  function submitAnswer() {
+    if (answered) return;
+    answered = true;
+    stopListening();
+
+    var c = currentCard();
+    var text = heard.trim();
+
+    if (isGraded(c) && session.mode !== 'teachback') {
+      var res = PTGrader.grade(text, c.concepts);
+      renderGraded(c, res);
+      PTSrs.review(c.id, PTSrs.qualityFromScore(res.score, false));
+    } else {
+      renderSelfScore(c, text);
+    }
+  }
+
+  function renderGraded(c, res) {
+    var fb = $('#feedback');
+    fb.className = 'feedback ' + res.verdict;
+
+    var head = { got: 'You covered it.', partial: 'Partly there.',
+                 miss: 'Key pieces missing.', silent: "Didn't catch anything." }[res.verdict];
+
+    var items = c.concepts.map(function (concept, i) {
+      var hit = res.hits.indexOf(i) !== -1;
+      return '<li class="' + (hit ? 'hit' : 'miss') + '">' + esc(concept.label) + '</li>';
+    }).join('');
+
+    fb.innerHTML =
+      '<p class="verdict">' + head + ' &nbsp;<em>' +
+        Math.round(res.score * 100) + '%</em></p>' +
+      '<ul class="concept-list">' + items + '</ul>' +
+      (c.answer ? modelAnswerHtml(c) : '');
+
+    if (settings.tts && res.misses.length) {
+      var missed = res.misses.map(function (i) { return c.concepts[i].label; });
+      PTSpeech.speak('You missed: ' + missed.join(', '),
+        { rate: settings.rate });
+    }
+  }
+
+  function renderSelfScore(c, text) {
+    var fb = $('#feedback');
+    fb.className = 'feedback';
+    fb.innerHTML =
+      '<p class="verdict">How did that go?</p>' +
+      (c.answer ? modelAnswerHtml(c)
+                : '<p class="no-answer-note">No model answer loaded for this ' +
+                  'question yet — check it against your textbook, then rate ' +
+                  'yourself honestly. Your rating still drives when it comes back.</p>') +
+      '<div class="selfscore">' +
+        '<button data-q="5">Nailed it</button>' +
+        '<button data-q="3">Partly</button>' +
+        '<button data-q="1">Missed it</button>' +
+      '</div>';
+
+    Array.prototype.forEach.call(fb.querySelectorAll('.selfscore button'), function (b) {
+      b.addEventListener('click', function () {
+        PTSrs.review(c.id, Number(b.dataset.q));
+        nextCard();
+      });
+    });
+
+    if (c.answer && settings.tts) {
+      PTSpeech.speak(c.answer, { rate: settings.rate });
+    }
+  }
+
+  function modelAnswerHtml(c) {
+    return '<div class="model-answer"><h4>From the text</h4>' +
+      esc(c.answer) + '</div>';
+  }
+
+  function revealAnswer() {
+    if (answered) return;
+    answered = true;
+    stopListening();
+    var c = currentCard();
+    renderSelfScore(c, '');
+  }
+
+  function repeatPrompt() {
+    var c = currentCard();
+    speakPrompt(c).then(function () {
+      if (settings.autolisten && !answered) startListening();
+    });
+  }
+
+  function nextCard() {
+    if (!session) return;
+    session.i++;
+    if (session.i >= session.ids.length) return endSession();
+    presentCard();
+  }
+
+  function endSession() {
+    PTSpeech.stopSpeaking();
+    stopListening();
+    session = null;
+    renderHome();
+    show('home');
+  }
+
+  // ── hands-free ──────────────────────────────────────────
+  /* Eyes-off loop: ask, wait, answer aloud, take a spoken rating, advance.
+   * Nothing here requires looking at or touching the screen. */
+  function runHandsFree(c) {
+    var mine = c;
+    var alive = function () { return session && currentCard() === mine; };
+
+    speakPrompt(c)
+      .then(function () {
+        if (!alive()) return;
+        return listenFor(18000);
+      })
+      .then(function (said) {
+        if (!alive()) return;
+        heard = said || '';
+        $('#transcript').textContent = heard;
+        $('#transcript').classList.toggle('has-text', !!heard);
+
+        if (isGraded(c)) {
+          var res = PTGrader.grade(heard, c.concepts);
+          renderGraded(c, res);
+          PTSrs.review(c.id, PTSrs.qualityFromScore(res.score, false));
+          return PTSpeech.speak('Next.', { rate: settings.rate })
+            .then(function () { if (alive()) nextCard(); });
+        }
+
+        var toRead = c.answer
+          ? 'Here is the answer. ' + c.answer
+          : 'No model answer loaded for this one.';
+        return PTSpeech.speak(toRead, { mute: !settings.tts, rate: settings.rate })
+          .then(function () {
+            if (!alive()) return;
+            return PTSpeech.speak('Got it, or missed it?', { rate: settings.rate });
+          })
+          .then(function () {
+            if (!alive()) return;
+            return listenFor(7000);
+          })
+          .then(function (rating) {
+            if (!alive()) return;
+            var q = /miss|no|nope|didn'?t/i.test(rating || '') ? 1
+                  : /got|yes|yeah|nailed/i.test(rating || '') ? 5 : 3;
+            PTSrs.review(c.id, q);
+            nextCard();
+          });
+      })
+      .catch(function () { /* a dropped mic shouldn't kill the run */ });
+  }
+
+  function listenFor(ms) {
+    return new Promise(function (resolve) {
+      if (!PTSpeech.canListen) return setTimeout(function () { resolve(''); }, ms);
+      var settled = false;
+      heard = '';
+      setMic(true);
+
+      var h = PTSpeech.listen({
+        onUpdate: function (text, hasFinal) {
+          heard = text;
+          $('#transcript').textContent = text;
+          $('#transcript').classList.toggle('has-text', !!text);
+          if (!hasFinal) return;
+          var cmd = detectCommand(text);
+          if (cmd && cmd.act === 'submit') { heard = cmd.rest; finish(); }
+        },
+        onError: function () { finish(); }
+      });
+      listener = h;
+
+      var timer = setTimeout(finish, ms);
+      function finish() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        stopListening();
+        resolve(heard);
+      }
+    });
+  }
+
+  // ── settings screen ─────────────────────────────────────
+  function renderSettings() {
+    $('#set-tts').checked = settings.tts;
+    $('#set-autolisten').checked = settings.autolisten;
+    $('#set-rate').value = settings.rate;
+    $('#rate-val').textContent = Number(settings.rate).toFixed(1) + '×';
+
+    var sel = $('#set-voice');
+    sel.innerHTML = '';
+    var voices = PTSpeech.listVoices();
+    if (!voices.length) {
+      sel.innerHTML = '<option>System default</option>';
+    } else {
+      voices.forEach(function (v) {
+        var o = document.createElement('option');
+        o.value = v.voiceURI;
+        o.textContent = v.name;
+        if (v.voiceURI === settings.voice) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    var notes = [];
+    if (!PTSpeech.canListen) {
+      notes.push('This browser can’t do speech recognition. ' +
+        'Chrome, Edge, or Safari will let you answer out loud; here you can ' +
+        'still tap through and self-rate.');
+    }
+    if (!PTSpeech.canSpeak) notes.push('This browser can’t read questions aloud.');
+    $('#compat-note').textContent = notes.join(' ');
+  }
+
+  // ── wiring ──────────────────────────────────────────────
+  Array.prototype.forEach.call(document.querySelectorAll('.mode-card'), function (b) {
+    b.addEventListener('click', function () { startSession(b.dataset.mode); });
+  });
+
+  $('#chk-all-units').addEventListener('change', function (e) {
+    selectedUnits = e.target.checked ? DECK.units.map(function (u) { return u.id; }) : [];
+    settings.units = selectedUnits;
+    saveSettings();
+    renderHome();
+  });
+
+  $('#mic-btn').addEventListener('click', function () {
+    PTSpeech.prime();
+    if (answered) return;
+    if (listener) submitAnswer();
+    else { PTSpeech.stopSpeaking(); startListening(); }
+  });
+
+  $('#btn-next').addEventListener('click', function () {
+    if (!answered) submitAnswer();
+    else nextCard();
+  });
+  $('#btn-repeat').addEventListener('click', function () {
+    PTSpeech.stopSpeaking();
+    stopListening();
+    repeatPrompt();
+  });
+  $('#btn-reveal').addEventListener('click', revealAnswer);
+
+  $('#btn-home').addEventListener('click', function () {
+    if (session) endSession(); else { renderHome(); show('home'); }
+  });
+  $('#btn-settings').addEventListener('click', function () {
+    renderSettings();
+    show('settings');
+  });
+
+  $('#set-tts').addEventListener('change', function (e) {
+    settings.tts = e.target.checked; saveSettings();
+  });
+  $('#set-autolisten').addEventListener('change', function (e) {
+    settings.autolisten = e.target.checked; saveSettings();
+  });
+  $('#set-rate').addEventListener('input', function (e) {
+    settings.rate = Number(e.target.value);
+    $('#rate-val').textContent = settings.rate.toFixed(1) + '×';
+    saveSettings();
+  });
+  $('#set-voice').addEventListener('change', function (e) {
+    settings.voice = e.target.value;
+    PTSpeech.setVoice(settings.voice);
+    saveSettings();
+    PTSpeech.speak('This is the voice that will read your questions.',
+      { rate: settings.rate });
+  });
+
+  $('#btn-reset').addEventListener('click', function () {
+    if (confirm('Erase all progress and start over?')) {
+      PTSrs.reset();
+      renderHome();
+    }
+  });
+  $('#btn-export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(PTSrs.raw(), null, 2)],
+      { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ces-study-progress.json';
+    a.click();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!session || e.target.matches('input, select, textarea')) return;
+    if (e.code === 'Space') { e.preventDefault(); $('#mic-btn').click(); }
+    if (e.code === 'Enter') { e.preventDefault(); $('#btn-next').click(); }
+  });
+
+  if (settings.voice) PTSpeech.setVoice(settings.voice);
+  renderHome();
+  show('home');
+})();
+
+</script>
+</body>
+</html>

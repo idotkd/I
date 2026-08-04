@@ -25,6 +25,10 @@
   --pad: 20px;
 }
 
+/* Dark tokens live in one place and get applied three ways: the OS
+   preference, and an explicit data-theme on the root, which a host page's
+   theme toggle stamps and which must beat the media query in both
+   directions. Only tokens are redefined — components never restyle here. */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f1319;
@@ -39,6 +43,34 @@
     --bad: #e98080;
     --bad-soft: #301a1c;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1319;
+  --surface: #171d26;
+  --ink: #e9edf3;
+  --ink-soft: #97a1b0;
+  --line: #262e3a;
+  --accent: #6fcfae;
+  --accent-soft: #16302a;
+  --warn: #e2a06a;
+  --warn-soft: #2e2318;
+  --bad: #e98080;
+  --bad-soft: #301a1c;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #14181f;
+  --ink-soft: #5b6472;
+  --line: #e3e5e9;
+  --accent: #2f6f5e;
+  --accent-soft: #e6f1ed;
+  --warn: #b4531a;
+  --warn-soft: #fdf0e6;
+  --bad: #a83232;
+  --bad-soft: #fbeaea;
 }
 
 * { box-sizing: border-box; }

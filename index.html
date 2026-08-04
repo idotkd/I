@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corrective Exercise — Say It Out Loud</title>
+<meta name="description" content="Verbal study app for the ISSA Corrective Exercise Specialist workbook.">
+<meta name="theme-color" content="#0f1418">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🗣️</span>
+    <span class="brand-text">Say It Out Loud<small>ISSA Corrective Exercise Specialist</small></span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-view="home" role="tab">Study</button>
+    <button class="tab" data-view="recite" role="tab">Recite</button>
+    <button class="tab" data-view="drive" role="tab">Hands-free</button>
+    <button class="tab" data-view="browse" role="tab">Browse</button>
+  </nav>
+  <button class="icon-btn" id="openSettings" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section class="view is-active" id="view-home">
+    <div class="hero">
+      <h1>What do you want to say out loud today?</h1>
+      <p class="sub">Pick your units, then talk. The app listens, checks your answer against the key points, and tells you what you left out.</p>
+    </div>
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Build a session</h2>
+        <div class="panel-actions">
+          <button class="link-btn" id="selectAll">All</button>
+          <button class="link-btn" id="selectNone">None</button>
+        </div>
+      </div>
+
+      <div class="unit-grid" id="unitGrid"></div>
+
+      <div class="session-config">
+        <label class="field">
+          <span>Which questions</span>
+          <select id="filterMode">
+            <option value="due">Due for review (spaced repetition)</option>
+            <option value="all">Everything in the selected units</option>
+            <option value="weak">Weakest first (lowest scores)</option>
+            <option value="new">Only ones I haven't tried</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Length</span>
+          <select id="sessionLen">
+            <option value="5">5 questions</option>
+            <option value="10" selected>10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="0">Everything selected</option>
+          </select>
+        </label>
+        <label class="field checkbox">
+          <input type="checkbox" id="shuffle" checked>
+          <span>Shuffle</span>
+        </label>
+      </div>
+
+      <div class="start-row">
+        <button class="btn btn-primary btn-lg" id="startRecite">Start reciting</button>
+        <button class="btn btn-ghost btn-lg" id="startDrive">Hands-free mode</button>
+      </div>
+      <p class="hint" id="poolHint"></p>
+    </div>
+
+    <div class="panel compact" id="supportPanel"></div>
+  </section>
+
+  <!-- ============ RECITE ============ -->
+  <section class="view" id="view-recite">
+    <div class="session-bar">
+      <button class="icon-btn" id="quitRecite" title="End session">✕</button>
+      <div class="progress-track"><div class="progress-fill" id="reciteProgress"></div></div>
+      <span class="counter" id="reciteCounter">0 / 0</span>
+    </div>
+
+    <article class="card" id="reciteCard">
+      <div class="card-tag" id="reciteUnit">Unit</div>
+      <h2 class="question" id="reciteQuestion">Question</h2>
+
+      <div class="mic-zone">
+        <button class="mic" id="micBtn" aria-label="Start speaking">
+          <span class="mic-icon">🎙</span>
+          <span class="mic-rings"></span>
+        </button>
+        <div class="mic-label" id="micLabel">Tap the mic and answer out loud</div>
+        <div class="level-meter" id="levelMeter" hidden><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="transcript" id="transcript" hidden>
+        <div class="transcript-head">What I heard</div>
+        <p id="transcriptText"></p>
+      </div>
+
+      <div class="typed-fallback" id="typedFallback" hidden>
+        <label for="typedAnswer">Type your answer instead</label>
+        <textarea id="typedAnswer" rows="4" placeholder="Speak-to-text isn't available in this browser — type your answer here and press Check."></textarea>
+      </div>
+
+      <div class="row-actions">
+        <button class="btn btn-ghost" id="repeatBtn">🔊 Repeat question</button>
+        <button class="btn" id="checkBtn">Check my answer</button>
+        <button class="btn btn-ghost" id="revealBtn">Show answer</button>
+        <button class="btn btn-ghost" id="skipBtn">Skip →</button>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="score-head">
+          <div class="score-ring" id="scoreRing"><span id="scorePct">0%</span></div>
+          <div class="score-copy">
+            <strong id="scoreVerdict">—</strong>
+            <span id="scoreDetail"></span>
+          </div>
+        </div>
+
+        <div class="keypoints" id="keypoints"></div>
+
+        <details class="model-answer" id="modelAnswerWrap">
+          <summary>Model answer</summary>
+          <div id="modelAnswer"></div>
+          <p class="verify-note" id="verifyNote" hidden></p>
+          <button class="btn btn-ghost btn-sm" id="speakAnswerBtn">🔊 Read it to me</button>
+        </details>
+
+        <div class="rate-row">
+          <span class="rate-label">How did that feel?</span>
+          <button class="btn btn-rate again" data-rate="again">Again</button>
+          <button class="btn btn-rate hard" data-rate="hard">Shaky</button>
+          <button class="btn btn-rate good" data-rate="good">Good</button>
+          <button class="btn btn-rate easy" data-rate="easy">Nailed it</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="session-done" id="reciteDone" hidden>
+      <h2>Session complete</h2>
+      <div class="summary" id="reciteSummary"></div>
+      <div class="row-actions center">
+        <button class="btn btn-primary" id="againBtn">Another round</button>
+        <button class="btn btn-ghost" id="homeBtn">Back to study</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRIVE / HANDS-FREE ============ -->
+  <section class="view" id="view-drive">
+    <div class="drive-shell">
+      <div class="drive-status" id="driveStatus">Ready</div>
+      <div class="drive-question" id="driveQuestion">Press start and put the phone down.</div>
+
+      <div class="drive-orb" id="driveOrb" data-state="idle">
+        <span class="orb-core"></span>
+      </div>
+
+      <div class="drive-transcript" id="driveTranscript"></div>
+
+      <div class="drive-controls">
+        <button class="btn btn-primary btn-lg" id="driveToggle">Start</button>
+        <button class="btn btn-ghost" id="driveSkip">Skip</button>
+        <button class="btn btn-ghost" id="driveQuit">End</button>
+      </div>
+
+      <p class="drive-help">
+        Say <b>"repeat"</b> to hear it again · <b>"skip"</b> to move on ·
+        <b>"answer"</b> to hear the model answer · <b>"stop"</b> to pause.
+        Otherwise just answer — it advances on its own after you stop talking.
+      </p>
+      <div class="drive-counter" id="driveCounter"></div>
+    </div>
+  </section>
+
+  <!-- ============ BROWSE ============ -->
+  <section class="view" id="view-browse">
+    <div class="browse-head">
+      <input type="search" id="browseSearch" placeholder="Search questions and answers…" autocomplete="off">
+      <select id="browseUnit"><option value="">All units</option></select>
+    </div>
+    <div id="browseList" class="browse-list"></div>
+  </section>
+
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="settingsDrawer" hidden aria-label="Settings">
+  <div class="drawer-head">
+    <h2>Settings</h2>
+    <button class="icon-btn" id="closeSettings" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body">
+    <label class="field">
+      <span>Voice</span>
+      <select id="voiceSelect"></select>
+    </label>
+    <label class="field">
+      <span>Speaking rate <b id="rateVal">1.0×</b></span>
+      <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1">
+    </label>
+    <label class="field">
+      <span>Pause before it stops listening <b id="silenceVal">2.5s</b></span>
+      <input type="range" id="silenceRange" min="1.5" max="6" step="0.5" value="2.5">
+    </label>
+    <label class="field checkbox">
+      <input type="checkbox" id="optSpeakQuestion" checked>
+      <span>Read questions aloud</span>
+    </label>
+    <label class="field checkbox">
+      <input type="checkbox" id="optSpeakFeedback" checked>
+      <span>Speak the feedback after each answer</span>
+    </label>
+    <label class="field checkbox">
+      <input type="checkbox" id="optAutoAdvance">
+      <span>Auto-advance after checking (Recite mode)</span>
+    </label>
+    <label class="field checkbox">
+      <input type="checkbox" id="optStrict">
+      <span>Strict scoring (require more precision)</span>
+    </label>
+
+    <hr>
+    <h3>Your data</h3>
+    <p class="muted">Progress lives in this browser only. Nothing is uploaded anywhere.</p>
+    <div class="row-actions">
+      <button class="btn btn-ghost btn-sm" id="exportBtn">Export progress</button>
+      <button class="btn btn-ghost btn-sm" id="importBtn">Import</button>
+      <button class="btn btn-ghost btn-sm danger" id="resetBtn">Reset all progress</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json" hidden>
+
+    <hr>
+    <h3>Keyboard</h3>
+    <ul class="keys">
+      <li><kbd>Space</kbd> start / stop the mic</li>
+      <li><kbd>R</kbd> repeat the question</li>
+      <li><kbd>A</kbd> show the answer</li>
+      <li><kbd>N</kbd> next question</li>
+    </ul>
+
+    <hr>
+    <p class="muted small" id="compatNote"></p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data/00-core.js"></script>
+<script src="js/data/01-intro-u4.js"></script>
+<script src="js/data/02-u5-u8.js"></script>
+<script src="js/data/03-u9-u10.js"></script>
+<script src="js/data/04-u11-u13.js"></script>
+<script src="js/store.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

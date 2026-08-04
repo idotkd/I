@@ -76,8 +76,24 @@ Units without answers still work — they run as teach-back and feed the same
 scheduler. They just can't tell you *which* points you missed.
 
 **Why not all of them:** the textbook PDF is 10.6 MB and the text extractor
-stops partway into Unit 4, so material for Units 5–13 wasn't available. Split
-the textbook into two or three smaller PDFs and the rest can be filled in.
+stops partway into Unit 4 (around printed page 73 of ~255), so material for
+Units 5–13 wasn't available.
+
+### Splitting the textbook
+
+`tools/split-pdf.py` cuts a large PDF into upload-sized parts **without
+destroying the text layer** — which is what "Print → Save as PDF" usually does,
+leaving a file that looks fine but reads as blank.
+
+```bash
+pip install pypdf
+python3 tools/split-pdf.py "Corrective Exercise Full Textbook 2.pdf"
+```
+
+Parts are sized by megabytes rather than page count, because the photo-heavy
+later units are several times denser than the early prose ones. Default target
+is 8 MB per part. Upload the resulting files and the remaining units can be
+filled in.
 
 ### Adding answers
 

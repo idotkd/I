@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>ReciteRx — verbal PT study</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" data-nav="home">
+    <span class="brand-mark">🎙️</span>
+    <span class="brand-name">ReciteRx</span>
+  </button>
+  <nav class="topnav">
+    <button class="navbtn" data-nav="home">Decks</button>
+    <button class="navbtn" data-nav="stats">Progress</button>
+    <button class="navbtn" data-nav="settings">Settings</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ───────────────────────── HOME ───────────────────────── -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <h1>Study out loud.</h1>
+      <p class="sub">Pick a deck, hit start, and answer by speaking. ReciteRx listens, scores what
+        you actually said against the key points, and tells you what you missed.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="btn-due">
+          Start due review <span class="pill" id="due-count">0</span>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="btn-handsfree">Hands-free session</button>
+      </div>
+      <div class="compat" id="compat-note" hidden></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Decks</h2>
+      <div class="modepick" role="group" aria-label="Study mode">
+        <button class="chip chip-on" data-mode="recite">Recite</button>
+        <button class="chip" data-mode="teachback">Teach-back</button>
+        <button class="chip" data-mode="quiz">Quiz</button>
+        <button class="chip" data-mode="cram">Cram</button>
+      </div>
+    </div>
+    <p class="modehint" id="mode-hint"></p>
+
+    <div class="deckgrid" id="deckgrid"></div>
+  </section>
+
+  <!-- ──────────────────────── SESSION ─────────────────────── -->
+  <section class="view" id="view-session" hidden>
+    <div class="sess-top">
+      <button class="btn btn-quiet" id="btn-quit">← End</button>
+      <div class="progressbar"><div class="progressbar-fill" id="sess-progress"></div></div>
+      <div class="sess-count" id="sess-count">0 / 0</div>
+    </div>
+
+    <div class="card-stage">
+      <div class="qmeta">
+        <span class="tag" id="q-deck"></span>
+        <span class="tag tag-dim" id="q-tags"></span>
+      </div>
+
+      <h2 class="question" id="q-text">…</h2>
+
+      <div class="choices" id="q-choices" hidden></div>
+
+      <div class="mic-zone">
+        <button class="mic" id="mic" aria-label="Hold to answer">
+          <span class="mic-ring"></span>
+          <span class="mic-icon">🎙️</span>
+        </button>
+        <div class="mic-state" id="mic-state">Tap the mic and say your answer</div>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+      </div>
+
+      <div class="answer-panel" id="answer-panel" hidden>
+        <div class="score-row">
+          <div class="scorebadge" id="scorebadge">0%</div>
+          <div class="score-copy">
+            <div class="score-title" id="score-title">Nice</div>
+            <div class="score-sub" id="score-sub"></div>
+          </div>
+        </div>
+        <ul class="keylist" id="keylist"></ul>
+        <div class="model-answer">
+          <div class="ma-label">Full answer</div>
+          <div class="ma-body" id="model-answer"></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-label">Override:</span>
+          <button class="btn btn-sm btn-bad"  data-grade="0">Missed</button>
+          <button class="btn btn-sm btn-mid"  data-grade="3">Shaky</button>
+          <button class="btn btn-sm btn-good" data-grade="5">Solid</button>
+        </div>
+      </div>
+
+      <div class="sess-actions">
+        <button class="btn btn-quiet" id="btn-repeat">🔊 Repeat</button>
+        <button class="btn btn-quiet" id="btn-reveal">Show answer</button>
+        <button class="btn btn-quiet" id="btn-type">⌨️ Type instead</button>
+        <button class="btn btn-primary" id="btn-next">Next →</button>
+      </div>
+
+      <div class="typebox" id="typebox" hidden>
+        <textarea id="typed" rows="3" placeholder="Type your answer, then press Enter…"></textarea>
+      </div>
+    </div>
+
+    <details class="voicehelp">
+      <summary>Voice commands</summary>
+      <p>While it's listening you can say: <b>repeat</b>, <b>skip</b>, <b>show answer</b>,
+        <b>next</b>, or <b>stop</b> to end the session.</p>
+    </details>
+  </section>
+
+  <!-- ───────────────────────── DONE ───────────────────────── -->
+  <section class="view" id="view-done" hidden>
+    <div class="done-wrap">
+      <h1 id="done-title">Session complete</h1>
+      <div class="done-stats" id="done-stats"></div>
+      <h3>Worth another pass</h3>
+      <ul class="weaklist" id="done-weak"></ul>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="btn-again">Redo the misses</button>
+        <button class="btn btn-ghost btn-lg" data-nav="home">Back to decks</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── STATS ──────────────────────── -->
+  <section class="view" id="view-stats" hidden>
+    <h1>Progress</h1>
+    <div class="statgrid" id="statgrid"></div>
+    <h2>By deck</h2>
+    <div class="deckstats" id="deckstats"></div>
+    <h2>Weakest cards</h2>
+    <ul class="weaklist" id="weakest"></ul>
+    <div class="danger-zone">
+      <button class="btn btn-quiet" id="btn-export">Export progress</button>
+      <button class="btn btn-quiet" id="btn-import">Import</button>
+      <button class="btn btn-quiet btn-danger" id="btn-reset">Reset all progress</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SETTINGS ─────────────────────── -->
+  <section class="view" id="view-settings" hidden>
+    <h1>Settings</h1>
+
+    <div class="setgroup">
+      <h3>Voice</h3>
+      <label class="row">
+        <span>Read questions aloud</span>
+        <input type="checkbox" id="set-tts" checked>
+      </label>
+      <label class="row">
+        <span>Speak feedback after each answer</span>
+        <input type="checkbox" id="set-ttsfeedback" checked>
+      </label>
+      <label class="row">
+        <span>Voice</span>
+        <select id="set-voice"></select>
+      </label>
+      <label class="row">
+        <span>Speaking rate <output id="rate-out">1.0×</output></span>
+        <input type="range" id="set-rate" min="0.6" max="1.6" step="0.05" value="1">
+      </label>
+      <button class="btn btn-quiet" id="btn-testvoice">Test voice</button>
+    </div>
+
+    <div class="setgroup">
+      <h3>Listening</h3>
+      <label class="row">
+        <span>Auto-start mic after the question is read</span>
+        <input type="checkbox" id="set-automic" checked>
+      </label>
+      <label class="row">
+        <span>Stop listening after silence <output id="sil-out">2.5s</output></span>
+        <input type="range" id="set-silence" min="1" max="8" step="0.5" value="2.5">
+      </label>
+      <label class="row">
+        <span>Auto-advance to next card</span>
+        <input type="checkbox" id="set-autonext" checked>
+      </label>
+      <label class="row">
+        <span>Pause before advancing <output id="adv-out">2.0s</output></span>
+        <input type="range" id="set-advance" min="0.5" max="6" step="0.5" value="2">
+      </label>
+    </div>
+
+    <div class="setgroup">
+      <h3>Grading</h3>
+      <label class="row">
+        <span>Pass threshold <output id="pass-out">70%</output></span>
+        <input type="range" id="set-pass" min="40" max="100" step="5" value="70">
+      </label>
+      <label class="row">
+        <span>Session length</span>
+        <select id="set-len">
+          <option value="10">10 cards</option>
+          <option value="20" selected>20 cards</option>
+          <option value="30">30 cards</option>
+          <option value="0">Whole deck</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="setgroup">
+      <h3>Adding your own material</h3>
+      <p class="muted">Paste content from your workbook and ReciteRx will turn it into cards.
+        One card per block, <code>Q:</code> and <code>A:</code> lines. Key points go on the
+        <code>A:</code> line separated by <code>;</code> — those are what gets scored.</p>
+      <textarea id="import-text" rows="8" placeholder="Q: Normal end-feel for elbow extension?&#10;A: Hard / bony; bone-on-bone at olecranon&#10;&#10;Q: Grade 3 MMT means what?&#10;A: Full ROM against gravity; no manual resistance"></textarea>
+      <div class="row">
+        <input type="text" id="import-name" placeholder="Deck name (e.g. Week 4 — Shoulder)">
+        <button class="btn btn-primary" id="btn-makedeck">Create deck</button>
+      </div>
+      <div id="import-status" class="muted"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/store.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/speech.js"></script>
+<script src="content/_registry.js"></script>
+<script src="content/rom-goniometry.js"></script>
+<script src="content/mmt-strength.js"></script>
+<script src="content/special-tests.js"></script>
+<script src="content/anatomy-muscles.js"></script>
+<script src="content/neuro.js"></script>
+<script src="content/cardiopulm.js"></script>
+<script src="content/gait-devices.js"></script>
+<script src="content/outcome-measures.js"></script>
+<script src="content/healing-modalities.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

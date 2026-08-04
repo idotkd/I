@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PT Study — Verbal Recall Trainer</title>
+<meta name="description" content="Speak-aloud study trainer for physical therapy coursework.">
+<meta name="theme-color" content="#0f1720">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#127908;</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="homeBtn" type="button">
+    <span class="brand-mark" aria-hidden="true">🎙</span>
+    <span class="brand-text">PT&nbsp;Verbal&nbsp;Recall</span>
+  </button>
+  <div class="topbar-actions">
+    <span id="dueBadge" class="badge" hidden></span>
+    <button id="themeBtn" class="icon-btn" type="button" title="Toggle light / dark" aria-label="Toggle light or dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 4V2M12 22v-2M4 12H2m20 0h-2M6 6L4.6 4.6M19.4 19.4 18 18M18 6l1.4-1.4M4.6 19.4 6 18"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ SETUP ============ -->
+  <section id="setupView" class="view">
+    <div class="hero">
+      <h1>Study out loud.</h1>
+      <p class="lede">
+        The app reads a prompt, you answer <em>by speaking</em>, and it scores what you
+        actually said against the key concepts. Say it, don't just recognise it.
+      </p>
+    </div>
+
+    <div id="micWarning" class="notice notice-warn" hidden></div>
+
+    <div class="panel">
+      <h2 class="panel-title">1 · What are you studying?</h2>
+      <div id="deckList" class="deck-grid"><!-- injected --></div>
+      <div class="row-actions">
+        <button class="link-btn" id="selectAllDecks" type="button">Select all</button>
+        <button class="link-btn" id="selectNoneDecks" type="button">Clear</button>
+        <button class="link-btn" id="selectDueDecks" type="button">Only what's due</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">2 · How do you want to be drilled?</h2>
+      <div class="mode-grid" id="modeList"><!-- injected --></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">3 · Session settings</h2>
+      <div class="settings-grid">
+        <label class="field">
+          <span class="field-label">Questions this session</span>
+          <select id="sessionLength">
+            <option value="10">10 — quick hit</option>
+            <option value="20" selected>20 — standard</option>
+            <option value="40">40 — long haul</option>
+            <option value="0">Everything due</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Card order</span>
+          <select id="cardOrder">
+            <option value="srs" selected>Smart (spaced repetition)</option>
+            <option value="random">Shuffle</option>
+            <option value="weakest">Weakest first</option>
+            <option value="sequential">Workbook order</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Reading voice</span>
+          <select id="voiceSelect"><option>Loading…</option></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Speaking pace</span>
+          <input type="range" id="rateRange" min="0.6" max="1.4" step="0.05" value="1">
+          <output id="rateOut" class="field-hint">1.00×</output>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="optReadAloud" checked><span>Read prompts aloud</span></label>
+        <label class="toggle"><input type="checkbox" id="optReadAnswer" checked><span>Read the answer back after each card</span></label>
+        <label class="toggle"><input type="checkbox" id="optHandsFree" checked><span>Hands-free (auto-advance)</span></label>
+        <label class="toggle"><input type="checkbox" id="optStrict"><span>Strict scoring</span></label>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button id="startBtn" class="btn btn-primary btn-lg" type="button">Start session</button>
+      <span id="startSummary" class="field-hint"></span>
+    </div>
+  </section>
+
+  <!-- ============ STUDY ============ -->
+  <section id="studyView" class="view" hidden>
+    <div class="study-head">
+      <button id="quitBtn" class="link-btn" type="button">← End session</button>
+      <div class="progress-wrap" role="progressbar" aria-label="Session progress">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressText" class="field-hint">0 / 0</span>
+      </div>
+      <span id="streakChip" class="chip" hidden></span>
+    </div>
+
+    <article class="card" id="card">
+      <div class="card-meta">
+        <span id="cardDeck" class="tag"></span>
+        <span id="cardMode" class="tag tag-quiet"></span>
+      </div>
+
+      <h2 id="promptText" class="prompt"></h2>
+
+      <div id="choicesWrap" class="choices" hidden></div>
+
+      <div class="mic-zone">
+        <button id="micBtn" class="mic" type="button" aria-label="Hold to answer by voice">
+          <svg class="mic-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+         stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+      <path d="M5 10.5a7 7 0 0 0 14 0"></path>
+      <line x1="12" y1="17.5" x2="12" y2="21"></line>
+      <line x1="8.5" y1="21" x2="15.5" y2="21"></line>
+    </svg>
+          <span class="mic-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <p id="micHint" class="mic-hint">Tap the mic and say your answer</p>
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+      </div>
+
+      <div class="answer-tools">
+        <button id="typeToggle" class="link-btn" type="button">Type instead</button>
+        <button id="hintBtn" class="link-btn" type="button">Hint</button>
+        <button id="skipBtn" class="link-btn" type="button">Skip</button>
+      </div>
+
+      <div id="typeWrap" class="type-wrap" hidden>
+        <textarea id="typeInput" rows="3" placeholder="Type your answer, then press Enter…"></textarea>
+      </div>
+
+      <div id="hintBox" class="notice notice-hint" hidden></div>
+
+      <button id="submitBtn" class="btn btn-primary" type="button">Check my answer</button>
+
+      <!-- feedback -->
+      <div id="feedback" class="feedback" hidden>
+        <div class="score-head">
+          <span id="scoreVerdict" class="verdict"></span>
+          <span id="scorePct" class="score-pct"></span>
+        </div>
+        <div id="scoreIssue" class="notice notice-warn" hidden></div>
+        <div id="keywordChips" class="kw-chips"></div>
+        <div class="model-answer">
+          <h3>Model answer</h3>
+          <p id="answerText"></p>
+          <p id="answerNote" class="note" hidden></p>
+        </div>
+        <div class="self-grade">
+          <span class="field-hint">Scoring is keyword-based — override it if it got you wrong:</span>
+          <div class="grade-btns">
+            <button class="btn btn-ghost grade" data-grade="0" type="button">Missed it</button>
+            <button class="btn btn-ghost grade" data-grade="3" type="button">Shaky</button>
+            <button class="btn btn-ghost grade" data-grade="5" type="button">Nailed it</button>
+          </div>
+        </div>
+        <button id="nextBtn" class="btn btn-primary" type="button">Next card →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="resultsView" class="view" hidden>
+    <h1 class="results-title">Session complete</h1>
+    <div class="stat-row">
+      <div class="stat"><span id="statScore" class="stat-num">—</span><span class="stat-label">Average recall</span></div>
+      <div class="stat"><span id="statCount" class="stat-num">—</span><span class="stat-label">Cards answered</span></div>
+      <div class="stat"><span id="statStreak" class="stat-num">—</span><span class="stat-label">Best streak</span></div>
+      <div class="stat"><span id="statTime" class="stat-num">—</span><span class="stat-label">Time</span></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Bring these back tomorrow</h2>
+      <ul id="weakList" class="weak-list"></ul>
+    </div>
+
+    <div class="cta-row">
+      <button id="againBtn" class="btn btn-primary" type="button">Study the weak ones</button>
+      <button id="homeBtn2" class="btn btn-ghost" type="button">Back to setup</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- content packs: each registers itself into PTContent -->
+<script src="src/content.js"></script>
+<script src="content/msk-exam.js"></script>
+<script src="content/neuro-screen.js"></script>
+<script src="content/special-tests.js"></script>
+<script src="content/gait-biomechanics.js"></script>
+<script src="content/cardiopulm.js"></script>
+<script src="content/anatomy-muscles.js"></script>
+<script src="content/modalities-exercise.js"></script>
+
+<!-- engine -->
+<script src="src/scoring.js"></script>
+<script src="src/speech.js"></script>
+<script src="src/srs.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

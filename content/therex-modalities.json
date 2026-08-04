@@ -1,0 +1,178 @@
+{
+  "id": "therex",
+  "topic": "Ther-ex & modalities",
+  "cards": [
+    {
+      "id": "tx-tissue-healing",
+      "prompt": "Name the phases of tissue healing, their approximate timeframes, and the treatment priority in each.",
+      "answer": "The inflammatory phase runs from injury to about day 4 to 6, where the priority is protection, pain control and edema management. The proliferative or fibroblastic phase runs from about day 3 to week 3 or 6, where the priority is controlled motion to guide collagen alignment without overloading. The maturation or remodelling phase runs from about week 3 out to a year or more, where the priority is progressive loading, strengthening and return to function.",
+      "concepts": [
+        { "label": "inflammatory phase, first few days", "any": ["inflammatory", "inflammation", "first few days", "day 4", "acute"] },
+        { "label": "protect and control pain and edema early", "any": ["protection", "edema", "swelling", "pain control", "rest"] },
+        { "label": "proliferative or fibroblastic phase", "any": ["proliferative", "fibroblastic", "repair phase"] },
+        { "label": "controlled motion guides collagen alignment", "any": ["controlled motion", "collagen alignment", "gentle motion", "align"] },
+        { "label": "maturation or remodelling phase", "any": ["maturation", "remodeling", "remodelling"] },
+        { "label": "progressive loading late", "any": ["progressive loading", "strengthening", "progressive overload", "return to function"] }
+      ]
+    },
+    {
+      "id": "tx-overload",
+      "prompt": "State the SAID principle and the principle of progressive overload.",
+      "answer": "SAID stands for Specific Adaptation to Imposed Demands — the body adapts specifically to the type of stress placed on it, so training must resemble the target task. Progressive overload means that to keep adapting, the demand must be increased over time beyond what the tissue is accustomed to, by manipulating intensity, volume, frequency or complexity.",
+      "concepts": [
+        { "label": "SAID — specific adaptation to imposed demands", "any": ["specific adaptation to imposed demands", "said principle", "specific adaptation"] },
+        { "label": "adaptation is specific to the demand", "any": ["specific", "specificity", "resembles the task", "task specific"] },
+        { "label": "overload means demand beyond what tissue is accustomed to", "any": ["overload", "beyond normal", "greater than accustomed", "increase the demand"] },
+        { "label": "progress intensity, volume, frequency or complexity", "any": ["intensity", "volume", "frequency", "sets and reps"] }
+      ]
+    },
+    {
+      "id": "tx-strength-endurance",
+      "prompt": "How do you prescribe for strength, hypertrophy, power and endurance?",
+      "answer": "For strength, load at roughly 80 percent or more of one repetition maximum for 1 to 6 repetitions and 2 to 6 sets, with long rests of 2 to 5 minutes. For hypertrophy, 67 to 85 percent for 6 to 12 repetitions with 30 to 90 second rests. For power, lighter loads of 30 to 60 percent moved quickly for 3 to 6 repetitions. For muscular endurance, under 67 percent for 15 or more repetitions with short rests under 30 seconds.",
+      "concepts": [
+        { "label": "strength — heavy load, low reps", "any": ["80 percent", "1 to 6 reps", "heavy", "low reps", "high load"] },
+        { "label": "hypertrophy — moderate load, 6 to 12 reps", "any": ["6 to 12", "8 to 12", "hypertrophy moderate"] },
+        { "label": "power — light load moved fast", "any": ["power", "fast", "velocity", "explosive", "30 to 60"] },
+        { "label": "endurance — light load, 15 or more reps, short rest", "any": ["15 reps", "high reps", "endurance light", "short rest"] },
+        { "label": "rest intervals scale with load", "any": ["rest", "recovery", "2 to 5 minutes", "30 seconds"] }
+      ]
+    },
+    {
+      "id": "tx-contraction-types",
+      "prompt": "Define isometric, concentric, eccentric and isokinetic contractions, and state which generates the most force.",
+      "answer": "Isometric means tension develops with no change in muscle length or joint angle. Concentric means the muscle shortens while producing tension. Eccentric means the muscle lengthens under tension, controlling a load. Isokinetic means movement at a constant angular velocity with accommodating resistance, which requires a dynamometer. Eccentric contractions generate the greatest force for a given effort and cause the most delayed onset muscle soreness.",
+      "concepts": [
+        { "label": "isometric — no change in length", "any": ["isometric", "no change in length", "static"] },
+        { "label": "concentric — muscle shortens", "any": ["concentric", "shortens", "shortening"] },
+        { "label": "eccentric — muscle lengthens under tension", "any": ["eccentric", "lengthens", "lengthening", "controlled lowering"] },
+        { "label": "isokinetic — constant velocity, accommodating resistance", "any": ["isokinetic", "constant velocity", "accommodating resistance", "dynamometer"] },
+        { "label": "eccentric produces the most force", "any": ["eccentric greatest", "eccentric most force", "eccentric strongest"] },
+        { "label": "eccentric causes the most DOMS", "any": ["doms", "delayed onset", "soreness"], "required": false }
+      ]
+    },
+    {
+      "id": "tx-cryo-effects",
+      "prompt": "What are the physiological effects of cryotherapy, and what are its contraindications?",
+      "answer": "Cryotherapy causes vasoconstriction, decreases metabolic rate and secondary hypoxic injury, reduces nerve conduction velocity and muscle spasm, and provides analgesia. Contraindications include cold urticaria or hypersensitivity, cryoglobulinaemia, paroxysmal cold haemoglobinuria, Raynaud's phenomenon, impaired circulation such as peripheral vascular disease, and areas of impaired sensation or over regenerating nerves.",
+      "concepts": [
+        { "label": "vasoconstriction", "any": ["vasoconstriction", "constricts", "decreased blood flow"] },
+        { "label": "decreased metabolic rate limits secondary injury", "any": ["metabolic rate", "secondary injury", "secondary hypoxic", "metabolism"] },
+        { "label": "decreased nerve conduction velocity and spasm", "any": ["nerve conduction", "spasm", "analgesia", "pain relief"] },
+        { "label": "contraindicated with cold hypersensitivity or urticaria", "any": ["cold urticaria", "hypersensitivity", "cold allergy"] },
+        { "label": "contraindicated with Raynaud's", "any": ["raynaud", "raynauds"] },
+        { "label": "contraindicated with impaired circulation or sensation", "any": ["impaired circulation", "peripheral vascular", "impaired sensation", "anesthetic"] }
+      ]
+    },
+    {
+      "id": "tx-thermo-effects",
+      "prompt": "What are the effects and contraindications of superficial heat?",
+      "answer": "Heat produces vasodilation and increased blood flow, increased metabolic rate, increased tissue extensibility, decreased pain and muscle spasm, and mild sedation. It is contraindicated over acute inflammation or an acute injury, active bleeding or haemorrhage, malignancy, deep vein thrombosis, impaired sensation or cognition, and over areas of impaired circulation.",
+      "concepts": [
+        { "label": "vasodilation and increased blood flow", "any": ["vasodilation", "increased blood flow", "dilates"] },
+        { "label": "increased tissue extensibility", "any": ["extensibility", "elasticity", "stretch", "collagen extensibility"] },
+        { "label": "decreased pain and muscle spasm", "any": ["pain", "spasm", "relaxation"] },
+        { "label": "contraindicated in acute inflammation or injury", "any": ["acute inflammation", "acute injury", "acute"] },
+        { "label": "contraindicated with bleeding, DVT or malignancy", "any": ["bleeding", "hemorrhage", "dvt", "thrombosis", "malignancy", "cancer"] },
+        { "label": "contraindicated with impaired sensation", "any": ["impaired sensation", "sensory loss", "cannot report"] }
+      ],
+      "note": "Superficial heat penetrates only about 1–2 cm — for deeper tissue you need ultrasound or diathermy."
+    },
+    {
+      "id": "tx-ultrasound",
+      "prompt": "How do you select ultrasound parameters for thermal versus non-thermal effects?",
+      "answer": "Frequency sets depth: 1 megahertz penetrates about 3 to 5 centimetres for deeper tissue, while 3 megahertz treats superficially at about 1 to 2 centimetres. Continuous duty cycle produces thermal effects. Pulsed at a 20 percent duty cycle or lower produces non-thermal effects such as cavitation and acoustic streaming, used for tissue healing without heating. Treatment area should be no more than two to three times the effective radiating area, typically for 5 to 10 minutes.",
+      "concepts": [
+        { "label": "1 MHz for deep tissue, 3 to 5 cm", "any": ["1 megahertz", "1 mhz", "deep", "3 to 5"] },
+        { "label": "3 MHz for superficial tissue, 1 to 2 cm", "any": ["3 megahertz", "3 mhz", "superficial", "1 to 2"] },
+        { "label": "continuous duty cycle is thermal", "any": ["continuous", "100 percent", "thermal"] },
+        { "label": "pulsed at 20 percent or less is non-thermal", "any": ["pulsed", "20 percent", "non thermal", "nonthermal"] },
+        { "label": "non-thermal effects are cavitation and acoustic streaming", "any": ["cavitation", "acoustic streaming", "microstreaming"], "required": false },
+        { "label": "treatment area limited to 2 to 3 times the ERA", "any": ["effective radiating area", "era", "2 to 3 times"], "required": false }
+      ]
+    },
+    {
+      "id": "tx-tens",
+      "prompt": "Contrast conventional (high-rate) TENS with acupuncture-like (low-rate) TENS.",
+      "answer": "Conventional TENS uses high frequency around 50 to 150 hertz at low intensity with a short pulse duration, producing fast-onset but short-lasting relief through the gate control mechanism. Acupuncture-like TENS uses low frequency around 1 to 10 hertz at high intensity to visible muscle contraction with a longer pulse duration, producing slower-onset but longer-lasting relief through endogenous opioid release.",
+      "concepts": [
+        { "label": "conventional is high frequency, low intensity", "any": ["high frequency", "50 to 150", "100 hertz", "low intensity"] },
+        { "label": "conventional works by gate control", "any": ["gate control", "gate theory", "melzack"] },
+        { "label": "conventional gives fast onset, short duration relief", "any": ["fast onset", "quick", "short lasting", "short duration"] },
+        { "label": "acupuncture-like is low frequency, high intensity", "any": ["low frequency", "1 to 10", "2 to 10 hertz", "high intensity", "muscle contraction"] },
+        { "label": "acupuncture-like works via endogenous opioids", "any": ["opioid", "endorphin", "opiate"] },
+        { "label": "acupuncture-like gives slow onset, long lasting relief", "any": ["slow onset", "long lasting", "longer duration"] }
+      ]
+    },
+    {
+      "id": "tx-estim-contraindications",
+      "prompt": "What are the contraindications to electrical stimulation?",
+      "answer": "Over or near a demand-type cardiac pacemaker or implanted defibrillator, over the carotid sinus, over the pregnant uterus, over an area of active malignancy, over areas of active bleeding or infection, across the chest in a patient with a cardiac arrhythmia, over the anterior neck, and in patients unable to report sensation or provide feedback.",
+      "concepts": [
+        { "label": "cardiac pacemaker or implanted defibrillator", "any": ["pacemaker", "defibrillator", "implanted device"] },
+        { "label": "carotid sinus", "any": ["carotid sinus", "carotid", "anterior neck"] },
+        { "label": "pregnancy, over the uterus", "any": ["pregnant", "pregnancy", "uterus", "abdomen in pregnancy"] },
+        { "label": "active malignancy", "any": ["malignancy", "cancer", "tumor"] },
+        { "label": "across the chest with arrhythmia", "any": ["across the chest", "thorax", "arrhythmia", "cardiac"] },
+        { "label": "impaired sensation or unable to give feedback", "any": ["impaired sensation", "cannot report", "cognitive", "unable to communicate"] }
+      ]
+    },
+    {
+      "id": "tx-joint-mobs",
+      "prompt": "Describe the Maitland mobilization grades and which grades are for pain versus stiffness.",
+      "answer": "Grade 1 is a small-amplitude oscillation at the beginning of range. Grade 2 is a large-amplitude oscillation within the range, not reaching the limit. Grade 3 is a large-amplitude oscillation up to the limit of range. Grade 4 is a small-amplitude oscillation at the limit of range. Grade 5 is a high-velocity, low-amplitude thrust beyond the limit — a manipulation. Grades 1 and 2 are used to modulate pain; grades 3 and 4 are used to increase mobility in stiff joints.",
+      "concepts": [
+        { "label": "grade 1 — small amplitude at the beginning of range", "any": ["grade 1 small", "beginning of range", "small amplitude beginning"] },
+        { "label": "grade 2 — large amplitude within range", "any": ["grade 2 large", "within the range", "midrange"] },
+        { "label": "grade 3 — large amplitude up to the limit", "any": ["grade 3 large", "up to the limit", "into resistance"] },
+        { "label": "grade 4 — small amplitude at the limit", "any": ["grade 4 small", "at the limit", "end range small"] },
+        { "label": "grade 5 — high velocity low amplitude thrust", "any": ["grade 5", "thrust", "manipulation", "high velocity"] },
+        { "label": "grades 1 and 2 for pain", "any": ["1 and 2 pain", "pain modulation", "grades 1 2"] },
+        { "label": "grades 3 and 4 for stiffness and mobility", "any": ["3 and 4 stiffness", "increase mobility", "grades 3 4"] }
+      ]
+    },
+    {
+      "id": "tx-convex-concave",
+      "prompt": "State the convex-concave rule for joint mobilization.",
+      "answer": "If a convex surface moves on a fixed concave surface, the roll and the glide occur in opposite directions, so the mobilizing force is applied opposite to the direction of restricted motion. If a concave surface moves on a fixed convex surface, roll and glide occur in the same direction, so the mobilizing force is applied in the same direction as the restricted motion.",
+      "concepts": [
+        { "label": "convex on concave — roll and glide are opposite", "any": ["convex on concave opposite", "opposite direction", "convex opposite"] },
+        { "label": "concave on convex — roll and glide are the same direction", "any": ["concave on convex same", "same direction", "concave same"] },
+        { "label": "the glide direction determines where you mobilize", "any": ["glide direction", "mobilizing force", "direction of restriction"] }
+      ],
+      "note": "Example: to gain shoulder abduction, the convex humeral head glides inferiorly while the arm rolls superiorly."
+    },
+    {
+      "id": "tx-mcq-us",
+      "type": "mcq",
+      "prompt": "You want non-thermal ultrasound effects to promote healing of a superficial wound margin. Which parameters fit?",
+      "choices": [
+        "1 MHz, continuous duty cycle",
+        "1 MHz, 20% duty cycle",
+        "3 MHz, continuous duty cycle",
+        "3 MHz, 20% duty cycle"
+      ],
+      "correct": 3,
+      "answer": "3 MHz at a 20 percent duty cycle. The 3 MHz frequency confines energy to superficial tissue, and the pulsed 20 percent duty cycle avoids meaningful heating while producing cavitation and acoustic streaming.",
+      "concepts": [{ "label": "3 MHz pulsed at 20 percent", "any": ["3 mhz 20", "3 megahertz pulsed"] }]
+    },
+    {
+      "id": "tx-teachback-lbp",
+      "type": "teachback",
+      "prompt": "Explain how you would examine and manage a patient presenting with acute non-specific low back pain, including your screening and your reasoning for the plan of care.",
+      "answer": "Start by screening for red flags — cauda equina signs such as saddle anesthesia and bowel or bladder change, unexplained weight loss, night pain unrelieved by position, fever, history of cancer, significant trauma, prolonged steroid use, and age over 50 with first onset — because these change the destination from treatment to referral. Then screen for yellow flags: fear-avoidance beliefs, catastrophizing, low mood and job dissatisfaction, which predict chronicity better than imaging does. The examination covers posture and movement observation, active range with repeated movements to identify a directional preference, a neurological screen of myotomes, dermatomes and reflexes, neural tension testing, segmental mobility, and hip and thoracic screening since both refer. Management is guided by classification: for most acute non-specific cases the evidence supports staying active and avoiding bed rest, reassurance and education that hurt does not equal harm, and manual therapy plus exercise matched to the directional preference. Progress from pain modulation to motor control and graded loading, then to functional and work-specific tasks. Imaging is not indicated in the absence of red flags because incidental findings are common and correlate poorly with symptoms.",
+      "concepts": [
+        { "label": "screen red flags including cauda equina", "any": ["red flag", "cauda equina", "saddle", "bowel bladder"] },
+        { "label": "red flags — cancer history, weight loss, night pain, fever", "any": ["weight loss", "night pain", "fever", "cancer", "history of cancer"] },
+        { "label": "screen yellow flags — fear avoidance, catastrophizing", "any": ["yellow flag", "fear avoidance", "catastrophizing", "psychosocial", "beliefs"] },
+        { "label": "neurological screen — myotomes, dermatomes, reflexes", "any": ["myotome", "dermatome", "reflexes", "neuro screen"] },
+        { "label": "repeated movements to find a directional preference", "any": ["repeated movements", "directional preference", "centralization", "mckenzie"] },
+        { "label": "screen the hip and thoracic spine for referral", "any": ["hip", "thoracic", "referral", "screen above and below"] },
+        { "label": "stay active, avoid bed rest", "any": ["stay active", "avoid bed rest", "remain active", "no bed rest"] },
+        { "label": "education that hurt does not equal harm", "any": ["education", "reassurance", "hurt does not equal harm", "pain science"] },
+        { "label": "manual therapy plus exercise", "any": ["manual therapy", "exercise", "mobilization"] },
+        { "label": "imaging not indicated without red flags", "any": ["imaging", "no imaging", "mri", "x ray", "not indicated"] }
+      ]
+    }
+  ]
+}

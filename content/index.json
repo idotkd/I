@@ -1,0 +1,13 @@
+{
+  "name": "PT Study starter content",
+  "note": "General PT board-prep material to make the app usable on day one. Replace or supplement with your own course workbook via the in-app import screen.",
+  "decks": [
+    "msk-special-tests.json",
+    "neuroanatomy.json",
+    "exam-measurement.json",
+    "gait-biomech.json",
+    "neuro-rehab.json",
+    "cardiopulm.json",
+    "therex-modalities.json"
+  ]
+}

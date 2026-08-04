@@ -1,0 +1,187 @@
+{
+  "id": "exam",
+  "topic": "Examination & measurement",
+  "cards": [
+    {
+      "id": "ex-mmt-scale",
+      "prompt": "Describe the manual muscle testing scale from 0 to 5.",
+      "answer": "0 is no contraction. 1 is a flicker or trace of contraction with no movement. 2 is full range with gravity eliminated. 3 is full range against gravity but no added resistance. 4 is full range against gravity with moderate resistance. 5 is full range against gravity with maximal resistance.",
+      "concepts": [
+        { "label": "0 — no contraction", "any": ["0 no contraction", "zero no contraction", "nothing palpable"] },
+        { "label": "1 — trace, flicker only", "any": ["1 trace", "trace", "flicker", "palpable contraction"] },
+        { "label": "2 — full range gravity eliminated", "any": ["gravity eliminated", "gravity minimized", "2 gravity"] },
+        { "label": "3 — full range against gravity, no resistance", "any": ["against gravity", "3 against gravity", "no resistance"] },
+        { "label": "4 — against gravity with moderate resistance", "any": ["moderate resistance", "4 moderate", "some resistance"] },
+        { "label": "5 — against gravity with maximal resistance", "any": ["maximal resistance", "5 normal", "full resistance"] }
+      ],
+      "note": "Grade 3 is the pivot: it's the only grade defined purely by beating gravity."
+    },
+    {
+      "id": "ex-rom-shoulder",
+      "prompt": "Give the normal AROM values for the shoulder.",
+      "answer": "Flexion 0 to 180 degrees. Extension 0 to 60. Abduction 0 to 180. Internal rotation 0 to 70. External rotation 0 to 90.",
+      "concepts": [
+        { "label": "flexion 180", "any": ["flexion 180", "180 flexion", "180"] },
+        { "label": "extension 60", "any": ["extension 60", "60 extension"] },
+        { "label": "abduction 180", "any": ["abduction 180", "180 abduction"] },
+        { "label": "internal rotation 70", "any": ["internal rotation 70", "70 internal"] },
+        { "label": "external rotation 90", "any": ["external rotation 90", "90 external"] }
+      ]
+    },
+    {
+      "id": "ex-rom-lower",
+      "prompt": "Give the normal AROM values for the hip, knee and ankle.",
+      "answer": "Hip flexion 0 to 120 degrees, extension 0 to 30, abduction 0 to 45, adduction 0 to 30, internal and external rotation 0 to 45 each. Knee flexion 0 to 135. Ankle dorsiflexion 0 to 20 and plantarflexion 0 to 50.",
+      "concepts": [
+        { "label": "hip flexion 120", "any": ["hip flexion 120", "120"] },
+        { "label": "hip extension 30", "any": ["hip extension 30", "30 extension"] },
+        { "label": "hip abduction 45", "any": ["abduction 45", "45 abduction"] },
+        { "label": "knee flexion 135", "any": ["knee flexion 135", "135"] },
+        { "label": "ankle dorsiflexion 20", "any": ["dorsiflexion 20", "20 dorsiflexion"] },
+        { "label": "ankle plantarflexion 50", "any": ["plantarflexion 50", "50 plantarflexion"] }
+      ]
+    },
+    {
+      "id": "ex-end-feels",
+      "prompt": "Name the normal end feels and give an example of each.",
+      "answer": "Soft tissue approximation, such as knee flexion where the calf meets the thigh. Capsular or firm, such as shoulder external rotation. Bony or hard, such as elbow extension where olecranon meets fossa.",
+      "concepts": [
+        { "label": "soft tissue approximation — knee flexion", "any": ["soft tissue approximation", "soft", "knee flexion"] },
+        { "label": "capsular or firm — shoulder external rotation", "any": ["capsular", "firm", "tissue stretch", "external rotation"] },
+        { "label": "bony or hard — elbow extension", "any": ["bony", "hard", "elbow extension", "bone to bone"] }
+      ]
+    },
+    {
+      "id": "ex-abnormal-end-feels",
+      "prompt": "Name four abnormal end feels and what each suggests.",
+      "answer": "Empty end feel, where the patient stops you because of pain before any tissue resistance, suggests serious pathology such as infection or a tumour. Springy block suggests a meniscal tear or loose body. Muscle spasm, an abrupt hard stop with pain, suggests acute injury or instability. A boggy end feel suggests joint effusion.",
+      "concepts": [
+        { "label": "empty — pain stops the motion, suggests serious pathology", "any": ["empty", "pain before resistance", "no resistance felt"] },
+        { "label": "springy block — meniscal tear or loose body", "any": ["springy", "spring block", "meniscus", "loose body", "internal derangement"] },
+        { "label": "muscle spasm — acute injury or instability", "any": ["spasm", "muscle guarding"] },
+        { "label": "boggy — joint effusion or swelling", "any": ["boggy", "effusion", "edema", "swelling"] }
+      ]
+    },
+    {
+      "id": "ex-capsular-patterns",
+      "prompt": "Give the capsular pattern for the shoulder, hip and knee.",
+      "answer": "Shoulder: external rotation is most limited, then abduction, then internal rotation. Hip: flexion, abduction and internal rotation are limited, with internal rotation usually most restricted. Knee: flexion is more limited than extension.",
+      "concepts": [
+        { "label": "shoulder — ER > ABD > IR", "any": ["external rotation abduction internal rotation", "er abduction ir", "external rotation most limited"] },
+        { "label": "hip — flexion, abduction, internal rotation limited", "any": ["hip internal rotation", "flexion abduction internal rotation"] },
+        { "label": "knee — flexion more limited than extension", "any": ["flexion more than extension", "flexion greater than extension", "knee flexion limited"] }
+      ]
+    },
+    {
+      "id": "ex-vitals",
+      "prompt": "Give the normal adult resting values for heart rate, blood pressure, respiratory rate and oxygen saturation.",
+      "answer": "Heart rate 60 to 100 beats per minute. Blood pressure less than 120 over 80, with hypertension defined at 130 over 80 or above. Respiratory rate 12 to 20 breaths per minute. Oxygen saturation 95 to 100 percent.",
+      "concepts": [
+        { "label": "heart rate 60–100", "any": ["60 100", "60 to 100", "60 and 100"] },
+        { "label": "blood pressure below 120/80", "any": ["120 80", "120 over 80"] },
+        { "label": "respiratory rate 12–20", "any": ["12 20", "12 to 20"] },
+        { "label": "oxygen saturation 95–100%", "any": ["95 100", "95 to 100", "above 95", "95 percent"] }
+      ]
+    },
+    {
+      "id": "ex-exercise-termination",
+      "prompt": "Name the absolute indications for terminating an exercise test or session.",
+      "answer": "A drop in systolic blood pressure of more than 10 millimetres of mercury below baseline despite increasing workload, moderate to severe angina, increasing nervous system symptoms such as ataxia or near-syncope, signs of poor perfusion including cyanosis or pallor, ST elevation, sustained ventricular tachycardia, the patient's request to stop, and technical failure of monitoring.",
+      "concepts": [
+        { "label": "drop in systolic BP over 10 mmHg with increasing workload", "any": ["drop in systolic", "systolic drops", "10 mmhg", "blood pressure drops"] },
+        { "label": "moderate to severe angina", "any": ["angina", "chest pain"] },
+        { "label": "neurological symptoms — ataxia, dizziness, near-syncope", "any": ["ataxia", "dizziness", "near syncope", "syncope", "confusion"] },
+        { "label": "signs of poor perfusion — cyanosis or pallor", "any": ["cyanosis", "pallor", "poor perfusion", "grey"] },
+        { "label": "the patient asks to stop", "any": ["patient request", "asks to stop", "wants to stop"] },
+        { "label": "sustained ventricular tachycardia or ST elevation", "any": ["ventricular tachycardia", "st elevation", "arrhythmia"], "required": false }
+      ]
+    },
+    {
+      "id": "ex-tug",
+      "prompt": "How is the Timed Up and Go performed, and what is the fall-risk cut score?",
+      "answer": "The patient rises from a standard armchair, walks three metres, turns, walks back and sits down, timed in seconds. A time of 13.5 seconds or more indicates increased fall risk in community-dwelling older adults; 30 seconds or more suggests dependence in mobility.",
+      "concepts": [
+        { "label": "stand, walk 3 metres, turn, return, sit", "any": ["3 meters", "three meters", "10 feet", "walk and turn"] },
+        { "label": "13.5 seconds indicates fall risk", "any": ["13.5", "thirteen point five", "13 5 seconds", "14 seconds"] },
+        { "label": "measured in seconds", "any": ["seconds", "timed"] }
+      ]
+    },
+    {
+      "id": "ex-berg",
+      "prompt": "What does the Berg Balance Scale measure, and what score indicates fall risk?",
+      "answer": "Fourteen functional balance tasks, each scored 0 to 4, for a maximum of 56 points. A score below 45 indicates increased fall risk; below 36 suggests a nearly 100 percent fall risk.",
+      "concepts": [
+        { "label": "14 items scored 0–4", "any": ["14 items", "fourteen items", "14 tasks", "0 to 4"] },
+        { "label": "maximum score 56", "any": ["56", "fifty six"] },
+        { "label": "below 45 indicates fall risk", "any": ["45", "forty five", "below 45", "less than 45"] }
+      ]
+    },
+    {
+      "id": "ex-gait-speed",
+      "prompt": "What gait speed thresholds matter clinically?",
+      "answer": "Below 0.4 metres per second indicates household ambulation. From 0.4 to 0.8 is limited community ambulation. Above 0.8 metres per second is community ambulation. About 1.2 metres per second is needed to cross a street safely, and gait speed under 1.0 predicts increased risk of adverse outcomes.",
+      "concepts": [
+        { "label": "under 0.4 m/s — household ambulator", "any": ["0.4", "point four", "household"] },
+        { "label": "0.4–0.8 m/s — limited community", "any": ["0.8", "point eight", "limited community"] },
+        { "label": "above 0.8 m/s — community ambulator", "any": ["community ambulation", "community ambulator"] },
+        { "label": "1.2 m/s to cross a street", "any": ["1.2", "one point two", "crossing the street"], "required": false }
+      ]
+    },
+    {
+      "id": "ex-5xsts",
+      "prompt": "Describe the Five Times Sit to Stand test and the fall-risk cut score.",
+      "answer": "The patient stands fully and sits five times as fast as possible from a standard chair with arms folded across the chest. Longer than 12 seconds indicates increased fall risk in older adults; over 15 seconds is a commonly cited threshold in some populations.",
+      "concepts": [
+        { "label": "five repetitions of sit to stand", "any": ["five times", "5 times", "five reps"] },
+        { "label": "arms folded across the chest", "any": ["arms crossed", "arms folded", "no arms"] },
+        { "label": "over 12 seconds indicates fall risk", "any": ["12 seconds", "twelve seconds", "greater than 12"] }
+      ]
+    },
+    {
+      "id": "ex-6mwt",
+      "prompt": "What does the Six Minute Walk Test measure and how is it administered?",
+      "answer": "It measures submaximal functional exercise capacity. The patient walks as far as possible on a flat 30-metre course for six minutes, with standardized encouragement, and the total distance is recorded. Vitals and rate of perceived exertion are taken before and after. The minimal detectable change is roughly 50 to 80 metres in many populations.",
+      "concepts": [
+        { "label": "submaximal functional exercise capacity", "any": ["submaximal", "functional capacity", "endurance", "aerobic capacity"] },
+        { "label": "six minutes of walking", "any": ["six minutes", "6 minutes"] },
+        { "label": "distance covered is the outcome", "any": ["distance", "how far", "meters walked"] },
+        { "label": "standardized encouragement", "any": ["standardized encouragement", "encouragement", "scripted"], "required": false },
+        { "label": "vitals and RPE before and after", "any": ["vitals", "rpe", "rate of perceived exertion", "heart rate"], "required": false }
+      ]
+    },
+    {
+      "id": "ex-borg",
+      "prompt": "What is the Borg RPE scale and what range should most patients train in?",
+      "answer": "The original Borg scale runs from 6 to 20, roughly corresponding to heart rate divided by ten in healthy adults. Most aerobic training targets 12 to 16, described as somewhat hard to hard. The modified scale runs from 0 to 10.",
+      "concepts": [
+        { "label": "original scale is 6 to 20", "any": ["6 to 20", "6 20", "six to twenty"] },
+        { "label": "approximates heart rate divided by 10", "any": ["heart rate divided by 10", "times 10", "multiply by 10"] },
+        { "label": "training range 12 to 16", "any": ["12 to 16", "12 16", "somewhat hard"] },
+        { "label": "modified scale is 0 to 10", "any": ["0 to 10", "modified borg"], "required": false }
+      ]
+    },
+    {
+      "id": "ex-mcq-mmt3",
+      "type": "mcq",
+      "prompt": "A patient completes full range of shoulder abduction against gravity but cannot tolerate any added resistance. What MMT grade is this?",
+      "choices": ["2 (Poor)", "3 (Fair)", "3+ (Fair plus)", "4 (Good)"],
+      "correct": 1,
+      "answer": "Grade 3, or Fair. Full available range against gravity with no resistance tolerated is the definition of a 3.",
+      "concepts": [{ "label": "grade 3, fair", "any": ["3", "three", "fair"] }]
+    },
+    {
+      "id": "ex-mcq-berg",
+      "type": "mcq",
+      "prompt": "A community-dwelling 78-year-old scores 41 on the Berg Balance Scale. What does this indicate?",
+      "choices": [
+        "Normal balance, no further action needed",
+        "Increased fall risk warranting intervention",
+        "Complete dependence in mobility",
+        "The test is invalid for this age group"
+      ],
+      "correct": 1,
+      "answer": "Increased fall risk. A Berg score below 45 out of 56 indicates elevated fall risk and warrants balance intervention and a falls-prevention plan.",
+      "concepts": [{ "label": "below 45 means increased fall risk", "any": ["fall risk", "increased risk", "45"] }]
+    }
+  ]
+}

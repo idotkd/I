@@ -1,0 +1,137 @@
+{
+  "id": "gait",
+  "topic": "Gait & biomechanics",
+  "cards": [
+    {
+      "id": "gt-phases",
+      "prompt": "Name the phases of the gait cycle using Rancho Los Amigos terminology.",
+      "answer": "Stance phase has five subphases: initial contact, loading response, midstance, terminal stance and pre-swing. Swing phase has three: initial swing, midswing and terminal swing.",
+      "concepts": [
+        { "label": "initial contact", "any": ["initial contact", "heel strike"] },
+        { "label": "loading response", "any": ["loading response", "foot flat"] },
+        { "label": "midstance", "any": ["midstance", "mid stance"] },
+        { "label": "terminal stance", "any": ["terminal stance", "heel off"] },
+        { "label": "pre-swing", "any": ["pre swing", "preswing", "toe off"] },
+        { "label": "initial swing", "any": ["initial swing", "acceleration"] },
+        { "label": "midswing", "any": ["midswing", "mid swing"] },
+        { "label": "terminal swing", "any": ["terminal swing", "deceleration"] }
+      ]
+    },
+    {
+      "id": "gt-stance-swing-ratio",
+      "prompt": "What proportion of the gait cycle is stance versus swing, and how much is double limb support?",
+      "answer": "Stance is about 60 percent of the cycle and swing about 40 percent. Double limb support accounts for roughly 20 to 25 percent, split into two periods of about 10 to 12 percent each. Double limb support time increases as walking speed decreases and disappears entirely in running.",
+      "concepts": [
+        { "label": "stance is 60%", "any": ["60", "sixty percent"] },
+        { "label": "swing is 40%", "any": ["40", "forty percent"] },
+        { "label": "double limb support is about 20–25%", "any": ["20", "25", "double limb support", "double support"] },
+        { "label": "double support increases as speed decreases", "any": ["decreases with speed", "slower walking", "increases when slow"], "required": false }
+      ]
+    },
+    {
+      "id": "gt-trendelenburg-gait",
+      "prompt": "Describe a Trendelenburg gait and its cause.",
+      "answer": "During stance on the affected side, the pelvis drops on the opposite swing side because the gluteus medius cannot stabilize it. In a compensated Trendelenburg the trunk lurches laterally over the stance limb to move the centre of gravity over the hip and reduce the abductor demand.",
+      "concepts": [
+        { "label": "pelvis drops on the contralateral swing side", "any": ["pelvis drops", "contralateral drop", "opposite side drops", "hip drop"] },
+        { "label": "gluteus medius weakness on the stance side", "any": ["gluteus medius", "hip abductor", "abductor weakness"] },
+        { "label": "compensated version lurches the trunk over the stance limb", "any": ["trunk lean", "lateral lean", "lurch", "compensated"] }
+      ]
+    },
+    {
+      "id": "gt-steppage",
+      "prompt": "Describe a steppage gait and its cause.",
+      "answer": "Excessive hip and knee flexion during swing to clear a foot that cannot dorsiflex, often with a slapping foot at initial contact. It is caused by dorsiflexor weakness — foot drop — typically from a common fibular nerve injury or an L4 to L5 radiculopathy.",
+      "concepts": [
+        { "label": "excessive hip and knee flexion in swing", "any": ["excessive hip flexion", "high step", "knee flexion", "lift the leg higher"] },
+        { "label": "foot slap at initial contact", "any": ["foot slap", "slapping", "slap"], "required": false },
+        { "label": "dorsiflexor weakness or foot drop", "any": ["dorsiflexor", "foot drop", "dorsiflexion weakness", "tibialis anterior"] },
+        { "label": "common fibular nerve or L4-L5 involvement", "any": ["fibular nerve", "peroneal", "l4", "l5"], "required": false }
+      ]
+    },
+    {
+      "id": "gt-antalgic",
+      "prompt": "What defines an antalgic gait?",
+      "answer": "A shortened stance time on the painful limb, with a correspondingly shortened step length on the uninvolved side, as the patient hurries off the painful leg. Cadence often drops and the patient may use an assistive device on the opposite side.",
+      "concepts": [
+        { "label": "shortened stance time on the painful side", "any": ["shortened stance", "decreased stance time", "less time on"] },
+        { "label": "driven by pain", "any": ["pain", "painful", "antalgic means pain"] },
+        { "label": "shortened step length on the uninvolved side", "any": ["step length", "shortened step"], "required": false }
+      ]
+    },
+    {
+      "id": "gt-circumduction",
+      "prompt": "What is a circumducted gait and what causes it?",
+      "answer": "The swing limb moves laterally in a semicircle to clear the ground, used when the limb is functionally too long during swing. Causes include weak hip flexors or dorsiflexors, a knee that cannot flex from extensor spasticity or a fused or braced knee, and leg length discrepancy.",
+      "concepts": [
+        { "label": "semicircular lateral swing of the limb", "any": ["semicircle", "circular", "swings out to the side", "lateral arc"] },
+        { "label": "compensates for a functionally long limb", "any": ["functionally long", "clear the ground", "toe clearance", "too long"] },
+        { "label": "caused by weak hip flexors, limited knee flexion or extensor spasticity", "any": ["hip flexor weakness", "knee flexion", "spasticity", "extensor tone", "stiff knee"] }
+      ]
+    },
+    {
+      "id": "gt-gluteus-maximus-gait",
+      "prompt": "Describe a gluteus maximus gait.",
+      "answer": "At initial contact the patient thrusts the trunk posteriorly to move the line of gravity behind the hip joint, creating a passive extension moment because the hip extensors cannot control the trunk. The result is a backward lurch at heel strike.",
+      "concepts": [
+        { "label": "posterior trunk lurch at initial contact", "any": ["posterior lurch", "backward lean", "trunk backward", "lean back"] },
+        { "label": "gluteus maximus or hip extensor weakness", "any": ["gluteus maximus", "hip extensor"] },
+        { "label": "moves the line of gravity behind the hip", "any": ["line of gravity", "behind the hip", "extension moment"], "required": false }
+      ]
+    },
+    {
+      "id": "gt-normal-values",
+      "prompt": "Give the normal adult values for step length, stride length, cadence and walking speed.",
+      "answer": "Step length is about 28 centimetres or 14 inches. Stride length is roughly double that, about 56 centimetres, and equals one full gait cycle. Cadence is about 100 to 120 steps per minute. Comfortable walking speed averages around 1.2 to 1.4 metres per second.",
+      "concepts": [
+        { "label": "stride length is two step lengths and equals one gait cycle", "any": ["stride is two steps", "double the step", "one gait cycle", "twice the step length"] },
+        { "label": "cadence 100–120 steps per minute", "any": ["100 120", "100 to 120", "110 steps"] },
+        { "label": "walking speed about 1.2–1.4 m/s", "any": ["1.2", "1.4", "one point two", "one point four"] },
+        { "label": "step length about 28 cm / 14 inches", "any": ["28", "14 inches", "twenty eight"], "required": false }
+      ]
+    },
+    {
+      "id": "gt-cane-side",
+      "prompt": "On which side does a patient hold a cane, and why?",
+      "answer": "On the side opposite the involved limb. Holding it contralaterally widens the base of support and, more importantly, reduces the hip abductor force required on the involved side by shifting the centre of gravity toward the cane, which unloads the painful or weak hip.",
+      "concepts": [
+        { "label": "opposite side to the involved limb", "any": ["opposite side", "contralateral", "other side", "uninvolved side"] },
+        { "label": "reduces hip abductor demand on the involved side", "any": ["abductor", "reduces force", "unloads", "joint reaction force", "decreases load"] },
+        { "label": "widens the base of support", "any": ["base of support"], "required": false }
+      ],
+      "note": "COAL — Cane Opposite Affected Leg. And going up stairs: up with the good, down with the bad."
+    },
+    {
+      "id": "gt-wb-status",
+      "prompt": "Define the weight-bearing status categories.",
+      "answer": "Non-weight bearing means no contact with the ground at all. Toe-touch or touch-down weight bearing allows the foot to rest for balance only, with essentially no load. Partial weight bearing is a specified percentage of body weight, often 25 to 50 percent. Weight bearing as tolerated lets the patient determine the load by comfort. Full weight bearing has no restriction.",
+      "concepts": [
+        { "label": "non-weight bearing — no ground contact", "any": ["non weight bearing", "nwb", "no contact", "no weight"] },
+        { "label": "toe-touch — balance only, no load", "any": ["toe touch", "touch down", "ttwb", "balance only"] },
+        { "label": "partial weight bearing — a specified percentage", "any": ["partial weight bearing", "pwb", "percentage", "25", "50"] },
+        { "label": "weight bearing as tolerated — patient decides", "any": ["as tolerated", "wbat", "patient determines", "comfort"] },
+        { "label": "full weight bearing — no restriction", "any": ["full weight bearing", "fwb", "no restriction"] }
+      ]
+    },
+    {
+      "id": "gt-mcq-stairs",
+      "type": "mcq",
+      "prompt": "A patient with a right total knee replacement is learning stairs with a single handrail. Which leg leads going up?",
+      "choices": ["The right (involved) leg", "The left (uninvolved) leg", "Either, as long as the rail is used", "Both simultaneously"],
+      "correct": 1,
+      "answer": "The left, uninvolved leg leads going up — up with the good. The stronger limb does the lifting work. Descending, the involved leg goes first — down with the bad — so the stronger leg controls the lowering.",
+      "concepts": [{ "label": "up with the good, down with the bad", "any": ["up with the good", "uninvolved leads up", "good leg first"] }]
+    },
+    {
+      "id": "gt-crutch-height",
+      "prompt": "How do you fit axillary crutches, and what must you warn the patient about?",
+      "answer": "The crutch pad sits about two to three finger widths, roughly 5 centimetres, below the axilla with the tips about 15 centimetres lateral and anterior to the foot. Handgrips are set so the elbow is flexed 20 to 30 degrees. Warn the patient never to bear weight through the axilla, because sustained pressure can compress the radial nerve and cause crutch palsy.",
+      "concepts": [
+        { "label": "two to three finger widths below the axilla", "any": ["two finger", "three finger", "2 3 finger", "5 cm", "below the axilla"] },
+        { "label": "elbow flexed 20 to 30 degrees at the handgrip", "any": ["20 30 degrees", "20 to 30", "elbow flexion"] },
+        { "label": "tips positioned lateral and anterior to the foot", "any": ["lateral and anterior", "15 cm", "6 inches", "in front and to the side"], "required": false },
+        { "label": "no weight through the axilla — radial nerve palsy risk", "any": ["radial nerve", "crutch palsy", "no weight in the axilla", "nerve compression"] }
+      ]
+    }
+  ]
+}

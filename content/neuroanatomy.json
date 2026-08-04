@@ -1,0 +1,197 @@
+{
+  "id": "neuro-anat",
+  "topic": "Neuroanatomy & screening",
+  "cards": [
+    {
+      "id": "na-derm-upper",
+      "prompt": "Give the dermatome landmarks for C5 through T1.",
+      "answer": "C5 is the lateral upper arm over the deltoid. C6 is the lateral forearm, thumb and index finger. C7 is the middle finger and the middle of the palm. C8 is the little finger and the medial forearm. T1 is the medial upper arm near the axilla.",
+      "concepts": [
+        { "label": "C5 — lateral arm / deltoid", "any": ["c5 lateral arm", "c5 deltoid", "lateral upper arm", "deltoid patch"] },
+        { "label": "C6 — thumb", "any": ["c6 thumb", "thumb", "first digit"] },
+        { "label": "C7 — middle finger", "any": ["c7 middle finger", "middle finger", "third digit"] },
+        { "label": "C8 — little finger", "any": ["c8 little finger", "little finger", "pinky", "fifth digit"] },
+        { "label": "T1 — medial arm", "any": ["t1 medial arm", "medial upper arm", "inner arm"] }
+      ],
+      "note": "Mnemonic for the hand: 6 shoots the gun (thumb), 7 flips the bird (middle), 8 hooks a pinky."
+    },
+    {
+      "id": "na-derm-lower",
+      "prompt": "Give the dermatome landmarks for L2 through S1.",
+      "answer": "L2 is the anterior mid-thigh. L3 is the medial femoral condyle just above the knee. L4 is the medial malleolus. L5 is the dorsum of the foot at the third metatarsophalangeal joint, and the web space between the first and second toes. S1 is the lateral heel and the lateral border of the foot.",
+      "concepts": [
+        { "label": "L2 — anterior thigh", "any": ["l2 anterior thigh", "mid thigh", "anterior thigh"] },
+        { "label": "L3 — medial femoral condyle / above the knee", "any": ["l3 medial knee", "medial femoral condyle", "above the knee", "medial knee"] },
+        { "label": "L4 — medial malleolus", "any": ["l4 medial malleolus", "medial malleolus", "medial ankle"] },
+        { "label": "L5 — dorsum of the foot / first web space", "any": ["l5 dorsum", "dorsum of the foot", "web space", "big toe", "great toe"] },
+        { "label": "S1 — lateral heel / lateral foot", "any": ["s1 lateral heel", "lateral heel", "lateral border of the foot", "little toe"] }
+      ]
+    },
+    {
+      "id": "na-myotome-upper",
+      "prompt": "Name the key myotome for each level from C5 to T1.",
+      "answer": "C5 is shoulder abduction. C6 is elbow flexion and wrist extension. C7 is elbow extension and wrist flexion. C8 is thumb extension and finger flexion. T1 is finger abduction and adduction.",
+      "concepts": [
+        { "label": "C5 — shoulder abduction", "any": ["c5 shoulder abduction", "shoulder abduction", "deltoid"] },
+        { "label": "C6 — elbow flexion and wrist extension", "any": ["elbow flexion", "wrist extension", "biceps"] },
+        { "label": "C7 — elbow extension and wrist flexion", "any": ["elbow extension", "wrist flexion", "triceps"] },
+        { "label": "C8 — thumb extension / finger flexion", "any": ["thumb extension", "finger flexion", "c8 thumb"] },
+        { "label": "T1 — finger abduction and adduction", "any": ["finger abduction", "finger adduction", "interossei", "intrinsics"] }
+      ]
+    },
+    {
+      "id": "na-myotome-lower",
+      "prompt": "Name the key myotome for each level from L2 to S1.",
+      "answer": "L2 is hip flexion. L3 is knee extension. L4 is ankle dorsiflexion. L5 is great toe extension. S1 is ankle plantarflexion, eversion, and hip extension.",
+      "concepts": [
+        { "label": "L2 — hip flexion", "any": ["l2 hip flexion", "hip flexion", "iliopsoas"] },
+        { "label": "L3 — knee extension", "any": ["knee extension", "quadriceps"] },
+        { "label": "L4 — ankle dorsiflexion", "any": ["dorsiflexion", "tibialis anterior"] },
+        { "label": "L5 — great toe extension", "any": ["great toe extension", "big toe extension", "extensor hallucis"] },
+        { "label": "S1 — plantarflexion and eversion", "any": ["plantarflexion", "eversion", "evert"] }
+      ]
+    },
+    {
+      "id": "na-reflexes",
+      "prompt": "Name the nerve root levels for the biceps, brachioradialis, triceps, patellar and Achilles reflexes.",
+      "answer": "Biceps is C5 and C6. Brachioradialis is C6. Triceps is C7. Patellar is L3 and L4. Achilles is S1 and S2.",
+      "concepts": [
+        { "label": "biceps — C5/C6", "any": ["biceps c5", "biceps c6", "c5 c6"] },
+        { "label": "brachioradialis — C6", "any": ["brachioradialis c6", "c6 brachioradialis"] },
+        { "label": "triceps — C7", "any": ["triceps c7", "c7 triceps"] },
+        { "label": "patellar — L3/L4", "any": ["patellar l3", "patellar l4", "l3 l4", "knee jerk l4"] },
+        { "label": "Achilles — S1/S2", "any": ["achilles s1", "s1 s2", "ankle jerk s1"] }
+      ],
+      "note": "Count upward from the ankle: S1-2, L3-4, then C5-6, C7-8 in the arm."
+    },
+    {
+      "id": "na-reflex-grades",
+      "prompt": "Describe the deep tendon reflex grading scale from 0 to 4.",
+      "answer": "0 is absent. 1+ is diminished or present only with reinforcement. 2+ is normal. 3+ is brisker than average but not necessarily pathological. 4+ is very brisk with clonus, and is pathological.",
+      "concepts": [
+        { "label": "0 is absent", "any": ["0 absent", "zero absent", "no response"] },
+        { "label": "1+ is diminished", "any": ["1 diminished", "one diminished", "hyporeflexive", "reinforcement"] },
+        { "label": "2+ is normal", "any": ["2 normal", "two normal"] },
+        { "label": "3+ is brisk", "any": ["3 brisk", "three brisk", "hyperreflexive"] },
+        { "label": "4+ is clonus and pathological", "any": ["4 clonus", "four clonus", "clonus"] }
+      ]
+    },
+    {
+      "id": "na-umn-lmn",
+      "prompt": "Contrast upper motor neuron and lower motor neuron lesion findings.",
+      "answer": "An upper motor neuron lesion produces hypertonicity and spasticity, hyperreflexia, clonus, a positive Babinski, and weakness in a general pattern with little atrophy beyond disuse. A lower motor neuron lesion produces flaccidity and hypotonia, hyporeflexia or areflexia, fasciculations, and marked atrophy in the distribution of the nerve.",
+      "concepts": [
+        { "label": "UMN — hypertonicity and spasticity", "any": ["hypertonic", "spasticity", "increased tone", "rigidity"] },
+        { "label": "UMN — hyperreflexia and clonus", "any": ["hyperreflexia", "clonus", "brisk reflexes"] },
+        { "label": "UMN — positive Babinski", "any": ["babinski", "plantar response", "positive babinski"] },
+        { "label": "LMN — flaccidity and hypotonia", "any": ["flaccid", "hypotonia", "decreased tone"] },
+        { "label": "LMN — hyporeflexia or areflexia", "any": ["hyporeflexia", "areflexia", "absent reflexes", "diminished reflexes"] },
+        { "label": "LMN — fasciculations and atrophy", "any": ["fasciculation", "atrophy", "muscle wasting"] }
+      ]
+    },
+    {
+      "id": "na-brachial-plexus",
+      "prompt": "Name the five sections of the brachial plexus in order, and the roots it arises from.",
+      "answer": "Roots, trunks, divisions, cords, branches — from C5 through T1. The mnemonic is Randy Travis Drinks Cold Beer.",
+      "concepts": [
+        { "label": "roots", "any": ["roots"] },
+        { "label": "trunks", "any": ["trunks", "trunk"] },
+        { "label": "divisions", "any": ["divisions", "division"] },
+        { "label": "cords", "any": ["cords", "cord"] },
+        { "label": "branches", "any": ["branches", "terminal branches"] },
+        { "label": "C5 to T1", "any": ["c5 t1", "c5 through t1", "c5 to t1"] }
+      ]
+    },
+    {
+      "id": "na-median-nerve",
+      "prompt": "What motor and sensory loss would you expect with a median nerve injury at the wrist?",
+      "answer": "Motor loss affects the thenar muscles — abductor pollicis brevis, opponens pollicis and flexor pollicis brevis — plus the first two lumbricals, producing weak thumb opposition and abduction and eventual thenar atrophy. Sensory loss covers the palmar surface of the thumb, index, middle and radial half of the ring finger.",
+      "concepts": [
+        { "label": "thenar muscle weakness", "any": ["thenar", "abductor pollicis", "opponens", "thumb opposition"] },
+        { "label": "loss of thumb opposition and abduction", "any": ["opposition", "thumb abduction"] },
+        { "label": "thenar atrophy", "any": ["thenar atrophy", "atrophy", "ape hand"] },
+        { "label": "sensory loss over the lateral three and a half digits", "any": ["thumb index middle", "lateral three and a half", "radial half of the ring", "first three fingers"] }
+      ]
+    },
+    {
+      "id": "na-ulnar-nerve",
+      "prompt": "What presentation would you expect with an ulnar nerve lesion at the elbow?",
+      "answer": "Weakness of the interossei, the medial two lumbricals, adductor pollicis and hypothenar muscles, giving a claw hand deformity with hyperextended MCPs and flexed IPs of the ring and little fingers. Sensory loss covers the little finger and the ulnar half of the ring finger. Froment's sign is positive.",
+      "concepts": [
+        { "label": "interossei and hypothenar weakness", "any": ["interossei", "hypothenar", "intrinsics"] },
+        { "label": "claw hand deformity", "any": ["claw hand", "clawing", "benediction"] },
+        { "label": "sensory loss over the little and half the ring finger", "any": ["little finger", "pinky", "ulnar half of the ring"] },
+        { "label": "positive Froment's sign", "any": ["froment"], "required": false },
+        { "label": "loss of finger abduction and adduction", "any": ["finger abduction", "finger adduction"], "required": false }
+      ]
+    },
+    {
+      "id": "na-radial-nerve",
+      "prompt": "What is the hallmark finding of a radial nerve injury, and where is it most often compressed?",
+      "answer": "Wrist drop from loss of the wrist and finger extensors, with sensory loss over the dorsal web space between the thumb and index finger. It is most often injured in the spiral groove of the humerus, classically with a midshaft humeral fracture or Saturday night palsy.",
+      "concepts": [
+        { "label": "wrist drop", "any": ["wrist drop", "drop wrist"] },
+        { "label": "loss of wrist and finger extension", "any": ["wrist extension", "finger extension", "extensors"] },
+        { "label": "sensory loss over the dorsal web space", "any": ["dorsal web space", "web space", "dorsum of the hand", "snuffbox"] },
+        { "label": "spiral groove of the humerus", "any": ["spiral groove", "radial groove", "humeral shaft", "midshaft humerus"] }
+      ]
+    },
+    {
+      "id": "na-common-peroneal",
+      "prompt": "What happens with a common fibular (peroneal) nerve injury, and where is it vulnerable?",
+      "answer": "Foot drop from loss of the dorsiflexors and evertors, producing a steppage gait, with sensory loss over the anterolateral leg and dorsum of the foot. It is most vulnerable where it wraps around the neck of the fibula — at risk from a tight cast, prolonged leg crossing or positioning.",
+      "concepts": [
+        { "label": "foot drop", "any": ["foot drop", "drop foot"] },
+        { "label": "loss of dorsiflexion and eversion", "any": ["dorsiflexion", "eversion", "evert"] },
+        { "label": "steppage gait", "any": ["steppage", "high steppage", "step page gait"] },
+        { "label": "vulnerable at the fibular head or neck", "any": ["fibular head", "fibular neck", "head of the fibula", "neck of the fibula"] },
+        { "label": "sensory loss over the lateral leg and foot dorsum", "any": ["lateral leg", "dorsum of the foot", "anterolateral"], "required": false }
+      ]
+    },
+    {
+      "id": "na-cauda-equina",
+      "prompt": "What are the red flags for cauda equina syndrome, and what do you do about them?",
+      "answer": "Saddle anesthesia, bowel or bladder dysfunction — especially retention with overflow incontinence — bilateral lower extremity weakness or numbness, and reduced anal sphincter tone. This is a surgical emergency requiring immediate medical referral, not continued therapy.",
+      "concepts": [
+        { "label": "saddle anesthesia", "any": ["saddle anesthesia", "saddle numbness", "perineal numbness"] },
+        { "label": "bowel or bladder dysfunction", "any": ["bowel", "bladder", "incontinence", "retention"] },
+        { "label": "bilateral lower extremity symptoms", "any": ["bilateral", "both legs", "bilateral weakness"] },
+        { "label": "immediate medical referral — surgical emergency", "any": ["emergency", "immediate referral", "refer immediately", "surgical emergency", "911", "physician"] }
+      ],
+      "note": "The single most important red flag in lumbar screening. Do not treat, refer."
+    },
+    {
+      "id": "na-cranial-nerves",
+      "prompt": "Name the twelve cranial nerves in order.",
+      "answer": "Olfactory, optic, oculomotor, trochlear, trigeminal, abducens, facial, vestibulocochlear, glossopharyngeal, vagus, accessory, and hypoglossal.",
+      "concepts": [
+        { "label": "I olfactory", "any": ["olfactory"] },
+        { "label": "II optic", "any": ["optic"] },
+        { "label": "III oculomotor", "any": ["oculomotor"] },
+        { "label": "IV trochlear", "any": ["trochlear"] },
+        { "label": "V trigeminal", "any": ["trigeminal"] },
+        { "label": "VI abducens", "any": ["abducens", "abducent"] },
+        { "label": "VII facial", "any": ["facial"] },
+        { "label": "VIII vestibulocochlear", "any": ["vestibulocochlear", "acoustic", "auditory"] },
+        { "label": "IX glossopharyngeal", "any": ["glossopharyngeal"] },
+        { "label": "X vagus", "any": ["vagus"] },
+        { "label": "XI accessory", "any": ["accessory", "spinal accessory"] },
+        { "label": "XII hypoglossal", "any": ["hypoglossal"] }
+      ]
+    },
+    {
+      "id": "na-vbi",
+      "prompt": "What symptoms suggest vertebrobasilar insufficiency, and why does it matter before cervical treatment?",
+      "answer": "The five D's and three N's: dizziness, diplopia, dysarthria, dysphagia, drop attacks, plus nausea, numbness and nystagmus. These signal compromised posterior circulation and are a contraindication to cervical manipulation or sustained end-range rotation and extension.",
+      "concepts": [
+        { "label": "dizziness", "any": ["dizziness", "dizzy", "vertigo"] },
+        { "label": "diplopia", "any": ["diplopia", "double vision"] },
+        { "label": "dysarthria", "any": ["dysarthria", "slurred speech"] },
+        { "label": "dysphagia", "any": ["dysphagia", "difficulty swallowing"] },
+        { "label": "drop attacks", "any": ["drop attack", "drop attacks"] },
+        { "label": "nystagmus", "any": ["nystagmus"] },
+        { "label": "contraindicates cervical manipulation", "any": ["contraindication", "contraindicated", "do not manipulate", "avoid manipulation"] }
+      ]
+    }
+  ]
+}

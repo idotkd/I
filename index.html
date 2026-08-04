@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>PT Study — verbal recall trainer</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="navBack" hidden aria-label="Back to menu">←</button>
+  <h1 class="brand" id="brandTitle">PT Study</h1>
+  <div class="topbar-right">
+    <span class="pill" id="duePill" hidden></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<!-- ============ HOME ============ -->
+<template id="tpl-home">
+  <section class="screen">
+    <div class="stats-row" id="homeStats"></div>
+
+    <h2 class="section-label">Study modes</h2>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="review">
+        <span class="mode-icon">🔁</span>
+        <span class="mode-name">Daily review</span>
+        <span class="mode-desc">Spaced repetition. Speak your answer, get graded.</span>
+        <span class="mode-badge" id="reviewBadge"></span>
+      </button>
+      <button class="mode-card" data-mode="quiz">
+        <span class="mode-icon">🎯</span>
+        <span class="mode-name">Quiz a topic</span>
+        <span class="mode-desc">Drill one topic hard. Set the length, get a score.</span>
+      </button>
+      <button class="mode-card" data-mode="teachback">
+        <span class="mode-icon">🗣️</span>
+        <span class="mode-name">Teach-back</span>
+        <span class="mode-desc">Explain a topic out loud. See what you missed.</span>
+      </button>
+      <button class="mode-card" data-mode="listen">
+        <span class="mode-icon">🎧</span>
+        <span class="mode-name">Listen mode</span>
+        <span class="mode-desc">Hands-free. Drive, walk, fold laundry.</span>
+      </button>
+    </div>
+
+    <h2 class="section-label">Topics</h2>
+    <div class="topic-list" id="topicList"></div>
+
+    <div class="home-footer">
+      <button class="text-btn" data-mode="settings">Settings &amp; voice</button>
+      <button class="text-btn" data-mode="import">Add workbook content</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ SESSION (recall / quiz) ============ -->
+<template id="tpl-session">
+  <section class="screen session">
+    <div class="progress"><div class="progress-fill" id="progFill"></div></div>
+
+    <div class="card" id="card">
+      <div class="card-meta">
+        <span class="tag" id="cardTopic"></span>
+        <span class="tag ghost" id="cardSource"></span>
+      </div>
+      <p class="prompt" id="prompt"></p>
+
+      <div id="choices" class="choices" hidden></div>
+
+      <div id="listenBlock" class="listen-block">
+        <button class="mic" id="micBtn" aria-label="Hold to answer">
+          <span class="mic-glyph">🎙️</span>
+          <span class="mic-ring" id="micRing"></span>
+        </button>
+        <p class="mic-hint" id="micHint">Tap the mic, then say your answer</p>
+        <p class="transcript" id="transcript" aria-live="polite"></p>
+        <button class="text-btn" id="typeInstead">Type instead</button>
+        <div id="typeBlock" hidden>
+          <textarea id="typedAnswer" rows="3" placeholder="Type your answer…"></textarea>
+          <button class="btn" id="submitTyped">Submit</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback" hidden>
+        <div class="score-line">
+          <span class="score-num" id="scoreNum"></span>
+          <span class="score-label" id="scoreLabel"></span>
+        </div>
+        <ul class="concepts" id="conceptList"></ul>
+        <div class="answer-block">
+          <h3>Full answer</h3>
+          <p id="fullAnswer"></p>
+          <p class="note" id="answerNote" hidden></p>
+        </div>
+        <div class="rating" id="rating">
+          <button class="rate rate-again" data-grade="0">Again</button>
+          <button class="rate rate-hard"  data-grade="1">Hard</button>
+          <button class="rate rate-good"  data-grade="2">Good</button>
+          <button class="rate rate-easy"  data-grade="3">Easy</button>
+        </div>
+        <p class="rate-hint">Voice: “again”, “hard”, “good”, “easy”, “repeat”, “skip”</p>
+      </div>
+    </div>
+
+    <div class="session-controls">
+      <button class="text-btn" id="replayBtn">🔊 Repeat</button>
+      <button class="text-btn" id="skipBtn">Skip →</button>
+      <button class="text-btn" id="endBtn">End session</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ TEACH-BACK ============ -->
+<template id="tpl-teachback">
+  <section class="screen session">
+    <div class="card">
+      <div class="card-meta"><span class="tag" id="tbTopic"></span></div>
+      <p class="prompt" id="tbPrompt"></p>
+      <p class="sub">Explain it out loud like you're teaching a first-year. Aim for 60–90 seconds.</p>
+
+      <button class="mic mic-lg" id="tbMic" aria-label="Start teaching">
+        <span class="mic-glyph">🎙️</span>
+        <span class="mic-ring" id="tbRing"></span>
+      </button>
+      <p class="timer" id="tbTimer">0:00</p>
+      <p class="mic-hint" id="tbHint">Tap to start. Tap again when you're done.</p>
+
+      <p class="transcript live" id="tbTranscript" aria-live="polite"></p>
+
+      <div id="tbReport" class="feedback" hidden>
+        <div class="score-line">
+          <span class="score-num" id="tbScoreNum"></span>
+          <span class="score-label">concepts covered</span>
+        </div>
+        <ul class="concepts" id="tbConcepts"></ul>
+        <div class="answer-block">
+          <h3>Model explanation</h3>
+          <p id="tbModel"></p>
+        </div>
+        <div class="row-btns">
+          <button class="btn ghost" id="tbRetry">Try again</button>
+          <button class="btn" id="tbNext">Next topic</button>
+        </div>
+      </div>
+    </div>
+    <div class="session-controls">
+      <button class="text-btn" id="tbEnd">End session</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ LISTEN MODE ============ -->
+<template id="tpl-listen">
+  <section class="screen listen-screen">
+    <div class="card listen-card">
+      <span class="tag" id="lsTopic"></span>
+      <p class="listen-phase" id="lsPhase">Question</p>
+      <p class="prompt lg" id="lsText"></p>
+      <div class="listen-controls">
+        <button class="icon-btn lg" id="lsPrev" aria-label="Previous">⏮</button>
+        <button class="icon-btn xl" id="lsPlay" aria-label="Play or pause">▶</button>
+        <button class="icon-btn lg" id="lsNext" aria-label="Next">⏭</button>
+      </div>
+      <label class="slider-row">
+        <span>Think time</span>
+        <input type="range" id="lsGap" min="0" max="15" step="1">
+        <span id="lsGapVal"></span>
+      </label>
+      <label class="slider-row">
+        <span>Speed</span>
+        <input type="range" id="lsRate" min="0.6" max="1.6" step="0.1">
+        <span id="lsRateVal"></span>
+      </label>
+      <p class="mic-hint">Screen off is fine. Say “next”, “repeat”, or “pause” if voice control is on.</p>
+    </div>
+    <div class="session-controls">
+      <button class="text-btn" id="lsEnd">End session</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ TOPIC PICKER ============ -->
+<template id="tpl-picker">
+  <section class="screen">
+    <h2 class="screen-title" id="pickTitle"></h2>
+    <div class="topic-list" id="pickList"></div>
+    <div class="field-row" id="lenRow">
+      <label for="pickLen">Questions</label>
+      <select id="pickLen">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="30">30</option>
+        <option value="0">All</option>
+      </select>
+    </div>
+    <button class="btn wide" id="pickStart">Start</button>
+  </section>
+</template>
+
+<!-- ============ SUMMARY ============ -->
+<template id="tpl-summary">
+  <section class="screen">
+    <h2 class="screen-title">Session complete</h2>
+    <div class="stats-row" id="sumStats"></div>
+    <h3 class="section-label">Worth another look</h3>
+    <ul class="review-list" id="sumWeak"></ul>
+    <div class="row-btns">
+      <button class="btn ghost" id="sumAgain">Study the misses</button>
+      <button class="btn" id="sumHome">Done</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ SETTINGS ============ -->
+<template id="tpl-settings">
+  <section class="screen">
+    <h2 class="screen-title">Settings &amp; voice</h2>
+
+    <div class="setting">
+      <label for="voiceSel">Voice</label>
+      <select id="voiceSel"></select>
+      <button class="text-btn" id="testVoice">Test</button>
+    </div>
+    <label class="slider-row">
+      <span>Speaking rate</span>
+      <input type="range" id="setRate" min="0.6" max="1.6" step="0.05">
+      <span id="setRateVal"></span>
+    </label>
+
+    <div class="setting toggle">
+      <div><strong>Speak prompts aloud</strong><small>Read each question out loud automatically</small></div>
+      <input type="checkbox" id="setTTS">
+    </div>
+    <div class="setting toggle">
+      <div><strong>Auto-start the mic</strong><small>Start listening as soon as the question finishes</small></div>
+      <input type="checkbox" id="setAutoMic">
+    </div>
+    <div class="setting toggle">
+      <div><strong>Voice navigation</strong><small>Say “next”, “repeat”, “skip”, “good”, “again”</small></div>
+      <input type="checkbox" id="setVoiceNav">
+    </div>
+    <div class="setting toggle">
+      <div><strong>Read the answer aloud</strong><small>Speak the full answer after you respond</small></div>
+      <input type="checkbox" id="setSpeakAnswer">
+    </div>
+    <div class="setting toggle">
+      <div><strong>Strict grading</strong><small>Require every key concept, not just most</small></div>
+      <input type="checkbox" id="setStrict">
+    </div>
+
+    <h3 class="section-label">Your data</h3>
+    <div class="row-btns">
+      <button class="btn ghost" id="exportBtn">Export progress</button>
+      <button class="btn ghost" id="importProgBtn">Import progress</button>
+      <button class="btn danger" id="resetBtn">Reset all progress</button>
+    </div>
+    <p class="note">Progress lives in this browser only. Export before clearing site data or switching devices.</p>
+
+    <div id="compat" class="compat"></div>
+  </section>
+</template>
+
+<!-- ============ IMPORT ============ -->
+<template id="tpl-import">
+  <section class="screen">
+    <h2 class="screen-title">Add workbook content</h2>
+    <p class="sub">Paste content in the simple text format below and it becomes cards. Everything stays in your browser.</p>
+
+    <textarea id="importText" rows="14" placeholder="# Topic: Shoulder special tests&#10;&#10;Q: Describe the Hawkins-Kennedy test and what a positive means.&#10;A: Shoulder flexed to 90 degrees with the elbow at 90, examiner internally rotates the humerus. Pain suggests subacromial impingement of the supraspinatus tendon.&#10;* 90 degrees | ninety degrees&#10;* internal rotation | internally rotates&#10;* impingement&#10;* supraspinatus&#10;source: Workbook p.42&#10;&#10;Q: ...&#10;"></textarea>
+
+    <div class="row-btns">
+      <button class="btn" id="importParse">Preview cards</button>
+      <button class="btn ghost" id="importFile">Load a .txt / .md / .json file</button>
+      <input type="file" id="importFileInput" accept=".txt,.md,.json" hidden>
+    </div>
+
+    <div id="importPreview" class="import-preview" hidden></div>
+    <div class="row-btns" id="importActions" hidden>
+      <button class="btn" id="importSave">Add these cards</button>
+      <button class="btn ghost" id="importCancel">Cancel</button>
+    </div>
+
+    <details class="help">
+      <summary>Format reference</summary>
+      <ul>
+        <li><code># Topic: Name</code> — starts a topic. Applies to every card below it.</li>
+        <li><code>Q:</code> the question, spoken aloud and shown on screen.</li>
+        <li><code>A:</code> the full answer, read back to you after you respond.</li>
+        <li><code>*</code> a key concept the grader listens for. Separate wordings with <code>|</code> — any one counts as a hit.</li>
+        <li><code>?</code> an optional concept — credit if you say it, no penalty if you don't.</li>
+        <li><code>source:</code> page or chapter reference, shown on the card.</li>
+        <li><code>teachback</code> on its own line marks the card for teach-back mode.</li>
+      </ul>
+      <p>No key concepts listed? The grader falls back to the important words in the <code>A:</code> line.</p>
+    </details>
+
+    <h3 class="section-label">Your added content</h3>
+    <div id="customDecks" class="topic-list"></div>
+  </section>
+</template>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

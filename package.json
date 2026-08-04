@@ -1,0 +1,12 @@
+{
+  "name": "pt-study",
+  "version": "1.0.0",
+  "description": "Verbal recall trainer for physical therapy coursework — speak your answers, get graded, review on a spaced schedule.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/run.mjs"
+  },
+  "license": "MIT"
+}

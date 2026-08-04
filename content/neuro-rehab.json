@@ -1,0 +1,162 @@
+{
+  "id": "neuro-rehab",
+  "topic": "Neuro rehab",
+  "cards": [
+    {
+      "id": "nr-asia",
+      "prompt": "Describe the ASIA Impairment Scale grades A through E.",
+      "answer": "A is complete, with no motor or sensory function preserved in the sacral segments S4 to S5. B is sensory incomplete, with sensation but no motor function preserved below the level including S4 to S5. C is motor incomplete, with more than half the key muscles below the level grading less than 3. D is motor incomplete with at least half the key muscles below the level grading 3 or better. E is normal.",
+      "concepts": [
+        { "label": "A — complete, nothing preserved at S4-S5", "any": ["a complete", "no motor or sensory", "s4 s5", "sacral sparing"] },
+        { "label": "B — sensory incomplete", "any": ["b sensory", "sensory incomplete", "sensory preserved"] },
+        { "label": "C — motor incomplete, most key muscles below 3", "any": ["c motor incomplete", "less than 3", "below grade 3"] },
+        { "label": "D — motor incomplete, most key muscles 3 or above", "any": ["d motor", "3 or greater", "grade 3 or better"] },
+        { "label": "E — normal", "any": ["e normal", "normal"] }
+      ],
+      "note": "Sacral sparing is the deciding factor between complete and incomplete."
+    },
+    {
+      "id": "nr-brown-sequard",
+      "prompt": "Describe the presentation of Brown-Séquard syndrome.",
+      "answer": "A hemisection of the cord causing ipsilateral loss of motor function, proprioception and vibration below the lesion, with contralateral loss of pain and temperature beginning one or two levels below. It has the best prognosis for functional recovery of the incomplete cord syndromes.",
+      "concepts": [
+        { "label": "hemisection of the spinal cord", "any": ["hemisection", "half the cord", "one side of the cord"] },
+        { "label": "ipsilateral motor loss", "any": ["ipsilateral motor", "same side motor", "same side weakness"] },
+        { "label": "ipsilateral proprioception and vibration loss", "any": ["proprioception", "vibration", "dorsal column"] },
+        { "label": "contralateral pain and temperature loss", "any": ["contralateral pain", "opposite side pain", "pain and temperature"] },
+        { "label": "best prognosis of the incomplete syndromes", "any": ["best prognosis", "good prognosis", "best recovery"], "required": false }
+      ]
+    },
+    {
+      "id": "nr-central-cord",
+      "prompt": "Describe central cord syndrome.",
+      "answer": "Upper extremities are more impaired than lower extremities, because the cervical tracts run most medially in the corticospinal tract. It is most often caused by hyperextension injury in an older adult with pre-existing cervical stenosis or spondylosis. Sacral sensation is usually preserved.",
+      "concepts": [
+        { "label": "upper extremities more affected than lower", "any": ["upper extremity more", "arms more than legs", "upper more than lower"] },
+        { "label": "hyperextension injury mechanism", "any": ["hyperextension", "extension injury"] },
+        { "label": "older adults with cervical stenosis or spondylosis", "any": ["stenosis", "spondylosis", "older adult", "elderly", "arthritic"] },
+        { "label": "sacral sensation often spared", "any": ["sacral sparing", "sacral sensation"], "required": false }
+      ]
+    },
+    {
+      "id": "nr-anterior-cord",
+      "prompt": "Describe anterior cord syndrome.",
+      "answer": "Loss of motor function and of pain and temperature sensation below the lesion, with preserved proprioception, vibration and light touch because the dorsal columns are spared. It usually follows a flexion injury or anterior spinal artery compromise, and has the poorest prognosis of the incomplete syndromes.",
+      "concepts": [
+        { "label": "loss of motor function below the lesion", "any": ["motor loss", "paralysis", "motor function lost"] },
+        { "label": "loss of pain and temperature", "any": ["pain and temperature", "spinothalamic"] },
+        { "label": "proprioception and vibration preserved — dorsal columns spared", "any": ["proprioception preserved", "dorsal column", "vibration intact", "dorsal columns spared"] },
+        { "label": "flexion injury or anterior spinal artery", "any": ["flexion injury", "anterior spinal artery"], "required": false },
+        { "label": "poorest prognosis", "any": ["poor prognosis", "worst prognosis"], "required": false }
+      ]
+    },
+    {
+      "id": "nr-autonomic-dysreflexia",
+      "prompt": "What is autonomic dysreflexia, who is at risk, and what do you do?",
+      "answer": "A medical emergency in patients with a spinal cord injury at T6 or above, triggered by a noxious stimulus below the level of injury — most often a blocked catheter or bladder distension, but also bowel impaction or skin irritation. Signs are a sudden severe rise in blood pressure, pounding headache, flushing and sweating above the lesion, pallor below, and bradycardia. Sit the patient upright immediately, loosen tight clothing, look for and remove the cause, and get medical help.",
+      "concepts": [
+        { "label": "spinal cord injury at T6 or above", "any": ["t6", "t 6", "above t6", "sixth thoracic"] },
+        { "label": "noxious stimulus below the level of injury", "any": ["noxious stimulus", "below the level", "bladder", "catheter", "bowel", "distension"] },
+        { "label": "sudden severe hypertension", "any": ["hypertension", "blood pressure rises", "high blood pressure", "spike in blood pressure"] },
+        { "label": "pounding headache", "any": ["headache"] },
+        { "label": "sweating and flushing above the lesion", "any": ["sweating", "flushing", "diaphoresis"] },
+        { "label": "bradycardia", "any": ["bradycardia", "slow heart rate"], "required": false },
+        { "label": "sit the patient upright and remove the cause", "any": ["sit upright", "sitting position", "elevate the head", "remove the cause", "check the catheter"] },
+        { "label": "medical emergency", "any": ["emergency", "call for help", "medical emergency"] }
+      ],
+      "note": "Sitting up is the one intervention that lowers blood pressure by orthostatic effect — do it before anything else."
+    },
+    {
+      "id": "nr-brunnstrom",
+      "prompt": "Name the stages of Brunnstrom motor recovery after stroke.",
+      "answer": "Stage 1 is flaccidity with no voluntary movement. Stage 2 is the emergence of spasticity with basic synergies appearing. Stage 3 is peak spasticity with voluntary movement only within synergy. Stage 4 is movement beginning to deviate from synergy as spasticity declines. Stage 5 is more independent movement out of synergy. Stage 6 is near-normal isolated movement with spasticity essentially gone. Stage 7 is normal function.",
+      "concepts": [
+        { "label": "stage 1 — flaccidity", "any": ["flaccid", "flaccidity", "no movement"] },
+        { "label": "stage 2 — spasticity appears, synergies emerge", "any": ["spasticity appears", "synergies emerge", "basic synergy"] },
+        { "label": "stage 3 — peak spasticity, movement within synergy", "any": ["peak spasticity", "maximum spasticity", "within synergy", "voluntary synergy"] },
+        { "label": "stage 4 — movement deviating from synergy", "any": ["out of synergy", "deviate from synergy", "spasticity declines"] },
+        { "label": "stage 5 — more independent movement", "any": ["independent movement", "stage 5"] },
+        { "label": "stage 6 — near-normal isolated movement", "any": ["isolated movement", "near normal", "coordination"] },
+        { "label": "stage 7 — normal", "any": ["normal function", "stage 7"], "required": false }
+      ]
+    },
+    {
+      "id": "nr-mca-stroke",
+      "prompt": "What deficits follow a middle cerebral artery stroke?",
+      "answer": "Contralateral hemiparesis and sensory loss affecting the face and upper extremity more than the lower extremity. A left MCA stroke in most people causes aphasia — Broca's, Wernicke's or global. A right MCA stroke causes left-sided neglect, anosognosia and impaired spatial awareness. Homonymous hemianopsia is common with either.",
+      "concepts": [
+        { "label": "contralateral hemiparesis, face and arm more than leg", "any": ["contralateral", "face and arm", "upper extremity more", "arm more than leg"] },
+        { "label": "left MCA — aphasia", "any": ["aphasia", "broca", "wernicke", "language"] },
+        { "label": "right MCA — left neglect", "any": ["neglect", "unilateral neglect", "anosognosia", "spatial"] },
+        { "label": "homonymous hemianopsia", "any": ["hemianopsia", "hemianopia", "visual field"], "required": false }
+      ],
+      "note": "Contrast with ACA, where the lower extremity is more affected than the upper."
+    },
+    {
+      "id": "nr-aca-stroke",
+      "prompt": "How does an anterior cerebral artery stroke differ from a middle cerebral artery stroke?",
+      "answer": "In an ACA stroke the lower extremity is more affected than the upper, the reverse of MCA. It also produces more behavioural change — apathy, poor motivation, disinhibition, and sometimes urinary incontinence — because of frontal lobe and medial cortex involvement.",
+      "concepts": [
+        { "label": "lower extremity more affected than upper", "any": ["lower extremity more", "leg more than arm", "leg more affected"] },
+        { "label": "the reverse of MCA distribution", "any": ["opposite of mca", "reverse of mca", "unlike mca"], "required": false },
+        { "label": "behavioural and personality change, apathy", "any": ["apathy", "personality", "behavior", "disinhibition", "motivation", "frontal"] },
+        { "label": "urinary incontinence", "any": ["incontinence", "urinary"], "required": false }
+      ]
+    },
+    {
+      "id": "nr-modified-ashworth",
+      "prompt": "Describe the Modified Ashworth Scale.",
+      "answer": "0 is no increase in tone. 1 is a slight increase with a catch and release or minimal resistance at the end of range. 1 plus is a slight increase with a catch followed by minimal resistance through less than half the range. 2 is a marked increase through most of the range but the part is easily moved. 3 is a considerable increase with passive movement difficult. 4 is rigid in flexion or extension.",
+      "concepts": [
+        { "label": "0 — no increase in tone", "any": ["0 no increase", "zero", "normal tone"] },
+        { "label": "1 — catch and release at end range", "any": ["catch and release", "slight increase", "end of range"] },
+        { "label": "1+ — catch plus resistance through less than half the range", "any": ["1 plus", "less than half", "minimal resistance"] },
+        { "label": "2 — marked increase but easily moved", "any": ["marked increase", "most of the range", "easily moved"] },
+        { "label": "3 — considerable increase, passive movement difficult", "any": ["considerable", "difficult to move"] },
+        { "label": "4 — rigid", "any": ["rigid", "rigidity"] }
+      ]
+    },
+    {
+      "id": "nr-parkinsons",
+      "prompt": "Name the cardinal motor features of Parkinson's disease and the key gait characteristics.",
+      "answer": "Resting tremor, bradykinesia, rigidity — often cogwheel — and postural instability. The gait is festinating, with short shuffling steps, reduced arm swing, a stooped flexed posture, difficulty initiating movement, and freezing especially in doorways or turns.",
+      "concepts": [
+        { "label": "resting tremor", "any": ["resting tremor", "tremor", "pill rolling"] },
+        { "label": "bradykinesia", "any": ["bradykinesia", "slow movement", "slowness"] },
+        { "label": "rigidity, often cogwheel", "any": ["rigidity", "cogwheel", "lead pipe"] },
+        { "label": "postural instability", "any": ["postural instability", "balance"] },
+        { "label": "festinating shuffling gait", "any": ["festinating", "festination", "shuffling", "short steps"] },
+        { "label": "freezing", "any": ["freezing", "freeze"] }
+      ]
+    },
+    {
+      "id": "nr-vestibular-bppv",
+      "prompt": "How does BPPV present, and what is the standard treatment for posterior canal involvement?",
+      "answer": "Brief episodes of vertigo lasting under a minute, triggered by head position change such as rolling over in bed or looking up. The Dix-Hallpike test reproduces it with upbeating torsional nystagmus after a short latency, which fatigues on repetition. Posterior canal BPPV is treated with the Epley canalith repositioning manoeuvre.",
+      "concepts": [
+        { "label": "brief vertigo under a minute", "any": ["brief", "less than a minute", "seconds", "short duration"] },
+        { "label": "triggered by head position change", "any": ["position change", "rolling over", "positional", "looking up"] },
+        { "label": "Dix-Hallpike is the diagnostic test", "any": ["dix hallpike", "dix-hallpike", "hallpike"] },
+        { "label": "torsional upbeating nystagmus with latency, fatigues", "any": ["nystagmus", "torsional", "upbeating", "fatigues", "latency"] },
+        { "label": "Epley manoeuvre treats posterior canal BPPV", "any": ["epley", "canalith repositioning"] }
+      ]
+    },
+    {
+      "id": "nr-teachback-neuroplasticity",
+      "type": "teachback",
+      "prompt": "Explain the principles of experience-dependent neuroplasticity and how they shape your treatment planning after stroke.",
+      "answer": "The core principles are: use it or lose it — unused circuits degrade; use it and improve it — training drives plasticity in the trained circuit; specificity — the nature of the training determines the nature of the change; repetition matters — plasticity needs sufficient repetitions; intensity matters — sufficient training intensity is required; time matters — different forms of plasticity occur at different times, with an early window of heightened responsiveness; salience matters — the experience must be meaningful to the patient; age matters — plasticity occurs more readily in younger brains; transference — plasticity in one behaviour can enhance related behaviours; and interference — maladaptive plasticity can block the learning of other behaviours. In practice this means high-repetition, task-specific, meaningful practice at adequate intensity, started early, and avoiding compensations that entrench maladaptive patterns.",
+      "concepts": [
+        { "label": "use it or lose it", "any": ["use it or lose it", "unused circuits", "degrade"] },
+        { "label": "use it and improve it", "any": ["use it and improve", "training drives"] },
+        { "label": "specificity of training", "any": ["specificity", "task specific", "specific"] },
+        { "label": "repetition matters", "any": ["repetition", "reps", "repetitions"] },
+        { "label": "intensity matters", "any": ["intensity", "intense"] },
+        { "label": "time matters — early window", "any": ["time matters", "early", "timing", "window"] },
+        { "label": "salience — meaningful to the patient", "any": ["salience", "salient", "meaningful", "motivation"] },
+        { "label": "transference", "any": ["transference", "transfer"], "required": false },
+        { "label": "interference and maladaptive plasticity", "any": ["interference", "maladaptive", "compensation"], "required": false }
+      ]
+    }
+  ]
+}

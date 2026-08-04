@@ -1,0 +1,140 @@
+{
+  "id": "cardiopulm",
+  "topic": "Cardiopulmonary",
+  "cards": [
+    {
+      "id": "cp-hr-max",
+      "prompt": "How do you calculate age-predicted maximum heart rate and target heart rate by the Karvonen method?",
+      "answer": "Age-predicted maximum heart rate is 220 minus age. The Karvonen or heart rate reserve method takes maximum heart rate minus resting heart rate to get the reserve, multiplies that reserve by the desired intensity percentage, then adds the resting heart rate back.",
+      "concepts": [
+        { "label": "220 minus age", "any": ["220 minus age", "220 age"] },
+        { "label": "heart rate reserve is max minus resting", "any": ["max minus resting", "heart rate reserve", "reserve"] },
+        { "label": "multiply the reserve by the intensity percentage", "any": ["multiply", "times the percentage", "intensity percentage"] },
+        { "label": "add the resting heart rate back", "any": ["add resting", "plus resting", "add the resting heart rate"] }
+      ]
+    },
+    {
+      "id": "cp-mets",
+      "prompt": "What is a MET, and what MET levels correspond to common activities?",
+      "answer": "One MET is the resting metabolic rate, about 3.5 millilitres of oxygen per kilogram per minute. Under 3 METs is light activity such as slow walking or self-care. Three to six METs is moderate, such as brisk walking or light cycling. Above six METs is vigorous, such as jogging or stair climbing with a load.",
+      "concepts": [
+        { "label": "1 MET is resting metabolic rate", "any": ["resting metabolic rate", "at rest", "resting oxygen"] },
+        { "label": "3.5 mL O2 per kg per minute", "any": ["3.5", "three point five", "milliliters per kilogram"] },
+        { "label": "3 to 6 METs is moderate intensity", "any": ["3 to 6", "3 6", "moderate"] },
+        { "label": "above 6 METs is vigorous", "any": ["above 6", "greater than 6", "vigorous"] }
+      ]
+    },
+    {
+      "id": "cp-heart-sounds",
+      "prompt": "What do S1, S2, S3 and S4 heart sounds represent?",
+      "answer": "S1 is closure of the mitral and tricuspid valves, marking the start of systole. S2 is closure of the aortic and pulmonic valves, marking the start of diastole. S3 is a ventricular gallop from rapid ventricular filling — normal in children and young athletes, but in adults it suggests heart failure or volume overload. S4 is an atrial gallop from atrial contraction into a stiff ventricle, suggesting hypertension or ventricular hypertrophy.",
+      "concepts": [
+        { "label": "S1 — mitral and tricuspid closure, start of systole", "any": ["mitral tricuspid", "av valves", "start of systole", "s1 systole"] },
+        { "label": "S2 — aortic and pulmonic closure, start of diastole", "any": ["aortic pulmonic", "semilunar", "start of diastole"] },
+        { "label": "S3 — ventricular gallop, heart failure in adults", "any": ["ventricular gallop", "s3 heart failure", "congestive", "volume overload"] },
+        { "label": "S4 — atrial gallop, stiff ventricle or hypertension", "any": ["atrial gallop", "stiff ventricle", "hypertrophy", "s4 hypertension"] }
+      ]
+    },
+    {
+      "id": "cp-angina-scale",
+      "prompt": "Describe the four-level angina scale.",
+      "answer": "1 is light, barely noticeable. 2 is moderate, bothersome. 3 is severe, very uncomfortable. 4 is the most severe pain ever experienced. Exercise should be stopped at level 2 in most cardiac rehab protocols, and level 3 is an absolute stop.",
+      "concepts": [
+        { "label": "1 — light, barely noticeable", "any": ["light", "barely noticeable", "1 light"] },
+        { "label": "2 — moderate, bothersome", "any": ["moderate", "bothersome"] },
+        { "label": "3 — severe, very uncomfortable", "any": ["severe", "very uncomfortable"] },
+        { "label": "4 — most severe pain ever experienced", "any": ["most severe", "worst pain", "unbearable"] },
+        { "label": "stop exercise at level 2 to 3", "any": ["stop at 2", "stop at 3", "terminate", "stop exercise"] }
+      ]
+    },
+    {
+      "id": "cp-dyspnea-scale",
+      "prompt": "Describe the dyspnea scale used during exercise.",
+      "answer": "1 is mild, noticeable to the patient but not to an observer. 2 is mild, noticeable to an observer. 3 is moderate difficulty but the patient can continue. 4 is severe difficulty and the patient cannot continue.",
+      "concepts": [
+        { "label": "1 — noticeable to the patient only", "any": ["noticeable to the patient", "mild patient", "1 mild"] },
+        { "label": "2 — noticeable to an observer", "any": ["noticeable to the observer", "observer can tell"] },
+        { "label": "3 — moderate, can continue", "any": ["moderate difficulty", "can continue"] },
+        { "label": "4 — severe, cannot continue", "any": ["severe difficulty", "cannot continue", "must stop"] }
+      ]
+    },
+    {
+      "id": "cp-postural-drainage",
+      "prompt": "What are the contraindications and precautions for postural drainage in the Trendelenburg position?",
+      "answer": "Head-down positions are contraindicated or need caution with increased intracranial pressure, recent neurosurgery, uncontrolled hypertension, distended abdomen, oesophageal surgery, recent gross haemoptysis, and uncontrolled airway with a risk of aspiration. Percussion is additionally contraindicated over fractured ribs, osteoporosis, metastatic bone disease, and areas of subcutaneous emphysema or burns.",
+      "concepts": [
+        { "label": "increased intracranial pressure", "any": ["intracranial pressure", "icp", "head injury"] },
+        { "label": "uncontrolled hypertension", "any": ["hypertension", "high blood pressure"] },
+        { "label": "risk of aspiration or distended abdomen", "any": ["aspiration", "distended abdomen", "reflux", "tube feeding"] },
+        { "label": "recent haemoptysis", "any": ["hemoptysis", "haemoptysis", "coughing blood"] },
+        { "label": "percussion contraindicated over rib fracture, osteoporosis, metastases", "any": ["rib fracture", "osteoporosis", "metastatic", "fractures"] }
+      ]
+    },
+    {
+      "id": "cp-copd-breathing",
+      "prompt": "Why is pursed-lip breathing useful in COPD, and how is it performed?",
+      "answer": "Inhale through the nose for about two counts, then exhale gently through pursed lips for about four counts — a roughly one to two ratio. The back-pressure created splints the airways open during exhalation, preventing the premature airway collapse and air trapping that characterise obstructive disease, which reduces the work of breathing and dyspnea.",
+      "concepts": [
+        { "label": "inhale through the nose, exhale through pursed lips", "any": ["nose", "pursed lips", "through the lips"] },
+        { "label": "exhalation about twice as long as inhalation", "any": ["twice as long", "1 to 2", "2 counts 4 counts", "longer exhale"] },
+        { "label": "creates back-pressure that splints the airways open", "any": ["back pressure", "splints the airway", "keeps airways open", "positive pressure"] },
+        { "label": "prevents airway collapse and air trapping", "any": ["airway collapse", "air trapping", "collapse"] }
+      ]
+    },
+    {
+      "id": "cp-orthostatic",
+      "prompt": "How is orthostatic hypotension defined, and how do you manage it during mobilization?",
+      "answer": "A drop of 20 millimetres of mercury or more in systolic pressure, or 10 or more in diastolic, within three minutes of standing. Manage it by changing position gradually, using an abdominal binder and compression stockings, performing ankle pumps before rising, elevating the head of the bed over time, and using a tilt table for graded tolerance.",
+      "concepts": [
+        { "label": "20 mmHg systolic drop", "any": ["20 systolic", "20 mmhg", "20 millimeters"] },
+        { "label": "10 mmHg diastolic drop", "any": ["10 diastolic", "10 mmhg"] },
+        { "label": "within three minutes of standing", "any": ["3 minutes", "three minutes", "on standing"] },
+        { "label": "gradual position change", "any": ["gradual", "slowly", "graded", "progressive"] },
+        { "label": "compression garments or abdominal binder", "any": ["compression", "binder", "stockings", "ted hose"] },
+        { "label": "tilt table for graded tolerance", "any": ["tilt table"], "required": false }
+      ]
+    },
+    {
+      "id": "cp-sternal-precautions",
+      "prompt": "What are standard sternal precautions after a median sternotomy?",
+      "answer": "Typically for six to eight weeks: no lifting, pushing or pulling more than about ten pounds, no bilateral shoulder flexion or abduction beyond 90 degrees, no pushing up through the arms to rise from a chair or bed, and log-roll technique for bed mobility. Patients are taught to splint the chest with a pillow when coughing.",
+      "concepts": [
+        { "label": "six to eight weeks duration", "any": ["6 to 8 weeks", "6 8 weeks", "eight weeks", "six weeks"] },
+        { "label": "no lifting more than about 10 pounds", "any": ["10 pounds", "ten pounds", "5 pounds", "lifting limit"] },
+        { "label": "avoid shoulder flexion or abduction beyond 90 degrees", "any": ["90 degrees", "shoulder flexion", "abduction limit"] },
+        { "label": "no pushing up through the arms", "any": ["pushing up", "push through the arms", "no pushing", "no pulling"] },
+        { "label": "splint the chest when coughing", "any": ["splint", "pillow", "cough"], "required": false }
+      ]
+    },
+    {
+      "id": "cp-mcq-bp-drop",
+      "type": "mcq",
+      "prompt": "During a graded exercise test, a patient's systolic blood pressure falls from 150 to 132 mmHg as workload increases, and they report chest tightness. What is the correct action?",
+      "choices": [
+        "Continue — a modest fall in systolic pressure is a normal response",
+        "Reduce the workload and continue monitoring",
+        "Terminate the test immediately",
+        "Switch to upper extremity ergometry"
+      ],
+      "correct": 2,
+      "answer": "Terminate immediately. A fall in systolic pressure of more than 10 mmHg below baseline with increasing workload, particularly with angina, is an absolute indication to stop — it suggests the left ventricle cannot meet demand.",
+      "concepts": [{ "label": "terminate the test", "any": ["terminate", "stop", "end the test"] }]
+    },
+    {
+      "id": "cp-teachback-hf",
+      "type": "teachback",
+      "prompt": "Explain how you would structure and progress an exercise program for a patient with stable Class II heart failure, including what you monitor.",
+      "answer": "Start with a thorough review of the medical record and clearance, establishing baseline vitals, ejection fraction and medications — particularly beta blockers, which blunt the heart rate response and make rate of perceived exertion the more useful intensity guide. Begin with low-intensity aerobic work, around 40 to 50 percent of heart rate reserve or an RPE of 11 to 13, in short intervals of five to ten minutes with rest, three to five times weekly, extending duration before intensity. Include a long warm-up and cool-down, since abrupt transitions are poorly tolerated. Add light resistance training at 40 to 60 percent of one repetition maximum for 10 to 15 repetitions once aerobic tolerance is established, avoiding Valsalva and isometric holds. Monitor heart rate, blood pressure, oxygen saturation, RPE, dyspnea and angina scales each session, and watch for weight gain over two to three pounds overnight, increasing peripheral edema, orthopnea or worsening fatigue, which all signal decompensation and warrant holding exercise and contacting the physician.",
+      "concepts": [
+        { "label": "check clearance, ejection fraction and medications", "any": ["clearance", "ejection fraction", "medications", "chart review", "medical record"] },
+        { "label": "beta blockers blunt heart rate, so use RPE", "any": ["beta blocker", "rpe", "rate of perceived exertion", "blunted heart rate"] },
+        { "label": "start low intensity, interval based", "any": ["low intensity", "interval", "short bouts", "40 to 50"] },
+        { "label": "progress duration before intensity", "any": ["duration before intensity", "increase duration first", "progress duration"] },
+        { "label": "extended warm-up and cool-down", "any": ["warm up", "cool down"] },
+        { "label": "avoid Valsalva and heavy isometrics", "any": ["valsalva", "isometric", "breath holding"] },
+        { "label": "monitor vitals, RPE, dyspnea and angina", "any": ["monitor", "vitals", "blood pressure", "oxygen saturation", "dyspnea"] },
+        { "label": "watch for weight gain and edema as decompensation signs", "any": ["weight gain", "edema", "orthopnea", "decompensation", "2 to 3 pounds"] }
+      ]
+    }
+  ]
+}

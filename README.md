@@ -101,9 +101,17 @@ Import** pair in settings for moving it or backing it up.
 
 The **questions** are transcribed from the *Corrective Exercise Workbook and
 Study Guide* (Edition 1), the study companion for the ISSA Corrective Exercise
-Specialist Program by Chad Waterbury, DPT. 173 questions covering the
-Introduction and Units 1–13. This is personal study material for an enrolled
-student — don't redistribute it.
+Specialist Program by Chad Waterbury, DPT — 173 questions covering the
+Introduction and Units 1–13.
+
+On top of that there's **Unit 14: Key Terms** — 264 definition-recall drills
+built from the glossary terms defined throughout the course textbook. Those are
+generated from the text rather than hand-written: the key points are the most
+distinctive words in each definition, ranked by how rare they are across the
+glossary. Blunter than the hand-written units, but very good for fast recall,
+and they bring the library to **437 questions**.
+
+This is personal study material for an enrolled student — don't redistribute it.
 
 The **answers are not from ISSA.** The workbook is a fill-in-the-blank guide; it
 contains no answers. They live in the main course text, and they were written
@@ -164,6 +172,7 @@ js/
     02-u5-u8.js       Units 5-8
     03-u9-u10.js      Units 9-10
     04-u11-u13.js     Units 11-13
+    05-key-terms.js   Unit 14, key term definitions (generated)
   scoring.js          transcript to key point matching
   store.js            progress, spaced repetition, settings
   speech.js           Web Speech API wrappers

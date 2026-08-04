@@ -117,3 +117,6 @@ CES.unit(13, 'Soft Tissue Assessments and Correctives', [
   'Postural Assessment/Correction', 'Neck Correctives', 'Upper Body Correctives',
   'Lower Body Correctives', 'Anterior Hip Mobility', 'Overuse Injury'
 ]);
+CES.unit(14, 'Key Terms', [
+  'Glossary terms defined throughout the course textbook'
+]);

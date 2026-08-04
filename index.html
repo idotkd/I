@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>PT Study — Verbal Recall</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view active">
+    <header class="masthead">
+      <h1>Say It Back</h1>
+      <p class="tagline">Verbal recall practice for PT school</p>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <div class="stat-row" id="stat-row"></div>
+
+    <h2 class="section-label">Mode</h2>
+    <div class="mode-grid" id="mode-grid">
+      <button class="mode-card selected" data-mode="drill">
+        <span class="mode-name">Drill</span>
+        <span class="mode-desc">Question aloud, you answer aloud, scored point by point.</span>
+      </button>
+      <button class="mode-card" data-mode="teachback">
+        <span class="mode-name">Teach-back</span>
+        <span class="mode-desc">Explain a whole concept out loud. Longer answers, more key points.</span>
+      </button>
+      <button class="mode-card" data-mode="handsfree">
+        <span class="mode-name">Hands-free</span>
+        <span class="mode-desc">Runs itself. For walking, driving, dishes. Voice commands only.</span>
+      </button>
+      <button class="mode-card" data-mode="listen">
+        <span class="mode-name">Listen</span>
+        <span class="mode-desc">Passive. Reads questions and answers to you, no response needed.</span>
+      </button>
+    </div>
+
+    <h2 class="section-label">
+      Decks
+      <span class="label-actions">
+        <button class="link-btn" id="deck-all">all</button>
+        <button class="link-btn" id="deck-none">none</button>
+      </span>
+    </h2>
+    <div class="deck-list" id="deck-list"></div>
+
+    <div class="start-bar">
+      <label class="check">
+        <input type="checkbox" id="due-only">
+        <span>Due &amp; new only</span>
+      </label>
+      <button class="primary big" id="start-btn">Start session</button>
+    </div>
+
+    <div class="secondary-actions">
+      <button class="ghost" id="weak-btn">Drill my weak spots</button>
+      <button class="ghost" id="settings-btn">Settings</button>
+    </div>
+  </section>
+
+  <!-- ============ SESSION ============ -->
+  <section id="view-session" class="view">
+    <header class="session-bar">
+      <button class="icon-btn" id="quit-btn" aria-label="End session">✕</button>
+      <div class="progress-wrap">
+        <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text"></span>
+      </div>
+      <button class="icon-btn" id="mute-btn" aria-label="Mute speech">🔊</button>
+    </header>
+
+    <div class="card-area">
+      <div class="deck-chip" id="deck-chip"></div>
+
+      <p class="prompt" id="prompt-text"></p>
+
+      <div class="transcript-box" id="transcript-box" hidden>
+        <span class="transcript-label">You said</span>
+        <p id="transcript-text"></p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="verdict" id="verdict"></div>
+        <div class="points" id="points"></div>
+        <div class="model-answer">
+          <span class="answer-label">Model answer</span>
+          <p id="answer-text"></p>
+        </div>
+        <div class="self-grade">
+          <span class="sg-label">Your call:</span>
+          <button class="sg good" data-q="5">Got it</button>
+          <button class="sg mid"  data-q="3">Partial</button>
+          <button class="sg bad"  data-q="1">Missed</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="mic-btn" id="mic-btn">
+        <span class="mic-icon">🎤</span>
+        <span class="mic-label" id="mic-label">Tap to answer</span>
+      </button>
+
+      <div class="control-row">
+        <button class="ghost sm" id="repeat-btn">Repeat</button>
+        <button class="ghost sm" id="hint-btn">Hint</button>
+        <button class="ghost sm" id="reveal-btn">Show answer</button>
+        <button class="ghost sm" id="type-btn">Type instead</button>
+      </div>
+
+      <div class="type-row" id="type-row" hidden>
+        <input type="text" id="type-input" placeholder="Type your answer…" autocomplete="off">
+        <button class="primary sm" id="type-submit">Check</button>
+      </div>
+
+      <button class="primary big" id="next-btn" hidden>Next</button>
+    </div>
+
+    <p class="hint-text" id="hint-text" hidden></p>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section id="view-summary" class="view">
+    <header class="masthead">
+      <h1>Session done</h1>
+    </header>
+    <div class="summary-stats" id="summary-stats"></div>
+    <h2 class="section-label">Worth another look</h2>
+    <div class="review-list" id="review-list"></div>
+    <div class="start-bar">
+      <button class="primary big" id="again-btn">Study again</button>
+      <button class="ghost" id="home-btn">Home</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="view-settings" class="view">
+    <header class="masthead">
+      <h1>Settings</h1>
+    </header>
+
+    <div class="setting">
+      <label for="voice-select">Voice</label>
+      <select id="voice-select"></select>
+    </div>
+
+    <div class="setting">
+      <label for="rate-range">Speech speed <span id="rate-val">1.0×</span></label>
+      <input type="range" id="rate-range" min="0.6" max="1.6" step="0.1" value="1">
+    </div>
+
+    <div class="setting">
+      <label for="silence-range">Pause before it stops listening <span id="silence-val">2.5s</span></label>
+      <input type="range" id="silence-range" min="1" max="6" step="0.5" value="2.5">
+      <p class="setting-note">Raise this if it cuts you off while you're thinking.</p>
+    </div>
+
+    <div class="setting">
+      <label class="check">
+        <input type="checkbox" id="read-answers" checked>
+        <span>Read the model answer aloud</span>
+      </label>
+    </div>
+
+    <div class="setting danger-zone">
+      <button class="ghost danger" id="reset-btn">Reset all progress</button>
+      <p class="setting-note">Clears every score, streak, and review schedule. Cannot be undone.</p>
+    </div>
+
+    <div class="start-bar">
+      <button class="primary big" id="settings-back">Done</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="data/content.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

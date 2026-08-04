@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say It Back — CES Verbal Study</title>
+<meta name="description" content="Speak-aloud study app for the ISSA Corrective Exercise Specialist workbook.">
+<meta name="theme-color" content="#0f1419">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="navHome" title="Home">
+    <span class="brand-mark">🎙️</span>
+    <span class="brand-text">Say It Back</span>
+  </button>
+  <nav class="topnav">
+    <button data-nav="home" class="navbtn is-active">Study</button>
+    <button data-nav="browse" class="navbtn">Browse</button>
+    <button data-nav="stats" class="navbtn">Progress</button>
+    <button data-nav="settings" class="navbtn">Settings</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ==================== HOME ==================== -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <h1>Study out loud.</h1>
+      <p class="sub">Answer each workbook question by speaking. You'll get scored on the key concepts you actually said.</p>
+      <div id="dueBanner" class="due-banner" hidden></div>
+    </div>
+
+    <div class="card start-card">
+      <h2 class="card-title">Start a session</h2>
+
+      <div class="field">
+        <label class="field-label">Mode</label>
+        <div class="segmented" id="modePicker">
+          <button data-mode="recall" class="seg is-active">
+            <strong>Verbal recall</strong><span>Speak the answer, get scored</span>
+          </button>
+          <button data-mode="drill" class="seg">
+            <strong>Rapid drill</strong><span>Short factual recall, fast</span>
+          </button>
+          <button data-mode="teach" class="seg">
+            <strong>Teach-back</strong><span>Explain freely, no scoring</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label">Units</label>
+          <div class="linkrow">
+            <button class="linkbtn" id="unitAll">All</button>
+            <button class="linkbtn" id="unitNone">None</button>
+            <button class="linkbtn" id="unitWeak">Weakest 3</button>
+          </div>
+        </div>
+        <div class="unitgrid" id="unitPicker"></div>
+      </div>
+
+      <div class="field row">
+        <div>
+          <label class="field-label" for="qCount">Questions</label>
+          <select id="qCount">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="0">Everything selected</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="orderPick">Order</label>
+          <select id="orderPick">
+            <option value="due">Due first, then new</option>
+            <option value="weak">Weakest first</option>
+            <option value="shuffle">Shuffle</option>
+            <option value="book">Workbook order</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="startBtn">Begin session</button>
+      <p class="hint" id="poolHint"></p>
+    </div>
+
+    <div class="card compat" id="compatCard" hidden></div>
+  </section>
+
+  <!-- ==================== SESSION ==================== -->
+  <section class="view" id="view-session" hidden>
+    <div class="session-head">
+      <button class="btn btn-ghost btn-sm" id="quitBtn">End session</button>
+      <div class="progress">
+        <div class="progress-bar"><span id="progFill"></span></div>
+        <span class="progress-text" id="progText"></span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="repeatBtn" title="Read the question aloud again">🔊 Repeat</button>
+    </div>
+
+    <article class="card qcard">
+      <div class="qmeta">
+        <span class="chip" id="qUnit"></span>
+        <span class="chip chip-quiet" id="qPage"></span>
+        <span class="chip chip-warn" id="qVerify" hidden>Confirm wording in your textbook</span>
+      </div>
+      <h2 class="qtext" id="qText"></h2>
+
+      <div class="mic-zone">
+        <button class="mic" id="micBtn" aria-live="polite">
+          <span class="mic-icon">🎤</span>
+          <span class="mic-label">Tap to answer</span>
+        </button>
+        <div class="mic-meter" id="micMeter" hidden><span></span></div>
+        <p class="mic-hint" id="micHint">Press <kbd>Space</kbd> to start and stop recording.</p>
+      </div>
+
+      <div class="transcript" id="transcriptBox" hidden>
+        <label class="field-label">What you said</label>
+        <textarea id="transcript" rows="4" spellcheck="false"
+          placeholder="Your spoken answer appears here. You can also just type it."></textarea>
+      </div>
+
+      <div class="qactions">
+        <button class="btn btn-primary" id="scoreBtn">Score my answer</button>
+        <button class="btn btn-ghost" id="typeToggle">Type instead</button>
+        <button class="btn btn-ghost" id="skipBtn">Skip</button>
+      </div>
+    </article>
+
+    <article class="card result" id="resultCard" hidden>
+      <div class="score-head">
+        <div class="score-ring" id="scoreRing"><span id="scoreNum">0%</span></div>
+        <div>
+          <h3 id="scoreVerdict"></h3>
+          <p class="muted" id="scoreDetail"></p>
+        </div>
+      </div>
+
+      <div class="concepts">
+        <label class="field-label">Key points</label>
+        <ul id="conceptList" class="concept-list"></ul>
+      </div>
+
+      <details class="answer" id="answerBox">
+        <summary>Model answer <span class="muted">— click to reveal</span></summary>
+        <div class="answer-body">
+          <p id="answerText"></p>
+          <div class="answer-actions">
+            <button class="btn btn-ghost btn-sm" id="speakAnswer">🔊 Read it to me</button>
+            <button class="btn btn-ghost btn-sm" id="reciteBtn">🎤 Say it back</button>
+          </div>
+          <p class="disclaimer">Written from general corrective-exercise and anatomy knowledge, not copied from your
+            course text. Where your textbook words it differently, trust the textbook — and save its version below.</p>
+        </div>
+      </details>
+
+      <div class="mynote">
+        <label class="field-label" for="noteBox">Your answer from the textbook <span class="muted">(saved on this device)</span></label>
+        <textarea id="noteBox" rows="3" placeholder="Paste or type the book's answer here. It'll show up every time this question comes around."></textarea>
+      </div>
+
+      <div class="rating">
+        <label class="field-label">How did that feel?</label>
+        <div class="ratebtns">
+          <button data-rate="1" class="rate rate-again"><strong>Again</strong><span>No idea</span></button>
+          <button data-rate="2" class="rate rate-hard"><strong>Hard</strong><span>Shaky</span></button>
+          <button data-rate="3" class="rate rate-good"><strong>Good</strong><span>Got it</span></button>
+          <button data-rate="4" class="rate rate-easy"><strong>Easy</strong><span>Cold solid</span></button>
+        </div>
+        <p class="hint">Keys <kbd>1</kbd>–<kbd>4</kbd>. This sets when you'll see it again.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SUMMARY ==================== -->
+  <section class="view" id="view-summary" hidden>
+    <div class="card summary-card">
+      <h1 id="sumTitle">Session complete</h1>
+      <div class="sumstats" id="sumStats"></div>
+      <h3>Worth another pass</h3>
+      <ul class="review-list" id="sumReview"></ul>
+      <div class="qactions">
+        <button class="btn btn-primary" id="againBtn">Study the misses</button>
+        <button class="btn btn-ghost" id="homeBtn">Back to start</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BROWSE ==================== -->
+  <section class="view" id="view-browse" hidden>
+    <div class="browse-head">
+      <h1>Browse the workbook</h1>
+      <input type="search" id="searchBox" placeholder="Search questions and answers…" autocomplete="off">
+    </div>
+    <div id="browseList"></div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="view" id="view-stats" hidden>
+    <h1>Progress</h1>
+    <div class="statgrid" id="statTiles"></div>
+    <div class="card">
+      <h2 class="card-title">Mastery by unit</h2>
+      <div id="unitBars"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Data</h2>
+      <p class="muted">Everything lives in this browser only — nothing is uploaded. Export it if you switch devices or clear your browsing data.</p>
+      <div class="qactions">
+        <button class="btn btn-ghost" id="exportBtn">Export progress</button>
+        <button class="btn btn-ghost" id="importBtn">Import progress</button>
+        <button class="btn btn-danger btn-ghost" id="resetBtn">Reset everything</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <!-- ==================== SETTINGS ==================== -->
+  <section class="view" id="view-settings" hidden>
+    <h1>Settings</h1>
+    <div class="card">
+      <h2 class="card-title">Voice</h2>
+      <label class="toggle"><input type="checkbox" id="setSpeakQ" checked> Read each question aloud</label>
+      <label class="toggle"><input type="checkbox" id="setAutoMic" checked> Start the mic automatically after the question</label>
+      <label class="toggle"><input type="checkbox" id="setSpeakA"> Read the model answer aloud when revealed</label>
+      <label class="toggle"><input type="checkbox" id="setAutoAdvance"> Move to the next question automatically after rating</label>
+
+      <div class="field">
+        <label class="field-label" for="voicePick">Voice</label>
+        <select id="voicePick"></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="rateSlider">Speaking speed — <span id="rateVal">1.0×</span></label>
+        <input type="range" id="rateSlider" min="0.6" max="1.6" step="0.05" value="1">
+      </div>
+      <button class="btn btn-ghost btn-sm" id="testVoice">🔊 Test voice</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Scoring</h2>
+      <div class="field">
+        <label class="field-label" for="strictPick">How strict should keyword matching be?</label>
+        <select id="strictPick">
+          <option value="loose">Loose — credit for close synonyms</option>
+          <option value="normal" selected>Normal</option>
+          <option value="strict">Strict — say the actual term</option>
+        </select>
+      </div>
+      <p class="muted">Scoring looks for the key terms in what you said. It rewards precise vocabulary, which is what the
+        exam tests — but it can't judge whether your reasoning was sound. Your own Again/Hard/Good/Easy rating is what
+        drives the review schedule.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">About</h2>
+      <p class="muted" id="aboutText"></p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/questions-a.js"></script>
+<script src="js/questions-b.js"></script>
+<script src="js/questions-c.js"></script>
+<script src="js/questions-d.js"></script>
+<script src="js/questions-e.js"></script>
+<script src="js/quickfacts.js"></script>
+<script src="js/store.js"></script>
+<script src="js/grader.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

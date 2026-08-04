@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>PT Study — Verbal Trainer</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦴</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="btn-home" title="Home" aria-label="Home">🏠</button>
+  <div class="topbar-title" id="topbar-title">PT Study</div>
+  <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙️</button>
+</header>
+
+<main id="view"></main>
+
+<!-- ============ HOME ============ -->
+<template id="tpl-home">
+  <section class="pane">
+    <div class="hero">
+      <h1>Say it out loud.</h1>
+      <p class="sub">Pick a deck, choose how you want to drill it, and talk. The app listens, scores what you said against the key points, and tells you what you missed.</p>
+    </div>
+
+    <div class="stats-row" id="global-stats"></div>
+
+    <h2 class="section-h">Modes</h2>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="drill">
+        <span class="mode-emoji">🎙️</span>
+        <span class="mode-name">Verbal Drill</span>
+        <span class="mode-desc">Question is read aloud. You answer out loud. Scored on key terms.</span>
+      </button>
+      <button class="mode-card" data-mode="handsfree">
+        <span class="mode-emoji">🚶</span>
+        <span class="mode-name">Hands-Free</span>
+        <span class="mode-desc">Fully automatic loop — ask, listen, score, advance. Study while walking.</span>
+      </button>
+      <button class="mode-card" data-mode="teach">
+        <span class="mode-emoji">🧑‍🏫</span>
+        <span class="mode-name">Teach-Back</span>
+        <span class="mode-desc">Explain the whole concept freely. Get a coverage report on what you hit and missed.</span>
+      </button>
+      <button class="mode-card" data-mode="cards">
+        <span class="mode-emoji">🃏</span>
+        <span class="mode-name">Flashcards</span>
+        <span class="mode-desc">Classic flip cards with spaced repetition. Tap or speak to self-grade.</span>
+      </button>
+    </div>
+
+    <h2 class="section-h">Decks</h2>
+    <div class="deck-list" id="deck-list"></div>
+
+    <div class="review-cta" id="review-cta"></div>
+
+    <footer class="foot">
+      <p>Speech works best in Chrome, Edge, or Safari. Everything is stored on this device only — nothing is uploaded.</p>
+      <p><button class="link-btn" id="btn-import-help">How do I add my own workbook content?</button></p>
+    </footer>
+  </section>
+</template>
+
+<!-- ============ SESSION SETUP ============ -->
+<template id="tpl-setup">
+  <section class="pane">
+    <h1 class="pane-h" id="setup-title"></h1>
+    <p class="sub" id="setup-desc"></p>
+
+    <div class="field">
+      <label>Deck</label>
+      <div class="chip-row" id="setup-decks"></div>
+    </div>
+
+    <div class="field">
+      <label>What to include</label>
+      <div class="chip-row" id="setup-scope">
+        <button class="chip" data-scope="due">Due for review</button>
+        <button class="chip active" data-scope="all">Everything</button>
+        <button class="chip" data-scope="weak">Weakest first</button>
+        <button class="chip" data-scope="new">Not seen yet</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Session length</label>
+      <div class="chip-row" id="setup-len">
+        <button class="chip" data-len="10">10 cards</button>
+        <button class="chip active" data-len="20">20 cards</button>
+        <button class="chip" data-len="40">40 cards</button>
+        <button class="chip" data-len="0">All of them</button>
+      </div>
+    </div>
+
+    <div class="field" id="field-order">
+      <label>Order</label>
+      <div class="chip-row" id="setup-order">
+        <button class="chip active" data-order="shuffle">Shuffle</button>
+        <button class="chip" data-order="linear">In order</button>
+      </div>
+    </div>
+
+    <div class="count-note" id="setup-count"></div>
+    <button class="primary-btn big" id="btn-start">Start</button>
+  </section>
+</template>
+
+<!-- ============ DRILL / HANDS-FREE / TEACH ============ -->
+<template id="tpl-drill">
+  <section class="pane drill">
+    <div class="progress"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="drill-meta">
+      <span id="drill-counter"></span>
+      <span id="drill-cue" class="cue"></span>
+    </div>
+
+    <div class="q-card">
+      <p class="q-text" id="q-text"></p>
+      <button class="icon-btn small" id="btn-replay" title="Read the question again">🔊 Replay</button>
+    </div>
+
+    <div class="mic-zone">
+      <button class="mic-btn" id="btn-mic">
+        <span class="mic-icon">🎙️</span>
+        <span class="mic-label" id="mic-label">Tap and answer out loud</span>
+      </button>
+      <div class="waveform" id="waveform" hidden><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="transcript" id="transcript" hidden>
+      <label>What I heard</label>
+      <p id="transcript-text"></p>
+      <button class="link-btn" id="btn-edit-transcript">Type it instead</button>
+    </div>
+
+    <div class="result" id="result" hidden></div>
+
+    <div class="drill-actions">
+      <button class="ghost-btn" id="btn-skip">Skip</button>
+      <button class="ghost-btn" id="btn-reveal">Show answer</button>
+      <button class="primary-btn" id="btn-next" hidden>Next →</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ FLASHCARDS ============ -->
+<template id="tpl-cards">
+  <section class="pane drill">
+    <div class="progress"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="drill-meta">
+      <span id="drill-counter"></span>
+      <span id="drill-cue" class="cue"></span>
+    </div>
+
+    <div class="flip-card" id="flip-card">
+      <div class="flip-face front">
+        <p class="q-text" id="card-front"></p>
+        <span class="flip-hint">tap to flip</span>
+      </div>
+      <div class="flip-face back">
+        <p class="a-text" id="card-back"></p>
+      </div>
+    </div>
+
+    <div class="grade-row" id="grade-row" hidden>
+      <button class="grade-btn again" data-q="1">Again</button>
+      <button class="grade-btn hard"  data-q="3">Hard</button>
+      <button class="grade-btn good"  data-q="4">Good</button>
+      <button class="grade-btn easy"  data-q="5">Easy</button>
+    </div>
+    <p class="grade-hint" id="grade-hint" hidden>You can also say “again”, “hard”, “good”, or “easy”.</p>
+    <div class="drill-actions">
+      <button class="ghost-btn" id="btn-speak-card">🔊 Read aloud</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ SUMMARY ============ -->
+<template id="tpl-summary">
+  <section class="pane">
+    <h1 class="pane-h">Session done</h1>
+    <div class="score-ring" id="score-ring"></div>
+    <div class="stats-row" id="summary-stats"></div>
+    <h2 class="section-h">Worth another look</h2>
+    <div class="miss-list" id="miss-list"></div>
+    <div class="drill-actions stack">
+      <button class="primary-btn" id="btn-again">Drill the misses</button>
+      <button class="ghost-btn" id="btn-done">Back to decks</button>
+    </div>
+  </section>
+</template>
+
+<!-- ============ SETTINGS ============ -->
+<template id="tpl-settings">
+  <section class="pane">
+    <h1 class="pane-h">Settings</h1>
+
+    <div class="field">
+      <label>Voice</label>
+      <select id="set-voice" class="select"></select>
+    </div>
+
+    <div class="field">
+      <label>Speaking speed — <span id="set-rate-val"></span></label>
+      <input type="range" id="set-rate" min="0.6" max="1.6" step="0.05">
+    </div>
+
+    <div class="field">
+      <label>Silence before I stop listening — <span id="set-silence-val"></span></label>
+      <input type="range" id="set-silence" min="1" max="8" step="0.5">
+    </div>
+
+    <div class="field toggle-field">
+      <label for="set-readanswer">Read the correct answer aloud after scoring</label>
+      <input type="checkbox" id="set-readanswer">
+    </div>
+
+    <div class="field toggle-field">
+      <label for="set-strict">Strict scoring (require more key terms)</label>
+      <input type="checkbox" id="set-strict">
+    </div>
+
+    <div class="field">
+      <label>Test the microphone</label>
+      <button class="ghost-btn" id="btn-mictest">Say something</button>
+      <p class="mic-test-out" id="mictest-out"></p>
+    </div>
+
+    <h2 class="section-h">Your data</h2>
+    <p class="sub" id="data-summary"></p>
+    <div class="drill-actions stack">
+      <button class="ghost-btn" id="btn-export">Export progress (JSON)</button>
+      <button class="ghost-btn" id="btn-import">Import progress</button>
+      <button class="danger-btn" id="btn-reset">Reset all progress</button>
+    </div>
+  </section>
+</template>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- content decks -->
+<script src="js/registry.js"></script>
+<script src="data/deck-special-tests-upper.js"></script>
+<script src="data/deck-special-tests-lower.js"></script>
+<script src="data/deck-neuro-screen.js"></script>
+<script src="data/deck-muscles.js"></script>
+<script src="data/deck-neuro-conditions.js"></script>
+<script src="data/deck-cardiopulm.js"></script>
+<script src="data/deck-measurement.js"></script>
+<script src="data/deck-gait.js"></script>
+<script src="data/deck-exercise-modalities.js"></script>
+
+<!-- engine -->
+<script src="js/speech.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
